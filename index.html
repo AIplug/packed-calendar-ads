@@ -302,15 +302,15 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
   </div>
   <figure><img src="img/crew.webp" width="700" height="862" loading="lazy" alt="An installer taps a new floor plank into place with a mallet, next to a roll of old carpet"><figcaption>On the job with DuPage Floor Pros</figcaption></figure>
  </div>
- <div id="homes" role="img" aria-label="81 homes. 3 hired us, 9 more had a visit, 7 booked but the visit never happened, and 62 asked but never booked."></div>
+ <div id="homes" role="img" aria-label="81 homes. 4 hired us, 8 more had a visit, 7 booked but the visit never happened, and 62 asked but never booked."></div>
  <p class="note" style="padding-top:12px">Each house is one homeowner. Tap a number to find them.</p>
  <div class="count" id="count">
   <button type="button" data-show="ask" aria-pressed="false"><b>81</b><span>homeowners asked for a price</span></button>
   <button type="button" data-show="booked" aria-pressed="false"><b>19</b><span>booked a visit</span></button>
   <button type="button" data-show="seen" aria-pressed="false"><b>12</b><span>visits happened</span></button>
-  <button type="button" data-show="won" aria-pressed="false"><b>3</b><span>hired us</span></button>
+  <button type="button" data-show="won" aria-pressed="false"><b>4</b><span>hired us</span></button>
  </div>
- <div class="cash"><span><small>We put into ads</small>$4,649</span><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="7" role="img" aria-label="became"><path d="M0 16h42M28 3l14 13-14 13"/></svg><span><small>Jobs sold</small>$19,419</span></div>
+ <div class="cash"><span><small>We put into ads</small>$4,649</span><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="7" role="img" aria-label="became"><path d="M0 16h42M28 3l14 13-14 13"/></svg><span><small>Jobs sold</small>$29,891</span></div>
  <p class="label"><b>This is our own company, not a client.</b> Our fee is not in these numbers. The ads used Facebook's own form, not the website we build you.</p>
 </div></section>
 
@@ -334,7 +334,7 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
   <h3 style="font-size:21px;margin-bottom:12px">What didn't go well</h3>
   <ul class="wrong">
    <li><b>7 of the 19 visits never happened.</b>So your setup texts every homeowner a reminder.</li>
-   <li><b>Our jobs averaged $6,473.</b>Too small to pay for ads and a fee. So we look for jobs of $20,000 and up.</li>
+   <li><b>Our jobs averaged $7,473.</b>Too small to pay for ads and a fee. So we look for jobs of $20,000 and up.</li>
   </ul>
  </div>
 </div></section>
@@ -448,7 +448,7 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
  <details><summary>What if Facebook stops my ads?</summary><p>The 90 days pause until the ads run again.</p></details>
  <details><summary>What if I want more videos?</summary><p>Filming again costs $500 for 1 video or $1,500 for 4 in one day. Only if you want it.</p></details>
  <details><summary>What happens after my plan ends?</summary><p>It goes month to month. You can stop with 30 days' notice.</p></details>
- <details><summary>How did you count your numbers?</summary><p>We counted people who answered a Facebook or Instagram ad for our flooring company from September to December 20, 2026. Of the 19 visits, 16 have a booking on record and 3 only have the visit. One more homeowner found our website and hired us for $1,100. That job is not in the total.</p></details>
+ <details><summary>How did you count your numbers?</summary><p>We counted people who answered a Facebook or Instagram ad for our flooring company from September to December 20, 2026. Of the 19 visits, 16 have a booking on record and 3 only have the visit. One more homeowner found our website and hired us for $1,100. That job is not in the total. The newest job, $10,472, was just sold and is not installed yet.</p></details>
 </div></section>
 
 <section class="book" id="book">
@@ -479,7 +479,7 @@ $('#pins').innerHTML=pins.map((p,i)=>`<div class="pin" style="--x:${p[0]}%;--y:$
 
 /* 81 homes cut from the same picture: 7 lit tiles, then 9 dark ones */
 let n=0,homes='';
-for(const[many,kind]of[[3,'won'],[9,'seen'],[7,'lost'],[62,'ask']])for(let i=0;i<many;i++,n++){const t=kind==='ask'?7+(n*5+(n/9|0))%9:n%7;homes+=`<i class="${kind}${n%3===1?' flip':''}" style="--c:${t%4};--r:${t>>2}"></i>`}
+for(const[many,kind]of[[4,'won'],[8,'seen'],[7,'lost'],[62,'ask']])for(let i=0;i<many;i++,n++){const t=kind==='ask'?7+(n*5+(n/9|0))%9:n%7;homes+=`<i class="${kind}${n%3===1?' flip':''}" style="--c:${t%4};--r:${t>>2}"></i>`}
 $('#homes').innerHTML=homes;
 $('#count').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';$$('#count button').forEach(x=>x.setAttribute('aria-pressed',on&&x===b));if(on)$('#homes').dataset.show=b.dataset.show;else delete $('#homes').dataset.show});
 
