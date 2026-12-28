@@ -705,7 +705,7 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
  <div class="pic"><div class="pic-breath"><img src="img/truck.webp" width="2000" height="1126" loading="lazy" alt="A work truck in the driveway of a home with every light on"><video class="bg-vid bg-vid-a" data-src="img/book-truck-loop.mp4" data-min-w="600" muted playsinline preload="none" aria-hidden="true"></video><video class="bg-vid bg-vid-b" data-src="img/book-truck-loop.mp4" data-min-w="600" muted playsinline preload="none" aria-hidden="true"></video></div></div>
  <div class="bookin" data-reveal>
   <h2>See if we fit</h2>
-  <p class="sub">5 quick questions, then a <span style="white-space:nowrap">15-minute</span> call about your jobs, your towns and our price. If we're not sure we fit, we'll say so right here.</p>
+  <p class="sub">6 quick questions, then a <span style="white-space:nowrap">15-minute</span> call about your jobs, your towns and our price. If we're not sure we fit, we'll say so right here.</p>
   <p class="note">Our own flooring ads: $4,649 got 19&nbsp;booked, 12&nbsp;happened, 4&nbsp;hired.</p>
   <div class="quiz" id="quiz"><a class="btn" href="sms:+18159052898">Text us (815) 905-2898</a><a href="https://m.me/1535961199598297" target="_blank" rel="noopener">Message us on Facebook</a></div>
  </div>
@@ -1304,13 +1304,14 @@ const sizes=['$20,000 or more','A mix, some over $20,000','Under $20,000'];
 const demo=LEAD_URL?null:['ok','slow','fail','timefail'].find(d=>d===new URLSearchParams(location.search).get('demo'))||null;
 /* one random id per visit, so a fixed number updates the same lead */
 const id=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
-const who={id,trade:'',town:'',job:'',name:'',phone:'',hp:''};
+const who={id,trade:'',town:'',job:'',name:'',phone:'',email:'',hp:''};
 /* at is the screen showing: '0' to '3' or 'end'. last is what was sent and how it went */
 let shown='0',last=null,sending=false,slowSend=false;
 /* 10 digits, with or without the leading 1 */
 const digits=v=>{if(!/^[\d\s().+-]+$/.test(v))return'';const d=v.replace(/\D/g,'');return d.length===11&&d[0]==='1'?d.slice(1):d.length===10?d:''};
 /* a real US number can't have an area code or middle three starting 0 or 1, or be one digit ten times */
 const real=d=>/^[2-9]\d\d[2-9]\d{6}$/.test(d)&&!/^(\d)\1{9}$/.test(d);
+const mail=v=>/^[^\s@,]+@[^\s@,]+\.[^\s@,]{2,}$/.test(v);
 const fit=w=>w.job!==sizes[2]&&w.trade!=='Flooring';
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 const save=sent=>{
@@ -1373,7 +1374,7 @@ const picker=box=>{const days=openDays(),busy=last.time?.how==='sending',list=el
  top.setAttribute('role','group');top.setAttribute('aria-label','Day');list.setAttribute('role','group');list.setAttribute('aria-label','Time, Central time');
  box.append(el('small',{textContent:'Central time'}),top,list,wait);
  if(days.some(d=>d.day===last.day))show(last.day)};
-const textIt=(sent,extra='')=>el('a',{className:'btn',textContent:'Text it to us',href:'sms:'+cell+'?&body='+encodeURIComponent(`Hi, this is ${sent.name}. Trade: ${sent.trade}. Town: ${sent.town}. Usual job: ${sent.job}. My cell: ${sent.phone}.${extra}`)});
+const textIt=(sent,extra='')=>el('a',{className:'btn',textContent:'Text it to us',href:'sms:'+cell+'?&body='+encodeURIComponent(`Hi, this is ${sent.name}. Trade: ${sent.trade}. Town: ${sent.town}. Usual job: ${sent.job}. My cell: ${sent.phone}. My email: ${sent.email}.${extra}`)});
 const showBusy=()=>{const go=$('#quiz form .btn');if(!go)return;go.disabled=true;go.textContent='Sending...';
  $$('#quiz form input,#quiz .undo').forEach(x=>x.tagName==='INPUT'?x.readOnly=true:x.disabled=true);
  if(slowSend)$('#quiz .wait').textContent='Still sending, hang on.'};
@@ -1387,22 +1388,22 @@ const draw5=(move,focus)=>{const box=$('#quiz');box.textContent='';
  if(demo)box.append(el('small',{className:'preview',textContent:'Preview, nothing is sent'}));
  if(shown==='end'){const{how,sent,time}=last;
   const change=()=>el('button',{type:'button',className:'undo',textContent:'Change the time',onclick:()=>{last.time=null;last.day=null;draw5(1)}});
-  if(how==='saved'&&fit(sent)&&time?.how==='saved'){h.textContent=`You picked ${time.label}.`;
-   box.append(h,el('p',{},'We\'ll text you to confirm, then call ',whole(sent.phone),'. Our number is ',whole('(815) 905-2898'),'.'),el('small',{textContent:'Central time'}),change())}
+  if(how==='saved'&&fit(sent)&&time?.how==='saved'){h.textContent=`Thank you, ${sent.name}.`;
+   box.append(h,el('p',{},el('b',{textContent:`Your call is ${time.label}, Central time.`})),el('p',{},'We\'ll text you to confirm, then call ',whole(sent.phone),'. Our number is ',whole('(815) 905-2898'),'.'),change())}
   else if(how==='saved'&&fit(sent)&&time?.how==='failed'){h.textContent='We have your number, but not sure your time came through.';
    box.append(h,el('p',{textContent:'Press below, then hit send in your text app.'}),textIt(sent,` Time: ${time.label} Central.`),change())}
   else if(how==='saved'&&fit(sent)){h.textContent=`Good so far, ${sent.name}. Pick your 15 minutes.`;
    box.append(h,el('p',{},'We\'ll call ',whole(sent.phone),'. Wrong number? ',el('button',{type:'button',className:'undo fix',disabled:sending,textContent:'Fix it',onclick:()=>{if(!sending)goTo('3','#q-phone')}})));
    picker(box)}
-  else if(how==='saved'){h.textContent=`Got it, ${sent.name}.`;
+  else if(how==='saved'){h.textContent=`Thank you, ${sent.name}.`;
    box.append(h,el('p',{textContent:sent.trade==='Flooring'?'We run our own flooring company, so we need to check your area first. We\'ll text you yes or no by tomorrow night.'
     :'We\'re not sure we fit yet. Our plan is for jobs of $20,000 or more, one company per trade and area. We\'ll text you yes or no by tomorrow night.'}))}
   else{h.textContent='We\'re not sure that sent.';
    box.append(h,el('p',{textContent:'Press below, then hit send in your text app.'}),textIt(sent),back('3'))}}
  else{
-  const now=i=>i===step||(step===3&&i===4);
-  const dots=el('div',{className:'five',innerHTML:[0,1,2,3,4].map(i=>`<i class="${i<step?'did':now(i)?'now':''}">${i<step?tick:i+1}</i>`).join('')});
-  dots.setAttribute('role','img');dots.setAttribute('aria-label',step===3?'Questions 4 and 5 of 5':`Question ${step+1} of 5`);
+  const now=i=>i===step||(step===3&&i>3);
+  const dots=el('div',{className:'five',innerHTML:[0,1,2,3,4,5].map(i=>`<i class="${i<step?'did':now(i)?'now':''}">${i<step?tick:i+1}</i>`).join('')});
+  dots.setAttribute('role','img');dots.setAttribute('aria-label',step===3?'Questions 4, 5 and 6 of 6':`Question ${step+1} of 6`);
   box.append(dots);
   /* a text box with its own label and error line */
   const field=(key,label,props)=>{const miss=el('small',{className:'oops',id:key+'-miss'}),input=el('input',{id:'q-'+key,value:who[key],...props,oninput:()=>{who[key]=input.value;miss.textContent='';input.removeAttribute('aria-invalid')}});
@@ -1414,22 +1415,24 @@ const draw5=(move,focus)=>{const box=$('#quiz');box.textContent='';
    box.append(el('form',{noValidate:true,onsubmit:e=>{e.preventDefault();who.town=town.input.value.trim();if(!who.town){town.bad('Type your town or ZIP.');return town.input.focus()}goTo('2')}},h,town.input,town.miss,
     who.trade==='Flooring'?el('small',{textContent:'We own a flooring company in Woodridge, Illinois. We can\'t take one that works the same towns.'}):'',el('button',{className:'btn',textContent:'Next'})),back('0'))}
   else{h.textContent='Where can we reach you?';
-   const name=field('name','First name',{type:'text',maxLength:40,autocomplete:'given-name'}),num=field('phone','Cell phone',{type:'tel',maxLength:24,autocomplete:'tel'});
+   const name=field('name','First name',{type:'text',maxLength:40,autocomplete:'given-name'}),num=field('phone','Cell phone',{type:'tel',maxLength:24,autocomplete:'tel'}),post=field('email','Email',{type:'email',maxLength:100,autocomplete:'email'});
    const trap=el('input',{type:'text',name:'hp_x7',tabIndex:-1,autocomplete:'off',oninput:()=>who.hp=trap.value});
    const hidden=el('div',{className:'trap'},el('label',{},'Leave this empty',trap));hidden.setAttribute('aria-hidden','true');
    const go=el('button',{className:'btn',textContent:'See if we\'re a fit'}),undo=back('2'),wait=el('div',{className:'wait'});
    wait.setAttribute('role','status');wait.setAttribute('aria-live','polite');
    const submit=e=>{e.preventDefault();if(sending)return;
-    who.name=name.input.value.trim();who.phone=num.input.value.trim();who.hp=trap.value;
+    who.name=name.input.value.trim();who.phone=num.input.value.trim();who.email=post.input.value.trim();who.hp=trap.value;
     const d=digits(who.phone);
     if(!who.name)name.bad('Type your first name.');
     if(!who.phone)num.bad('Type your cell phone number.');else if(!d)num.bad('Type a 10-digit phone number.');else if(!real(d))num.bad('Check that number.');
+    if(!who.email)post.bad('Type your email.');else if(!mail(who.email))post.bad('Check that email.');
     if(!who.name)return name.input.focus();
     if(!d||!real(d))return num.input.focus();
+    if(!mail(who.email))return post.input.focus();
     who.phone=num.input.value=`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
     send()};
-   box.append(h,fit(who)?el('p',{textContent:'Next, you pick the time.'}):'',el('form',{noValidate:true,onsubmit:submit},el('div',{className:'field'},name.label,name.input,name.miss),el('div',{className:'field'},num.label,num.input,num.miss),hidden,go,wait,
-    el('small',{textContent:'By sending, you agree Packed Calendar Ads may call or text this number about ads for your company. Message rates may apply. Reply STOP to stop.'})),undo)}}
+   box.append(h,fit(who)?el('p',{textContent:'Next, you pick the time.'}):'',el('form',{noValidate:true,onsubmit:submit},el('div',{className:'field'},name.label,name.input,name.miss),el('div',{className:'field'},num.label,num.input,num.miss),el('div',{className:'field'},post.label,post.input,post.miss),hidden,go,wait,
+    el('small',{textContent:'By sending, you agree Packed Calendar Ads may call or text this number, or email you, about ads for your company. Message rates may apply. Reply STOP to stop.'})),undo)}}
  const links=el('div',{className:'also2'},el('a',{href:'sms:'+cell,textContent:'Text (815) 905-2898'}),el('a',{href:'tel:'+cell,textContent:'Call'}),
   el('a',{href:(phone?'https://m.me/':'https://www.facebook.com/messages/t/')+chat,target:'_blank',rel:'noopener',textContent:'Message us on Facebook'}));
  box.append(links);
