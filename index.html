@@ -55,7 +55,7 @@ header .wrap{display:flex;align-items:center;gap:28px;min-height:64px;padding-in
 header .btn,nav a{white-space:nowrap;flex:none}
 nav{display:none;gap:4px}
 nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:16px;padding:10px 12px}nav a:hover{color:var(--ink)}
-@media(min-width:1100px){nav{display:flex}}
+@media(min-width:1220px){nav{display:flex}}
 
 /* first screen */
 .hero{position:relative;overflow:hidden;background:var(--deep)}
@@ -76,6 +76,31 @@ nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:16px;padd
 @media(min-width:1240px){.hero{--hh:clamp(600px,calc(100svh/var(--z) - 65px),980px);min-height:var(--hh);display:grid;align-items:center}
  .say{padding-block:36px;max-width:none}.hero h1{font-size:clamp(96px,min(9.4vw,17svh/var(--z)),156px);max-width:5.2em}.say .sub{max-width:27em}
  .scene{position:absolute;right:0;top:0;margin:0;width:clamp(calc(var(--hh)*1.778),100%,calc(var(--hh)*2.3));-webkit-mask:linear-gradient(90deg,transparent 2%,rgba(0,0,0,.55) 26%,#000 44%);mask:linear-gradient(90deg,transparent 2%,rgba(0,0,0,.55) 26%,#000 44%)}}
+
+/* everything they get */
+.get{background:linear-gradient(var(--deep),var(--night))}
+.gethead{display:grid;gap:14px}
+.gethead h2{font-size:clamp(46px,6.4vw,92px)}
+.zero{color:var(--hot);text-shadow:0 0 34px rgba(255,125,42,.45)}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}
+.shelf li{display:grid;grid-template-rows:auto 1fr;border-radius:6px;overflow:hidden;background:var(--paper);color:var(--pen)}
+.shelf img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.shelf div{display:grid;grid-template-columns:1fr auto;align-content:start;align-items:start;gap:4px 8px;padding:12px 12px 14px}
+.shelf b{font:900 clamp(23px,2.5vw,33px)/1 var(--big);text-wrap:balance}
+.shelf em{font:900 clamp(31px,3.6vw,50px)/.86 var(--big);font-style:normal;color:#b54a07}
+.shelf p{grid-column:1/-1;font-size:16px;line-height:1.35;color:var(--pen2)}
+.whole{display:grid;gap:22px 56px;align-items:center;margin-top:34px;padding-top:30px;border-top:3px solid var(--line)}
+.whole dl{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:6px 22px}
+.whole dt{grid-column:1/-1;padding-bottom:clamp(0px,calc(28px - 2vw),20px);font:800 clamp(28px,3.2vw,40px)/1 var(--big)}
+.whole dd{font:900 clamp(54px,9vw,112px)/.8 var(--big);white-space:nowrap}
+.whole s{color:var(--mute);text-decoration-color:var(--hot);text-decoration-thickness:.09em}
+.whole dd.zero{font-size:clamp(96px,16vw,190px)}
+.whole .btn{margin-top:18px}.whole a:not(.btn){white-space:nowrap;padding-block:12px}
+.also{display:grid;gap:10px 28px;margin-top:44px;padding:18px 20px;background:var(--panel);border-radius:6px}
+.also ul{display:flex;flex-wrap:wrap;gap:8px 28px}
+.also li{display:flex;gap:10px;align-items:center;font-size:17px;font-weight:600}
+.also svg{width:22px;height:22px;flex:none;color:var(--hot)}
+@media(min-width:900px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.shelf div{padding:16px 16px 18px}.whole{grid-template-columns:auto 1fr}.also{grid-template-columns:auto 1fr;align-items:center;padding:18px 24px}}
 
 /* our numbers */
 .own{display:grid;gap:28px 56px;align-items:center}
@@ -147,10 +172,11 @@ figcaption{font-size:15px;color:var(--mute);padding-top:8px}
 .sheet h3{font-size:17px;color:#a8430a}
 .rows{display:grid}
 .rows>*{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule)}
-.rows svg{width:20px;height:20px;flex:none;color:#b54a07;align-self:center}
 .rows b{white-space:nowrap;flex:none}
 .sum{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:10px;font-weight:700}
 .sum output,.sum strong{font:900 38px/1 var(--big);white-space:nowrap}
+.nil{color:#b54a07;font-size:52px}
+.sheet .sum a{display:inline-block;padding-block:11px;font-weight:600;font-size:16px;color:#a8430a}
 .sum s{color:#7d8a80;font-weight:700;font-size:28px}
 .slide{display:grid;gap:2px}
 .slide label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
@@ -263,7 +289,29 @@ details li{padding:3px 0 3px 18px;position:relative}details li::before{content:"
 .book .pic::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--deep))}
 .bookin{position:relative;z-index:1;display:grid;gap:20px;padding:0 var(--g) clamp(56px,8vw,96px);margin-top:-30px}
 .bookin>.btn{justify-self:start;min-height:64px;padding-inline:34px;font-size:20px;box-shadow:0 0 34px rgba(255,125,42,.5)}
-@media(min-width:1000px){.book{min-height:780px;display:grid;align-items:center}.book .pic{position:absolute;inset:0;height:auto}.book .pic img{object-position:100% 50%}.book .pic::after{inset:0;height:auto;background:linear-gradient(90deg,var(--deep) 30%,rgba(4,23,27,.72) 52%,transparent 76%)}.bookin{margin:0;padding-top:80px}}
+@media(min-width:1000px){.book{min-height:900px;display:grid;align-items:start}.book .pic{position:absolute;inset:0;height:auto}.book .pic img{object-position:100% 50%}.book .pic::after{inset:0;height:auto;background:linear-gradient(90deg,var(--deep) 30%,rgba(4,23,27,.72) 52%,transparent 76%)}.bookin{margin:0;padding-top:100px}.quiz{min-height:353px;align-content:start}}
+
+/* 5 questions before the call */
+.quiz{color-scheme:light;display:grid;gap:18px;width:100%;max-width:600px;padding:clamp(18px,3vw,30px);border-radius:10px;background:var(--paper);color:var(--pen);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.quiz form,.quiz section{display:grid;gap:16px}
+.quiz h3{font:800 clamp(28px,3.2vw,38px)/1.05 var(--big);text-wrap:balance;outline:0}
+.five{display:flex;gap:6px}
+.five i{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;background:#e6dcc3;color:#16110c;font:900 20px/1 var(--big)}
+.five i.did{background:var(--hot)}.five i.now{box-shadow:0 0 0 3px var(--pen)}
+.five svg{width:20px;height:20px}
+.pickone{display:grid;gap:8px}
+.pickone.two{grid-template-columns:1fr 1fr}
+.quiz button:not(.btn,.undo){min-height:56px;padding:8px 14px;border:2px solid #c9bd9f;border-radius:8px;background:#fffdf7;text-align:left;font-weight:700;line-height:1.25;cursor:pointer}
+.quiz button:not(.btn,.undo):hover{border-color:#b54a07;background:#fff}
+.quiz input{width:100%;min-height:56px;padding:8px 14px;border:2px solid #7d7257;border-radius:8px;background:#fff;font-size:18px}
+.quiz .btn{width:100%;min-height:60px;text-align:center}
+.undo{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:#a8430a;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.quiz dl{display:grid;border-top:1px solid var(--rule)}
+.quiz dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.quiz dd{font-weight:700;text-align:right;overflow-wrap:anywhere}
+.quiz small{font-size:15px;line-height:1.45;color:var(--pen2)}.quiz small:empty{display:none}
+.quiz a:not(.btn){color:#a8430a;font-weight:650;padding-block:11px}
+.quiz :focus-visible{outline-color:#b54a07}
 
 footer{border-top:1px solid #123b43;background:var(--deep);padding:36px var(--g) 44px;font-size:16px;color:var(--mute)}
 footer .wrap{display:grid;gap:18px}
@@ -276,7 +324,7 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
 
 <header><div class="wrap">
  <a class="mark" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#ff7d2a" d="M8 0a2 2 0 0 1 2 2v1h8V2a2 2 0 0 1 4 0v1h1a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h1V2a2 2 0 0 1 2-2z"/><path fill="#04171b" d="M5 10h5v5H5zM11.5 10h5v5h-5zM18 10h5v5h-5zM5 17h5v5H5zM11.5 17h5v5h-5zM18 17h5v5h-5z"/></svg>Packed Calendar Ads</a>
- <nav aria-label="Page sections"><a href="#numbers">Our numbers</a><a href="#price">The price</a><a href="#promise">The promise</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
+ <nav aria-label="Page sections"><a href="#get">What you get</a><a href="#numbers">Our numbers</a><a href="#price">The price</a><a href="#promise">The promise</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
  <a class="btn sm" href="#book">Book a call</a>
 </div></header>
 
@@ -286,13 +334,36 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
   <p class="who">For remodelers and home pros with a crew and jobs of $20,000 or more</p>
   <h1>10 booked visits in 90 days.</h1>
   <p class="sub">We run your Facebook and Instagram ads until homeowners are on your calendar. Don't get 10? Our fee is $0 until you do. You still pay Facebook for the ads.</p>
-  <div class="go"><a class="btn" href="#book">Book a 15-minute call</a><a href="#numbers">See our own numbers</a></div>
+  <div class="go"><a class="btn" href="#book">Book a 15-minute call</a><a href="#get">See what's in the $0 setup</a></div>
  </div>
  <div class="scene">
   <picture><source media="(max-width:599px)" srcset="img/street-tall.webp" width="1100" height="1366"><img src="img/street.webp" width="2200" height="1238" alt="A neighborhood at night. Ten homes have their lights on, each marked with a numbered pin." fetchpriority="high"></picture>
   <div id="pins" aria-hidden="true"></div>
  </div>
 </section>
+
+<section class="band get" id="get"><div class="wrap">
+ <div class="gethead">
+  <h2>We build it all. Setup is <span class="zero">$0.</span></h2>
+  <p class="sub">You get all 8 with the 12-month plan. Without a plan, they cost $7,500.</p>
+ </div>
+ <ul class="shelf">
+  <li><img src="img/get-website.webp" width="800" height="600" alt="A laptop showing a remodeler's website with a finished kitchen"><div><b>Your website</b><em>$0</em><p>Shows your best jobs. Easy on a phone.</p></div></li>
+  <li><img src="img/get-film.webp" width="800" height="600" alt="A video camera filming a finished kitchen"><div><b>1 sales video</b><em>$0</em><p>You and your work, filmed at your job.</p></div></li>
+  <li><img src="img/get-ad.webp" width="800" height="600" alt="A phone playing a video of a new bathroom"><div><b>1 video ad</b><em>$0</em><p>Filmed the same day.</p></div></li>
+  <li><img src="img/get-form.webp" width="800" height="600" alt="A clipboard with four questions checked off"><div><b>Lead form</b><em>$0</em><p>Asks the job, the budget and the town.</p></div></li>
+  <li><img src="img/get-booking.webp" width="800" height="600" loading="lazy" alt="A hand picking a lit day on a calendar"><div><b>Online booking</b><em>$0</em><p>Homeowners pick their own time.</p></div></li>
+  <li><img src="img/get-texts.webp" width="800" height="600" loading="lazy" alt="A phone with three glowing text messages"><div><b>Auto texts</b><em>$0</em><p>They answer, confirm and remind.</p></div></li>
+  <li><img src="img/get-offer.webp" width="800" height="600" loading="lazy" alt="A magnet pulling in small houses"><div><b>A better offer</b><em>$0</em><p>We help you build one homeowners want.</p></div></li>
+  <li><img src="img/get-account.webp" width="800" height="600" loading="lazy" alt="A key in front of a laptop with a chart"><div><b>Ad account</b><em>$0</em><p>Set up for you. You own it.</p></div></li>
+ </ul>
+ <div class="whole">
+  <dl><dt>Your whole setup</dt><dd><s>$7,500</s></dd><dd class="zero">$0</dd></dl>
+  <div><p class="sub">When you stay 12 months. Leave early and you pay back part of it. <a href="#leaving">See how much</a></p>
+  <a class="btn" href="#book">See if you're a fit</a></div>
+ </div>
+ <div class="also"><h3>Your monthly fee also covers</h3><ul id="also"><li>Website hosting</li><li>Booking and text tools</li><li>2 new ads every month</li></ul></div>
+</div></section>
 
 <section class="band" id="numbers"><div class="wrap">
  <div class="own">
@@ -353,14 +424,7 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
   </fieldset>
   <div>
    <h3>Setup, once</h3>
-   <ul class="rows" id="setup-list">
-    <li>Website with a lead form and online booking</li>
-    <li>Texts that answer, confirm and remind homeowners</li>
-    <li>1 sales video and 1 video ad, filmed at your job</li>
-    <li>Help building an offer homeowners want</li>
-    <li>Ads set up in an account you own</li>
-   </ul>
-   <p class="sum"><span>Setup</span><output id="setup"><s>$7,500</s> Included</output></p>
+   <p class="sum"><span>All 8 pieces<br><a href="#get">See them</a></span><output id="setup"><s>$7,500</s> <span class="nil">$0</span></output></p>
   </div>
   <div>
    <h3>Every month</h3>
@@ -455,16 +519,15 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
  <div class="pic"><img src="img/truck.webp" width="2000" height="1126" loading="lazy" alt="A work truck in the driveway of a home with every light on"></div>
  <div class="bookin">
   <h2>Book a 15-minute call</h2>
-  <p class="sub">We look at your jobs and your area. If it's not a fit, we'll tell you.</p>
-  <a class="btn" data-chat href="https://m.me/1535961199598297" target="_blank" rel="noopener">Message us on Facebook</a>
-  <p class="note">Tell us your trade, your town and a good time to talk. We'll write back and set the call.</p>
+  <p class="sub">5 quick questions first. If it's not a fit, we'll tell you right here.</p>
+  <div class="quiz" id="quiz"><a class="btn" href="https://m.me/1535961199598297" target="_blank" rel="noopener">Message us on Facebook</a></div>
  </div>
 </section>
 </main>
 
 <footer><div class="wrap">
  <a class="mark" href="#top">Packed Calendar Ads</a>
- <nav aria-label="Footer"><a href="#numbers">Our numbers</a><a href="#price">The price</a><a href="#promise">The promise</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
+ <nav aria-label="Footer"><a href="#get">What you get</a><a href="#numbers">Our numbers</a><a href="#price">The price</a><a href="#promise">The promise</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
  <p>Packed Calendar Ads. We also own DuPage Floor Pros in Woodridge, Illinois.</p>
  <a class="fb" href="https://www.facebook.com/profile.php?id=61598278135252" target="_blank" rel="noopener">Our Facebook page</a>
 </div></footer>
@@ -488,13 +551,13 @@ for(const r of $$('.ba input')){const set=()=>r.parentNode.style.setProperty('--
 
 /* the estimate */
 const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
-for(const li of $$('#setup-list li,#yes li'))li.innerHTML=li.closest('#yes')?tick+`<span>${li.innerHTML}</span>`:`<span>${li.innerHTML}</span>`+tick;
+for(const li of $$('#also li,#yes li'))li.innerHTML=tick+`<span>${li.innerHTML}</span>`;
 for(const li of $$('#no li'))li.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'+`<span>${li.innerHTML}</span>`;
 for(const s of $$('summary'))s.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>');
 const price=()=>{const fee=+$('#budget').value,long=$('#plan-long').checked,m=Math.round(3000/fee*10)/10;
  $('#budget').style.setProperty('--f',(fee-1500)/15+'%');$('#budget').setAttribute('aria-valuetext',usd(fee)+' a month');
  $('#budget-out').textContent=usd(fee);$$('[data-fee]').forEach(e=>e.textContent=usd(fee));$('#total').textContent=usd(fee*2);
- $('#setup').innerHTML=long?'<s>$7,500</s> Included':'$7,500';
+ $('#setup').innerHTML=long?'<s>$7,500</s> <span class="nil">$0</span>':'$7,500';
  $('#dayone').textContent=usd(long?fee*2:7500+fee);
  $('#dayone-why').textContent=long?'The first and last month of our fee.':'The setup and the first month of our fee.';
  $('#cover').textContent=`One $20,000 job pays for about ${m} month${m===1?'':'s'}, if you keep 30% of it. That's math, not a promise.`;
@@ -517,6 +580,44 @@ const draw=()=>{const s=$('#screen');let h,step;
 $('#screen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.go){at=+d.go;said=[];slot=''}else if(d.say){said[at-1]=d.say;at++}else slot=d.slot;draw()});
 draw();
+
+/* 5 questions before the call. The answers are typed into a Facebook message. This page saves and sends nothing. */
+const chat='1535961199598297',phone=/android|iphone|ipad|ipod/i.test(navigator.userAgent);
+const five=[
+ {k:'Work',q:'What kind of work do you do?',a:['Remodeling','Flooring','Roofing or siding','Windows or doors','Decks or outdoor','Something else']},
+ {k:'Usual job',q:'How big is your usual job?',a:['$20,000 or more','$10,000 to $20,000','Under $10,000']},
+ {k:'Crew',q:'Do you have a crew ready for more work?',a:['Yes, we can take more','No, we\'re booked up','Not yet, it\'s just me']},
+ {k:'$3,000 a month',q:'Ads plus our fee start at $3,000 a month. Does that work for you?',a:['Yes','Not right now']},
+ {k:'Town',q:'What town do you work in?'}];
+let got=[];
+const judge=()=>got[1]===five[1].a[2]?['Not a fit right now.','With ads and our fee on top, jobs under $10,000 leave you too little. We\'d rather say it now than after you pay.']
+ :got[2]===five[2].a[1]?['You\'re booked up. That\'s a good problem.','Come back when you have room. More visits won\'t help you today.']
+ :got[2]===five[2].a[2]?['Come back when you have a crew.','10 visits in 90 days is a lot for one person.']
+ :got[3]===five[3].a[1]?['Not yet, and that\'s fine.','Never put money into ads that you can\'t afford to lose. Come back when $3,000 a month is comfortable.']
+ :null;
+const link=text=>(phone?'https://m.me/'+chat:'https://www.facebook.com/messages/t/'+chat)+'?text='+encodeURIComponent(text);
+const ask5=(move)=>{const box=$('#quiz'),n=got.length,no=judge(),end=no||n===5;box.textContent='';
+ const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+ const undo=n?el('button',{type:'button',className:'undo',textContent:end?'Change my answers':'Back',onclick:()=>{end?got=[]:got.pop();ask5(1)}}):'';
+ let h;
+ if(!end){const step=five[n];
+  box.append(el('div',{className:'five',innerHTML:five.map((_,i)=>`<i class="${i<n?'did':i===n?'now':''}">${i<n?tick:i+1}</i>`).join('')}));
+  box.firstChild.setAttribute('role','img');box.firstChild.setAttribute('aria-label',`Question ${n+1} of 5`);
+  if(step.a){h=el('h3',{textContent:step.q,tabIndex:-1});
+   box.append(h,el('div',{className:'pickone'+(step.a.length>3?' two':'')},...step.a.map(t=>el('button',{type:'button',textContent:t,onclick:()=>{got.push(t);ask5(1)}}))),undo)}
+  else{h=el('h3',{tabIndex:-1},el('label',{htmlFor:'town',textContent:step.q}));
+   const town=el('input',{id:'town',name:'town',type:'text',required:true,maxLength:60,autocomplete:'address-level2'});
+   box.append(el('form',{onsubmit:e=>{e.preventDefault();const v=town.value.trim();if(!v)return town.focus();got.push(v);ask5(1)}},h,town,el('button',{className:'btn',textContent:'See if we\'re a fit'})),undo)}}
+ else{const close=got[1]===five[1].a[1];h=el('h3',{tabIndex:-1,textContent:no?no[0]:close?'This could work.':'You look like a fit.'});
+  const text=(no?'Hi, I have a question.':'Hi, I\'d like to book a 15-minute call.')+got.map((g,i)=>` ${five[i].k}: ${g}.`).join('');
+  const copied=el('small');
+  const go=el('a',{href:link(text),target:'_blank',rel:'noopener',onclick:()=>{navigator.clipboard?.writeText(text).then(()=>copied.textContent='We copied your answers too. If they don\'t show up in the message, paste them.',()=>{})}});
+  if(no){go.textContent='Have a question? Message us';box.append(h,el('p',{textContent:no[1]}),go,copied,undo)}
+  else{go.className='btn';go.textContent='Send my answers on Messenger';
+   box.append(h,el('p',{textContent:close?'Our price is built for jobs of $20,000 or more, so we\'ll check your numbers together on the call.':'We take one company per trade in each area. Send us your answers and we\'ll check yours.'}),
+    el('dl',{},...got.map((g,i)=>el('div',{},el('dt',{textContent:five[i].k}),el('dd',{textContent:g})))),go,el('small',{textContent:'It opens a message with your answers typed in. We only see them if you press send.'}),copied,undo)}}
+ if(move)h.focus({preventScroll:true})};
+ask5();
 
 /* links that point into a closed question open it */
 const reveal=()=>{const d=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS')d.open=true};
