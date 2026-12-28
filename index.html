@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Packed Calendar Ads</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="10 booked visits in 90 days for remodelers and home pros with a crew. If you don't get them, our fee is $0 until you do.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Packed Calendar Ads">
+<meta property="og:description" content="10 booked visits in 90 days for remodelers and home pros with a crew. If you don't get them, our fee is $0 until you do.">
+<meta property="og:url" content="https://aiplug.github.io/packed-calendar-ads/">
+<meta property="og:image" content="https://aiplug.github.io/packed-calendar-ads/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="We run the ads. You get booked.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Big+Shoulders+Display:wght@700..900&display=swap">
+<style>
+/* one night palette for every theme: the page is a neighborhood after dark */
+:root{color-scheme:dark;--g:max(5%,16px,calc(50% - 620px));--z:1;--night:#062026;--deep:#04171b;--panel:#0b2f37;--line:#24505a;--ink:#f7f2e7;--mute:#b0c8ca;--hot:#ff7d2a;--glow:#ffb469;--paper:#f9f3e5;--pen:#11262b;--pen2:#4c6166;--rule:#d9cfb8;
+--big:"Big Shoulders Display","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(80px*var(--z));scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;zoom:var(--z)}
+@media(min-width:1900px){:root{--z:1.2}}@media(min-width:2500px){:root{--z:1.5}}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font:900 clamp(42px,5.6vw,74px)/.98 var(--big);letter-spacing:-.005em;text-wrap:balance}
+h3{font:700 19px/1.3 Archivo,Arial,sans-serif}
+a{color:var(--glow);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:4px}
+.band{padding:clamp(56px,7.4vw,104px) var(--g)}
+.wrap{max-width:1240px;margin-inline:auto}
+.sub{color:var(--mute);font-size:19px;max-width:34em;text-wrap:pretty}
+.note{font-size:15px;color:var(--mute);max-width:44em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 26px;border:0;border-radius:8px;background:var(--hot);color:#16110c;font-weight:750;font-size:18px;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:#ff9550}
+.btn.sm{min-height:44px;padding:6px 18px;font-size:16px}
+.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.btn.line:hover{background:var(--panel)}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:rgba(4,23,27,.96);border-bottom:1px solid #123b43}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:64px;padding-inline:var(--g);max-width:none}
+.mark{display:flex;align-items:center;gap:9px;min-height:44px;font:900 27px/1 var(--big);color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.mark svg{width:26px;height:26px;flex:none}
+@media(max-width:480px){.mark{font-size:clamp(18px,5.4vw,25px);gap:7px}.mark svg{width:22px;height:22px}header .wrap{gap:12px}}
+@media(max-width:350px){.mark{font-size:17px}header .btn.sm{padding-inline:11px}}
+header .btn,nav a{white-space:nowrap;flex:none}
+nav{display:none;gap:4px}
+nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:16px;padding:10px 12px}nav a:hover{color:var(--ink)}
+@media(min-width:1100px){nav{display:flex}}
+
+/* first screen */
+.hero{position:relative;overflow:hidden;background:var(--deep)}
+.say{position:relative;z-index:2;padding:clamp(30px,6vw,56px) var(--g) 0;display:grid;gap:18px;justify-items:start}
+.hero h1{font-size:clamp(66px,17.6vw,132px);line-height:.88;padding-bottom:.07em}
+.who{font-weight:700;color:var(--glow);font-size:17px;line-height:1.35}
+.say .sub{color:var(--ink);max-width:31em}
+.say .sub b{white-space:nowrap}
+.go{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.go a:not(.btn){padding:12px 0;font-weight:650}
+.scene{position:relative;aspect-ratio:1100/1366;margin-top:-84px;-webkit-mask:linear-gradient(transparent,#000 24%);mask:linear-gradient(transparent,#000 24%)}
+.scene img{width:100%;height:100%;object-fit:cover}
+.pin{position:absolute;left:var(--tx);top:var(--ty);width:calc(clamp(25px,7vw,32px)*var(--k,1));aspect-ratio:1;transform:translate(-50%,-122%);transform-origin:50% 122%;animation:pop .5s cubic-bezier(.3,1.5,.6,1) both;animation-delay:calc(var(--i)*.15s + .35s)}
+.pin b{display:grid;place-items:center;width:100%;height:100%;border-radius:50% 50% 0 50%;rotate:45deg;background:var(--hot);box-shadow:0 0 0 2px #2a1204,0 0 18px 3px rgba(255,125,42,.55)}
+.pin span{rotate:-45deg;color:#1b0d03;font:900 calc(clamp(16px,4.6vw,21px)*var(--k,1))/1 var(--big)}
+@keyframes pop{from{transform:translate(-50%,-122%) scale(0)}}
+@media(min-width:600px){.scene{aspect-ratio:2200/1238;margin-top:-50px}.pin{left:var(--x);top:var(--y);width:calc(clamp(26px,2.9vw,40px)*var(--k,1))}.pin span{font-size:calc(clamp(17px,1.95vw,27px)*var(--k,1))}}
+@media(min-width:1240px){.hero{--hh:clamp(600px,calc(100svh/var(--z) - 65px),980px);min-height:var(--hh);display:grid;align-items:center}
+ .say{padding-block:36px;max-width:none}.hero h1{font-size:clamp(96px,min(9.4vw,17svh/var(--z)),156px);max-width:5.2em}.say .sub{max-width:27em}
+ .scene{position:absolute;right:0;top:0;margin:0;width:clamp(calc(var(--hh)*1.778),100%,calc(var(--hh)*2.3));-webkit-mask:linear-gradient(90deg,transparent 2%,rgba(0,0,0,.55) 26%,#000 44%);mask:linear-gradient(90deg,transparent 2%,rgba(0,0,0,.55) 26%,#000 44%)}}
+
+/* our numbers */
+.own{display:grid;gap:28px 56px;align-items:center}
+.own>div{display:grid;gap:18px}
+.own figure{position:relative}
+.own img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 62%;border-radius:10px}
+figcaption{font-size:15px;color:var(--mute);padding-top:8px}
+#homes{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin-top:44px}
+#homes i{aspect-ratio:1;border-radius:3px;background:url(img/homes.webp) calc(var(--c)*33.3333%) calc(var(--r)*33.3333%)/400% 400%;transition:opacity .2s}
+#homes .flip{transform:scaleX(-1)}
+#homes .won{box-shadow:0 0 0 3px var(--hot),0 0 20px 4px rgba(255,125,42,.65);z-index:1;position:relative}
+#homes .lost{filter:brightness(.62) saturate(.55)}
+#homes[data-show] i{opacity:.13}
+#homes[data-show=ask] i,#homes[data-show=booked] :is(.won,.seen,.lost),#homes[data-show=seen] :is(.won,.seen),#homes[data-show=won] .won{opacity:1}
+.count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:20px}
+.count button{display:grid;align-content:start;gap:2px;text-align:left;border:0;background:var(--panel);padding:16px;cursor:pointer;border-radius:3px}
+.count button:hover{background:#10404a}.count button[aria-pressed=true]{background:#15505c}
+.count b{font:900 clamp(58px,8vw,104px)/.9 var(--big)}
+.count span{font-size:17px;line-height:1.35}
+.cash{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;margin-top:44px;font:900 clamp(38px,6vw,82px)/1 var(--big)}
+.cash span{white-space:nowrap}.cash small{font:600 17px/1.3 Archivo,Arial,sans-serif;color:var(--mute);display:block;margin-bottom:6px}
+.cash svg{width:.9em;height:.62em;flex:none;align-self:center;color:var(--hot)}
+.label{margin-top:26px;padding:18px 20px;border:2px solid var(--glow);border-radius:8px;max-width:62em;font-size:17px}
+@media(min-width:700px){#homes{grid-template-columns:repeat(27,1fr);gap:4px}.count{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}}
+@media(min-width:900px){.own{grid-template-columns:1.25fr 1fr}.own img{aspect-ratio:16/11}}
+
+/* one job, start to finish */
+.story{background:var(--deep)}
+.story .wrap{display:grid;gap:36px 56px}
+.days{display:grid;gap:0;margin-top:26px}
+.days li{position:relative;padding:0 0 24px 34px}
+.days li::before{content:"";position:absolute;left:3px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--hot)}
+.days li:not(:last-child)::after{content:"";position:absolute;left:9px;top:24px;bottom:-2px;width:2px;background:var(--line)}
+.days b{display:block;font-size:19px}.days li:last-child b{font:900 clamp(48px,6vw,72px)/1 var(--big);color:var(--glow)}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ba{--v:50%;position:relative;overflow:hidden;border-radius:10px;aspect-ratio:4/5;background:#0a2a31}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .was{clip-path:inset(0 calc(100% - var(--v)) 0 0)}
+.ba::after{content:"";position:absolute;inset:0 auto 0 var(--v);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.ba u{position:absolute;left:var(--v);top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;pointer-events:none;z-index:2;display:grid;place-items:center;color:#11262b;text-decoration:none}
+.ba u svg{width:24px}
+.ba em{position:absolute;bottom:10px;font-style:normal;font-weight:700;font-size:15px;background:rgba(4,23,27,.86);padding:4px 10px;border-radius:5px;pointer-events:none}
+.ba em:nth-of-type(1){left:10px}.ba em:nth-of-type(2){right:10px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:3}
+.ba:has(:focus-visible){outline:3px solid var(--glow);outline-offset:3px}
+.wrong{display:grid;gap:4px;margin-top:8px}
+.wrong li{display:grid;gap:4px;background:var(--panel);padding:20px 22px;border-radius:3px}
+.wrong b{font:800 30px/1.05 var(--big)}
+@media(min-width:900px){.story .wrap{grid-template-columns:.85fr 1.15fr;align-items:center}.wide{grid-column:1/-1}.wrong{grid-template-columns:1fr 1fr}}
+
+/* the estimate */
+.offer{display:grid;gap:40px 64px;align-items:start}
+.lead{display:grid;gap:18px}
+.lead img{border-radius:10px;margin-top:10px}
+.pad{position:relative;isolation:isolate;max-width:640px;width:100%;margin-inline:auto}
+.pad::before,.pad::after{content:"";position:absolute;inset:4px;z-index:-1;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.pad::before{background:#ffb9c5;transform:rotate(1.5deg) translate(5px,8px)}
+.pad::after{background:#ffe27d;transform:rotate(-1.1deg) translate(-4px,5px)}
+.sheet{color-scheme:light;background:var(--paper);color:var(--pen);border-radius:4px;padding:clamp(18px,3.4vw,34px);display:grid;gap:20px}
+.sheet .top{display:flex;justify-content:space-between;align-items:end;gap:14px;border-bottom:3px double var(--pen);padding-bottom:12px}
+.sheet .top b{font:900 clamp(40px,6vw,56px)/.9 var(--big)}
+.sheet .top span{text-align:right;font-size:15px;line-height:1.35;color:var(--pen2)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:0;margin:0;padding:0}
+.pick legend{padding:0 0 8px;font-weight:700}
+.pick label{position:relative;display:grid;place-items:center;text-align:center;min-height:52px;padding:8px 10px;border-radius:6px;box-shadow:inset 0 0 0 2px #c9bd9f;font-weight:700;line-height:1.2;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick label:has(:checked){background:var(--pen);color:var(--paper);box-shadow:none}
+.pick label:has(:focus-visible){outline:3px solid #b54a07;outline-offset:2px}
+.sheet h3{font-size:17px;color:#a8430a}
+.rows{display:grid}
+.rows>*{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.rows svg{width:20px;height:20px;flex:none;color:#b54a07;align-self:center}
+.rows b{white-space:nowrap;flex:none}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:10px;font-weight:700}
+.sum output,.sum strong{font:900 38px/1 var(--big);white-space:nowrap}
+.sum s{color:#7d8a80;font-weight:700;font-size:28px}
+.slide{display:grid;gap:2px}
+.slide label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.slide output{font:900 34px/1 var(--big)}
+.sheet input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+.sheet input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--hot) var(--f,0%),#dccfae var(--f,0%))}
+.sheet input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--hot) var(--f,0%),#dccfae var(--f,0%))}
+.sheet input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-11px;border-radius:50%;background:var(--pen);border:4px solid var(--paper);box-shadow:0 0 0 2px var(--pen)}
+.sheet input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--pen);border:4px solid var(--paper);box-shadow:0 0 0 2px var(--pen)}
+.ends{display:flex;justify-content:space-between;font-size:15px;color:var(--pen2)}
+.due{background:var(--pen);color:var(--paper);margin-inline:calc(clamp(18px,3.4vw,34px)*-1);padding:16px clamp(18px,3.4vw,34px)}
+.due .sum{padding:0}.due .sum output{font-size:52px;color:var(--glow)}.due p{font-size:16px}
+.sheet .fine{font-size:15px;line-height:1.5;color:var(--pen2)}
+.sheet .fine a,.rules a{padding-block:14px}
+.sheet .btn{width:100%}.sheet .fine a{color:#a8430a}
+@media(min-width:1000px){.offer{grid-template-columns:1fr 1.05fr}.lead{position:sticky;top:104px}}
+
+/* the promise */
+.hotband{background:var(--hot);color:#1a0d04}
+.hotband a{color:#1a0d04}
+.punch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 8px;max-width:360px;margin:28px 0 46px}
+.punch li{display:grid;place-items:center;aspect-ratio:1;border-radius:50% 50% 0 50%;rotate:45deg;background:#1a0d04;color:var(--glow)}
+.punch span{rotate:-45deg;font:900 clamp(28px,7.5vw,34px)/1 var(--big)}
+.vow{font:800 clamp(30px,3.9vw,50px)/1.06 var(--big);max-width:24em;text-wrap:balance}
+.rules{display:grid;gap:0;margin-top:34px;border-top:3px solid #1a0d04}
+.rules div{padding:18px 0;border-bottom:1px solid rgba(26,13,4,.4)}
+.rules h3{font:800 27px/1.1 var(--big);margin-bottom:6px}
+.hotband .last{margin-top:22px;font-weight:650;max-width:44em}
+@media(min-width:760px){.punch{grid-template-columns:repeat(10,minmax(0,1fr));max-width:none;gap:clamp(8px,1.4vw,18px);margin-bottom:clamp(40px,4.4vw,58px)}.punch span{font-size:clamp(30px,4.3vw,58px)}.rules{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}}
+@media(min-width:1100px){.rules{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px}.rules div{border:0}}
+
+/* how it works, with the phone */
+.how{display:grid;gap:44px 64px;align-items:center;margin-top:36px}
+.steps{display:grid;gap:4px}
+.steps li{display:grid;grid-template-columns:clamp(112px,31vw,190px) 1fr;gap:18px;align-items:center;background:var(--deep);border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 2px transparent}
+.steps li.on{background:var(--panel)}
+.steps img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.steps div{padding:12px 14px 12px 0}
+.steps b{display:block;font:800 clamp(25px,3vw,32px)/1.05 var(--big)}
+.steps p{font-size:16px;line-height:1.4;color:var(--mute);margin-top:4px}
+.try{display:grid;gap:16px;justify-items:center}
+.try h3{text-align:center}
+.phone{width:min(100%,318px);border-radius:46px;padding:12px;background:linear-gradient(145deg,#38464a,#0a1012 42%,#1b2528);box-shadow:0 0 0 2px var(--glow),0 0 44px rgba(255,125,42,.5),0 44px 70px rgba(0,0,0,.6)}
+#screen{color-scheme:light;height:500px;overflow:auto;border-radius:34px;background:#fff;color:var(--pen);display:flex;flex-direction:column;gap:10px;padding:20px 16px;font-size:16px;line-height:1.4}
+#screen img{border-radius:8px;aspect-ratio:1/1;object-fit:cover;object-position:50% 70%}
+#screen button{min-height:48px;border:2px solid #cfd8d8;background:#fff;border-radius:10px;padding:8px 14px;text-align:left;font-weight:650;cursor:pointer}
+#screen button:hover{border-color:var(--hot)}
+#screen .do{background:var(--hot);border-color:var(--hot);text-align:center;color:#16110c}
+#screen b.t{font:800 29px/1.05 var(--big)}
+#screen small{font-size:14px;color:#51666b}
+.msg{background:#e9eeee;border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:88%}
+.msg.me{background:var(--hot);border-radius:16px 16px 4px 16px;align-self:end}
+.week{width:min(100%,420px)}
+.week table{width:100%;border-collapse:separate;border-spacing:3px;font-size:14px;table-layout:fixed}
+.week th{font-weight:650;color:var(--mute);padding:4px 0;text-align:center}
+.week td{height:38px;background:var(--panel);border-radius:3px;text-align:center;color:var(--mute)}
+.week td.job{background:#174b56;color:var(--ink)}
+.week td.new{background:var(--hot);color:#16110c;font-weight:750}
+@media(min-width:900px){.how{grid-template-columns:1.15fr 1fr}}
+@media(min-width:1000px){.steps li{grid-template-columns:clamp(210px,21vw,268px) 1fr;gap:24px}}
+
+/* five questions */
+.asks{display:grid;margin-top:34px;border-top:1px solid var(--line)}
+.asks>li{display:grid;gap:8px 48px;padding:26px 0;border-bottom:1px solid var(--line)}
+.asks h3{font:800 clamp(28px,3.3vw,40px)/1.04 var(--big);color:var(--glow);text-wrap:balance}
+.asks p{font-size:18px;max-width:38em}
+.asks .split{display:grid;grid-template-columns:1fr 1fr;margin:14px 0;max-width:560px}
+.split span{padding:12px 14px;background:var(--hot);color:#16110c;font-weight:700;line-height:1.3}
+.split span+span{background:var(--paper)}
+.back{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:end;margin-top:16px;max-width:560px}
+.back li{display:grid;gap:5px;font-size:15px;line-height:1.25;color:var(--mute)}
+.back b{color:var(--ink);font:800 clamp(19px,4.6vw,26px)/1 var(--big)}
+.back i{display:block;height:calc(var(--h)*1.05px + 4px);background:var(--hot);border-radius:3px 3px 0 0}
+@media(min-width:860px){.asks>li{grid-template-columns:.8fr 1.2fr}}
+
+/* is it for you */
+.fit{display:grid;gap:4px;margin-top:34px}
+.fit div{padding:26px clamp(20px,3vw,36px);background:var(--panel);border-radius:4px}
+.fit div+div{background:var(--deep)}
+.fit h3{font:800 34px/1 var(--big);margin-bottom:12px}
+.fit li{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:9px 0;font-size:18px;line-height:1.4}
+.fit svg{width:26px;height:26px;color:var(--hot)}.fit div+div svg{color:var(--mute)}
+@media(min-width:800px){.fit{grid-template-columns:1fr 1fr}}
+
+/* first two clients */
+.first{position:relative;background:var(--deep)}
+.lawn{position:relative;container-type:inline-size;overflow:hidden}
+.lawn img{width:100%}
+.sign{position:absolute;top:36.2%;height:30.4%;display:grid;place-items:center;align-content:center;text-align:center;color:#0d2a31;font:900 4.3cqw/.94 var(--big)}
+.sign small{font:700 max(13px,1.4cqw)/1.2 Archivo,Arial,sans-serif;color:#a8430a;margin-bottom:.35cqw}
+.sign:nth-of-type(1){left:25.1%;width:23%}.sign:nth-of-type(2){left:52%;width:21.2%}
+.firstsay{display:grid;gap:18px;padding:36px var(--g) clamp(56px,7vw,92px)}
+.firstsay>div{display:grid;gap:20px;justify-items:start}
+@media(max-width:599px){.lawn img{width:146%;max-width:none;margin-left:-27%}.sign{font-size:6.3cqw}.sign small{font-size:max(13px,3cqw)}.sign:nth-of-type(1){left:9.6%;width:33.6%}.sign:nth-of-type(2){left:48.9%;width:31%}}
+@media(min-width:1000px){.firstsay{grid-template-columns:1fr 1fr;align-items:center;gap:20px 64px;padding-top:56px}}
+
+/* more questions */
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line);margin-top:30px}
+summary{display:flex;justify-content:space-between;gap:18px;align-items:center;min-height:62px;padding:12px 0;font-weight:700;font-size:19px;line-height:1.3;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{width:22px;flex:none;color:var(--hot);transition:rotate .2s}details[open] summary svg{rotate:45deg}
+details>*:not(summary){padding-bottom:20px;max-width:44em;color:#d6e2e2}
+details li{padding:3px 0 3px 18px;position:relative}details li::before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--hot)}
+
+/* book */
+.book{position:relative;background:var(--deep);overflow:hidden}
+.book .pic{position:relative;height:clamp(230px,56vw,420px)}
+.book .pic img{width:100%;height:100%;object-fit:cover;object-position:78% 60%}
+.book .pic::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--deep))}
+.bookin{position:relative;z-index:1;display:grid;gap:20px;padding:0 var(--g) clamp(56px,8vw,96px);margin-top:-30px}
+.bookin>.btn{justify-self:start;min-height:64px;padding-inline:34px;font-size:20px;box-shadow:0 0 34px rgba(255,125,42,.5)}
+@media(min-width:1000px){.book{min-height:780px;display:grid;align-items:center}.book .pic{position:absolute;inset:0;height:auto}.book .pic img{object-position:100% 50%}.book .pic::after{inset:0;height:auto;background:linear-gradient(90deg,var(--deep) 30%,rgba(4,23,27,.72) 52%,transparent 76%)}.bookin{margin:0;padding-top:80px}}
+
+footer{border-top:1px solid #123b43;background:var(--deep);padding:36px var(--g) 44px;font-size:16px;color:var(--mute)}
+footer .wrap{display:grid;gap:18px}
+footer nav{display:flex;flex-wrap:wrap;margin-left:-12px}
+footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:44px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+
+<header><div class="wrap">
+ <a class="mark" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#ff7d2a" d="M8 0a2 2 0 0 1 2 2v1h8V2a2 2 0 0 1 4 0v1h1a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h1V2a2 2 0 0 1 2-2z"/><path fill="#04171b" d="M5 10h5v5H5zM11.5 10h5v5h-5zM18 10h5v5h-5zM5 17h5v5H5zM11.5 17h5v5h-5zM18 17h5v5h-5z"/></svg>Packed Calendar Ads</a>
+ <nav aria-label="Page sections"><a href="#numbers">Our numbers</a><a href="#price">The price</a><a href="#promise">The promise</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
+ <a class="btn sm" href="#book">Book a call</a>
+</div></header>
+
+<main>
+<section class="hero">
+ <div class="say">
+  <p class="who">For remodelers and home pros with a crew and jobs of $20,000 or more</p>
+  <h1>10 booked visits in 90 days.</h1>
+  <p class="sub">We run your Facebook and Instagram ads until homeowners are on your calendar. Don't get 10? Our fee is $0 until you do. You still pay Facebook for the ads.</p>
+  <div class="go"><a class="btn" href="#book">Book a 15-minute call</a><a href="#numbers">See our own numbers</a></div>
+ </div>
+ <div class="scene">
+  <picture><source media="(max-width:599px)" srcset="img/street-tall.webp" width="1100" height="1366"><img src="img/street.webp" width="2200" height="1238" alt="A neighborhood at night. Ten homes have their lights on, each marked with a numbered pin." fetchpriority="high"></picture>
+  <div id="pins" aria-hidden="true"></div>
+ </div>
+</section>
+
+<section class="band" id="numbers"><div class="wrap">
+ <div class="own">
+  <div>
+   <h2>We did it for our own company first.</h2>
+   <p class="sub">DuPage Floor Pros is our flooring company in Woodridge, Illinois. These are its real ad numbers, September to December 2026.</p>
+  </div>
+  <figure><img src="img/crew.webp" width="700" height="862" loading="lazy" alt="An installer taps a new floor plank into place with a mallet, next to a roll of old carpet"><figcaption>On the job with DuPage Floor Pros</figcaption></figure>
+ </div>
+ <div id="homes" role="img" aria-label="81 homes. 3 hired us, 9 more had a visit, 7 booked but the visit never happened, and 62 asked but never booked."></div>
+ <p class="note" style="padding-top:12px">Each house is one homeowner. Tap a number to find them.</p>
+ <div class="count" id="count">
+  <button type="button" data-show="ask" aria-pressed="false"><b>81</b><span>homeowners asked for a price</span></button>
+  <button type="button" data-show="booked" aria-pressed="false"><b>19</b><span>booked a visit</span></button>
+  <button type="button" data-show="seen" aria-pressed="false"><b>12</b><span>visits happened</span></button>
+  <button type="button" data-show="won" aria-pressed="false"><b>3</b><span>hired us</span></button>
+ </div>
+ <div class="cash"><span><small>We put into ads</small>$4,649</span><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="7" role="img" aria-label="became"><path d="M0 16h42M28 3l14 13-14 13"/></svg><span><small>Jobs sold</small>$19,419</span></div>
+ <p class="label"><b>This is our own company, not a client.</b> Our fee is not in these numbers. The ads used Facebook's own form, not the website we build you.</p>
+</div></section>
+
+<section class="band story"><div class="wrap">
+ <div>
+  <h2>One of those jobs, start to finish.</h2>
+  <ol class="days">
+   <li><b>October 1</b>A homeowner in Naperville saw our ad and asked for a price.</li>
+   <li><b>About a week later</b>We went to the house and measured.</li>
+   <li><b>$11,419</b>They hired us on October 23.</li>
+  </ol>
+ </div>
+ <div>
+  <div class="pairs">
+   <figure class="ba"><img src="img/loft-after.webp" alt="After: the loft is empty with new wood-look floors" loading="lazy"><img class="was" src="img/loft-before.webp" alt="Before: the same loft with old carpet, full of boxes and furniture" loading="lazy"><em>Before</em><em>After</em><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></u><input type="range" id="slide-loft" min="4" max="96" value="50" aria-label="Slide to compare the loft before and after"></figure>
+   <figure class="ba"><img src="img/stairs-after.webp" alt="After: the same stairs with new wood-look treads and white risers" loading="lazy"><img class="was" src="img/stairs-before.webp" alt="Before: stairs with worn tan carpet" loading="lazy"><em>Before</em><em>After</em><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></u><input type="range" id="slide-stairs" min="4" max="96" value="50" aria-label="Slide to compare the stairs before and after"></figure>
+  </div>
+  <p class="note" style="padding-top:10px">Real photos of that job. Slide to compare.</p>
+ </div>
+ <div class="wide">
+  <h3 style="font-size:21px;margin-bottom:12px">What didn't go well</h3>
+  <ul class="wrong">
+   <li><b>7 of the 19 visits never happened.</b>So your setup texts every homeowner a reminder.</li>
+   <li><b>Our jobs averaged $6,473.</b>Too small to pay for ads and a fee. So we look for jobs of $20,000 and up.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="price"><div class="wrap offer">
+ <div class="lead">
+  <h2>You send estimates all day. Here's ours.</h2>
+  <p class="sub">Move the slider to see your price.</p>
+  <img src="img/toolbox.webp" width="1000" height="866" loading="lazy" alt="An open toolbox with a website, a form, a calendar, a text message and a video rising out of it">
+ </div>
+ <div class="pad"><form class="sheet" id="estimate">
+  <div class="top"><b>Estimate</b><span>For your company<br>From Packed Calendar Ads</span></div>
+  <fieldset class="pick"><legend>Pick one</legend>
+   <label><input type="radio" name="plan" id="plan-long" value="12" checked>12-month plan</label>
+   <label><input type="radio" name="plan" id="plan-open" value="0">No long contract</label>
+  </fieldset>
+  <div>
+   <h3>Setup, once</h3>
+   <ul class="rows" id="setup-list">
+    <li>Website with a lead form and online booking</li>
+    <li>Texts that answer, confirm and remind homeowners</li>
+    <li>1 sales video and 1 video ad, filmed at your job</li>
+    <li>Help building an offer homeowners want</li>
+    <li>Ads set up in an account you own</li>
+   </ul>
+   <p class="sum"><span>Setup</span><output id="setup"><s>$7,500</s> Included</output></p>
+  </div>
+  <div>
+   <h3>Every month</h3>
+   <div class="slide"><label for="budget">Your ad budget<output id="budget-out">$1,500</output></label>
+    <input type="range" id="budget" min="1500" max="3000" step="250" value="1500"><div class="ends"><span>$1,500</span><span>$3,000</span></div></div>
+   <div class="rows">
+    <p><span>To Facebook, for your ads</span><b data-fee>$1,500</b></p>
+    <p><span>To us, with 2 new ads a month</span><b data-fee>$1,500</b></p>
+   </div>
+   <p class="sum"><span>Total a month</span><output id="total">$3,000</output></p>
+  </div>
+  <div class="due">
+   <p class="sum"><span>Due on day one</span><output id="dayone">$3,000</output></p>
+   <p id="dayone-why">The first and last month of our fee.</p>
+  </div>
+  <p id="cover">One $20,000 job pays for about 2 months, if you keep 30% of it. That's math, not a promise.</p>
+  <a class="btn" href="#book">Book a 15-minute call</a>
+  <p class="fine">Our fee matches your ad budget, up to $3,000 a month. <span id="leave">Leave before 12 months and you pay back part of the setup. <a href="#leaving">See how much</a></span></p>
+ </form></div>
+</div></section>
+
+<section class="band hotband" id="promise"><div class="wrap">
+ <h2>The 10 Visit Promise</h2>
+ <ol class="punch" aria-hidden="true"><li><span>1</span></li><li><span>2</span></li><li><span>3</span></li><li><span>4</span></li><li><span>5</span></li><li><span>6</span></li><li><span>7</span></li><li><span>8</span></li><li><span>9</span></li><li><span>10</span></li></ol>
+ <p class="vow">You get at least 10 booked visits in the first 90 days your ads are live. If you don't, our fee is $0 until you do.</p>
+ <div class="rules">
+  <div><h3>What counts</h3><p>A homeowner from your ads picks a time and confirms it. If they confirm and forget, it still counts.</p></div>
+  <div><h3>What doesn't count</h3><p>Visits they cancel. Fake contact info. Jobs outside your area. Work you don't do.</p></div>
+  <div><h3>If we miss it</h3><p>You only pay Facebook while we catch up. Or leave, owe nothing more, and get your prepaid last month back.</p></div>
+  <div><h3>Your part</h3><p>Call leads back the same day. Show up on time. Keep ads at $1,500 a month or more. <a href="#q-part">See the full list</a></p></div>
+ </div>
+ <p class="last">We promise visits, not jobs or sales. Months already worked are not refunded.</p>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+ <h2>How homeowners get on your calendar</h2>
+ <div class="how">
+  <ol class="steps" id="steps">
+   <li><img src="img/step-ad.webp" width="900" height="676" loading="lazy" alt="A phone with a photo ad, next to a lit house"><div><b>They see your ad</b><p>Made from your real job photos.</p></div></li>
+   <li><img src="img/step-form.webp" width="900" height="676" loading="lazy" alt="A phone with a short form, three boxes checked"><div><b>They answer 4 questions</b><p>So you know the job, the budget and the town.</p></div></li>
+   <li><img src="img/step-book.webp" width="900" height="676" loading="lazy" alt="A calendar with one day lit up and a phone with a text"><div><b>They pick a time</b><p>It lands on your calendar. Texts remind them.</p></div></li>
+   <li><img src="img/step-visit.webp" width="900" height="676" loading="lazy" alt="A work truck parked at a lit house at night"><div><b>You show up and close</b><p>Your price. You keep all of it.</p></div></li>
+  </ol>
+  <div class="try">
+   <h3>Try it. You're the homeowner.</h3>
+   <div class="phone"><div id="screen" aria-live="polite"></div></div>
+   <div class="week"><table><caption class="note" style="padding-bottom:4px">The contractor's calendar</caption><tbody id="week"></tbody></table></div>
+   <p class="note">Demo with a made-up company.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band story" id="questions"><div class="wrap" style="display:block">
+ <h2>4 questions to ask any agency</h2>
+ <ol class="asks">
+  <li><h3>Who else gets my leads?</h3><p>Nobody. We work with one company per trade in your area.</p></li>
+  <li><h3>What do I pay in total?</h3><div><p>$3,000 to $6,000 a month, split in half.</p><p class="split"><span>$1,500 to $3,000<br>to Facebook</span><span>$1,500 to $3,000<br>to us</span></p><p>Hosting, booking and texts are included. Without a plan, setup is $7,500 once.</p></div></li>
+  <li><h3>Who owns everything?</h3><p>You do. The ad account, pages, web address and leads from day one. The website, videos and ads once what you owe is paid.</p></li>
+  <li id="leaving"><h3>Can I leave?</h3><div><p>Yes, with 30 days' notice. On the 12-month plan you pay back part of the setup. Leave after:</p>
+   <ol class="back"><li><b>$5,625</b><i style="--h:75"></i>3 months</li><li><b>$3,750</b><i style="--h:50"></i>6 months</li><li><b>$1,875</b><i style="--h:25"></i>9 months</li><li><b>$0</b><i style="--h:0"></i>12 months</li></ol></div></li>
+ </ol>
+</div></section>
+
+<section class="band" id="fit"><div class="wrap">
+ <h2>Is this for you?</h2>
+ <div class="fit">
+  <div><h3>Yes, if</h3><ul id="yes"><li>You want to grow and have a crew ready for more work</li><li>Most of your jobs are $20,000 or more</li><li>You can put $1,500 a month into ads</li></ul></div>
+  <div><h3>No, if</h3><ul id="no"><li>You're just starting out</li><li>You mostly do small repairs</li><li>You're booked up and can't take more jobs</li></ul></div>
+ </div>
+</div></section>
+
+<section class="first">
+ <div class="lawn"><img src="img/signs.webp" width="1800" height="1012" loading="lazy" alt="Two yard signs in front of a home being remodeled at night"><div class="sign"><small>Spot 1</small>Your company here</div><div class="sign"><small>Spot 2</small>Your company here</div></div>
+ <div class="firstsay">
+  <h2>We don't have client reviews yet.</h2>
+  <div><p class="sub">Our first 2 clients get the setup included with 6 months instead of 12. After 90 days they record one honest video, good or bad, and we can show their results.</p>
+  <a class="btn" href="#book">Ask about a spot</a></div>
+ </div>
+</section>
+
+<section class="band"><div class="wrap">
+ <h2>More questions</h2>
+ <details><summary>How fast do my ads go live?</summary><p>We aim for 21 days, once we have your logo, photos and logins. Your first month starts the day the ads go live, or 30 days in if we're still waiting on you.</p></details>
+ <details id="q-part"><summary>What do I have to do?</summary><ul><li>Have a crew ready for more work</li><li>Call or text new leads back the same day</li><li>Show up on time to every visit. If you miss one, it still counts</li><li>Keep your ad budget at $1,500 a month or more</li><li>Pay us on time</li><li>Let us film for one day, and send real job photos every month</li><li>Get written permission from the homeowner and anyone we film. We give you the form</li><li>Answer our questions within 2 business days</li><li>Tell us which leads turned into jobs, and for how much</li><li>Keep your license and insurance current, and only give us true facts for the ads</li></ul><p>If something slips, we tell you in writing and you get 7 days to fix it.</p></details>
+ <details><summary>What if Facebook stops my ads?</summary><p>The 90 days pause until the ads run again.</p></details>
+ <details><summary>What if I want more videos?</summary><p>Filming again costs $500 for 1 video or $1,500 for 4 in one day. Only if you want it.</p></details>
+ <details><summary>What happens after my plan ends?</summary><p>It goes month to month. You can stop with 30 days' notice.</p></details>
+ <details><summary>How did you count your numbers?</summary><p>We counted people who answered a Facebook or Instagram ad for our flooring company from September to December 20, 2026. Of the 19 visits, 16 have a booking on record and 3 only have the visit. One more homeowner found our website and hired us for $1,100. That job is not in the total.</p></details>
+</div></section>
+
+<section class="book" id="book">
+ <div class="pic"><img src="img/truck.webp" width="2000" height="1126" loading="lazy" alt="A work truck in the driveway of a home with every light on"></div>
+ <div class="bookin">
+  <h2>Book a 15-minute call</h2>
+  <p class="sub">We look at your jobs and your area. If it's not a fit, we'll tell you.</p>
+  <a class="btn" data-chat href="https://m.me/1535961199598297" target="_blank" rel="noopener">Message us on Facebook</a>
+  <p class="note">Tell us your trade, your town and a good time to talk. We'll write back and set the call.</p>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <a class="mark" href="#top">Packed Calendar Ads</a>
+ <nav aria-label="Footer"><a href="#numbers">Our numbers</a><a href="#price">The price</a><a href="#promise">The promise</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
+ <p>Packed Calendar Ads. We also own DuPage Floor Pros in Woodridge, Illinois.</p>
+ <a class="fb" href="https://www.facebook.com/profile.php?id=61598278135252" target="_blank" rel="noopener">Our Facebook page</a>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+
+/* one pin on each lit house: x, y on the wide picture, x, y on the tall one, size */
+const pins=[[53.3,74.2,53.6,72.5,1.12],[60.6,48.2,60.2,44.4,1.06],[48.9,44.1,44.6,38.8,1.04],[81.2,66,82.2,57.8,1.1],[59,34.2,74.3,39.4,1],[71.8,29.4,14.2,61.2,.94],[91.6,39,12.6,41.6,1],[79.8,21.2,58.3,26.4,.9],[92.4,15.2,88.6,25.8,.86],[72.5,11.4,17.2,27.4,.84]];
+$('#pins').innerHTML=pins.map((p,i)=>`<div class="pin" style="--x:${p[0]}%;--y:${p[1]}%;--tx:${p[2]}%;--ty:${p[3]}%;--k:${p[4]};--i:${i}"><b><span>${i+1}</span></b></div>`).join('');
+
+/* 81 homes cut from the same picture: 7 lit tiles, then 9 dark ones */
+let n=0,homes='';
+for(const[many,kind]of[[3,'won'],[9,'seen'],[7,'lost'],[62,'ask']])for(let i=0;i<many;i++,n++){const t=kind==='ask'?7+(n*5+(n/9|0))%9:n%7;homes+=`<i class="${kind}${n%3===1?' flip':''}" style="--c:${t%4};--r:${t>>2}"></i>`}
+$('#homes').innerHTML=homes;
+$('#count').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';$$('#count button').forEach(x=>x.setAttribute('aria-pressed',on&&x===b));if(on)$('#homes').dataset.show=b.dataset.show;else delete $('#homes').dataset.show});
+
+/* before and after */
+for(const r of $$('.ba input')){const set=()=>r.parentNode.style.setProperty('--v',r.value+'%');r.addEventListener('input',set);set()}
+
+/* the estimate */
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
+for(const li of $$('#setup-list li,#yes li'))li.innerHTML=li.closest('#yes')?tick+`<span>${li.innerHTML}</span>`:`<span>${li.innerHTML}</span>`+tick;
+for(const li of $$('#no li'))li.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'+`<span>${li.innerHTML}</span>`;
+for(const s of $$('summary'))s.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>');
+const price=()=>{const fee=+$('#budget').value,long=$('#plan-long').checked,m=Math.round(3000/fee*10)/10;
+ $('#budget').style.setProperty('--f',(fee-1500)/15+'%');$('#budget').setAttribute('aria-valuetext',usd(fee)+' a month');
+ $('#budget-out').textContent=usd(fee);$$('[data-fee]').forEach(e=>e.textContent=usd(fee));$('#total').textContent=usd(fee*2);
+ $('#setup').innerHTML=long?'<s>$7,500</s> Included':'$7,500';
+ $('#dayone').textContent=usd(long?fee*2:7500+fee);
+ $('#dayone-why').textContent=long?'The first and last month of our fee.':'The setup and the first month of our fee.';
+ $('#cover').textContent=`One $20,000 job pays for about ${m} month${m===1?'':'s'}, if you keep 30% of it. That's math, not a promise.`;
+ $('#leave').innerHTML=long?'Leave before 12 months and you pay back part of the setup. <a href="#leaving">See how much</a>':"Stop any time with 30 days' notice."};
+$('#estimate').addEventListener('input',price);$('#estimate').addEventListener('change',price);$('#estimate').addEventListener('submit',e=>e.preventDefault());price();
+
+/* be the homeowner */
+const ask=[['What do you need done?',['Bathroom','Kitchen','Basement']],['Where is the home?',['Naperville','Downers Grove','Somewhere else']],['What is your budget?',['Under $10,000','$10,000 to $20,000','Over $20,000']],['When do you want to start?',['As soon as possible','In 1 to 3 months','Just looking']]];
+const open=['Tue 1 PM','Thu 10 AM','Fri 4 PM'],days=['Mon','Tue','Wed','Thu','Fri'],hours=['10 AM','1 PM','4 PM'],busy={'Mon 10 AM':'Job','Mon 1 PM':'Job','Wed 10 AM':'Job','Wed 4 PM':'Visit','Fri 10 AM':'Job'};
+let at=0,said=[],slot='';
+const drop=()=>said[2]===ask[2][1][0]||said[3]===ask[3][1][2];
+const draw=()=>{const s=$('#screen');let h,step;
+ if(at===0){step=0;h=`<small>Example Remodeling, sponsored</small><img src="img/loft-after.webp" alt="A finished room with new floors"><b class="t">Ready for a room you love?</b><span>Free in-home estimate.</span><button class="do" data-go="1">Get my estimate</button>`}
+ else if(at<5){step=1;const q=ask[at-1];h=`<small>Question ${at} of 4</small><b class="t">${q[0]}</b>`+q[1].map(o=>`<button data-say="${o}">${o}</button>`).join('')}
+ else if(drop()){step=1;h=`<b class="t">Thanks. We'll text you our price guide.</b><span>No visit was booked. The contractor didn't drive to a job that wasn't ready.</span><button class="do" data-go="0">Try other answers</button>`}
+ else if(!slot){step=2;h=`<b class="t">Pick a time</b><span>Free ${said[0].toLowerCase()} estimate.</span>`+open.map(o=>`<button data-slot="${o}">${o}</button>`).join('')}
+ else{step=3;const t=slot.slice(4);h=`<small>Right away</small><p class="msg">You're booked for ${slot}. Reply C to confirm or R to change it.</p><p class="msg me">C</p><small>The day before</small><p class="msg">Your ${said[0].toLowerCase()} estimate is tomorrow at ${t}.</p><small>2 hours before</small><p class="msg">See you today at ${t}.</p><button class="do" data-go="0">Start over</button>`}
+ s.innerHTML=h;s.scrollTop=0;$$('#steps li').forEach((l,i)=>l.classList.toggle('on',i===step));
+ $('#week').innerHTML='<tr><td style="background:none"></td>'+days.map(d=>`<th scope="col">${d}</th>`).join('')+'</tr>'+hours.map(t=>`<tr><th scope="row">${t}</th>`+days.map(d=>{const k=d+' '+t;return k===slot?'<td class="new">New visit</td>':busy[k]?`<td class="job">${busy[k]}</td>`:'<td></td>'}).join('')+'</tr>').join('')};
+$('#screen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){at=+d.go;said=[];slot=''}else if(d.say){said[at-1]=d.say;at++}else slot=d.slot;draw()});
+draw();
+
+/* links that point into a closed question open it */
+const reveal=()=>{const d=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS')d.open=true};
+addEventListener('hashchange',reveal);$$('a[href="#q-part"]').forEach(a=>a.addEventListener('click',()=>$('#q-part').open=true));reveal();
+}
+</script>
+</body>
+</html>
