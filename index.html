@@ -30,8 +30,6 @@ body{margin:0;background:var(--night);color:var(--ink);font:17px/1.55 Archivo,"H
 #bg-flow{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 main,footer{position:relative;z-index:1}
 body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@media(min-width:1900px){:root{--g:max(5%,16px,calc(50% - 700px))}body{font-size:19px}.wrap{max-width:1400px}}
-@media(min-width:2500px){:root{--g:max(5%,16px,calc(50% - 780px))}body{font-size:21px}.wrap{max-width:1560px}}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
@@ -42,8 +40,11 @@ button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:4px}
 .band{padding:clamp(56px,7.4vw,104px) var(--g);background:rgba(6,32,38,.66)}
 .wrap{max-width:1240px;margin-inline:auto}
+/* wide screens: after .wrap, so the sections line up with the header */
+@media(min-width:1900px){:root{--g:max(5%,16px,calc(50% - 700px))}body{font-size:19px}.wrap{max-width:1400px}}
+@media(min-width:2500px){:root{--g:max(5%,16px,calc(50% - 780px))}body{font-size:21px}.wrap{max-width:1560px}}
 .sub{color:var(--mute);font-size:19px;max-width:34em;text-wrap:pretty}
-.note{font-size:15px;color:var(--mute);max-width:44em}
+.note{font-size:16px;color:var(--mute);max-width:44em}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 26px;border:0;border-radius:8px;background:var(--hot);color:#16110c;font-weight:750;font-size:18px;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
 .btn:hover{background:#ff9550}
 .btn.sm{min-height:44px;padding:6px 18px;font-size:16px}
@@ -61,7 +62,7 @@ header .wrap{display:flex;align-items:center;gap:28px;min-height:64px;padding-in
 header .btn,nav a{white-space:nowrap;flex:none}
 nav{display:none;gap:4px}
 nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:16px;padding:10px 12px}nav a:hover{color:var(--ink)}
-@media(min-width:1100px){nav{display:flex}}
+@media(min-width:1220px){nav{display:flex}}
 
 /* first screen */
 .hero{position:relative;overflow:hidden;background:var(--deep)}
@@ -69,12 +70,13 @@ nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:16px;padd
 .hero h1{font-size:clamp(58px,15.8vw,132px);line-height:.88;padding-bottom:.07em}
 .who{font-weight:700;color:var(--glow);font-size:17px;line-height:1.35}
 .say .sub{color:var(--ink);max-width:31em}
-.say .sub b{white-space:nowrap}
+.say .sub b{white-space:nowrap}.say .fine{font-size:17px;line-height:1.5;color:var(--mute);max-width:33em;margin-top:-6px}.say .fine a{white-space:nowrap}.say .fine a{padding-block:21px 6px}.catch a{padding-block:14px}
 .go{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
 .go a:not(.btn){display:inline-flex;align-items:center;min-height:44px;padding:8px 0;font-weight:650}
 .trust{display:flex;flex-wrap:wrap;gap:8px 10px;max-width:42em;margin-top:2px}
-.trust li{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(11,47,55,.92);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink);line-height:1.25}
+.trust li{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(11,47,55,.92);border:1px solid var(--line);font-size:16px;font-weight:600;color:var(--ink);line-height:1.25}
 .trust li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hot);flex:none}
+.trust{max-width:34em}.trust li.pf{gap:10px;padding:5px 14px 5px 5px;border-radius:12px;flex-basis:100%}.trust li.pf::before{display:none}.trust li.pf img{width:78px;height:46px;object-fit:cover;object-position:50% 40%;border-radius:8px;flex:none}
 @keyframes hero-rise{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 .who,.hero h1,.say .sub,.go,.proof-strip{animation:hero-rise .72s cubic-bezier(.16,1,.3,1) both}
 .who{animation-delay:.04s}.hero h1{animation-delay:.13s}.say .sub{animation-delay:.22s}.go{animation-delay:.31s}.proof-strip{animation-delay:.4s}
@@ -84,19 +86,19 @@ nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:16px;padd
 .scene img{width:100%;height:100%;object-fit:cover}
 .bg-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;z-index:1}
 @keyframes scene-breath{0%{transform:scale(1.03) translate3d(-1.0%,-0.6%,0)}100%{transform:scale(1.09) translate3d(1.2%,0.8%,0)}}
-@media(max-width:599px){.say{padding-top:18px;gap:12px}.say .sub{font-size:17px}.trust li{font-size:13px;padding:5px 10px}.scene{aspect-ratio:1100/1120;margin-top:-12px}.book .pic .bg-vid{display:none}}
+.hero h1 .or{display:block;font-size:max(24px,.27em);line-height:1.1;color:var(--glow);margin-top:.5em;text-wrap:balance}
+@media(max-width:599px){.trust li.pf img{width:64px;height:40px}.say{padding-top:14px;gap:10px}.say .sub{font-size:17px}.trust li{font-size:16px;padding:5px 10px}.scene{aspect-ratio:1100/1120;margin-top:-12px}.book .pic .bg-vid{display:none}}
 @media(min-width:600px){.scene{aspect-ratio:2200/1238;margin-top:-44px;-webkit-mask:linear-gradient(transparent,#000 24%);mask:linear-gradient(transparent,#000 24%)}}
 @media(min-width:1240px){.hero{--hh:clamp(600px,calc(100svh - 65px),960px);min-height:var(--hh);display:grid;align-items:center}
- .say{padding-block:36px;max-width:none;gap:18px}.hero h1{font-size:clamp(92px,min(9.2vw,16svh),152px);max-width:5.2em}.say .sub{max-width:27em}
+ .say{padding-block:24px;max-width:none;gap:15px}.hero h1{font-size:clamp(92px,min(9.2vw,16svh),152px);max-width:5.2em}.say .sub{max-width:30em}
  .scene{position:absolute;right:0;top:0;margin:0;width:clamp(calc(var(--hh)*1.778),100%,calc(var(--hh)*2.3));-webkit-mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 24%,#000 46%);mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 24%,#000 46%)}}
 
+@media(min-width:1240px) and (max-height:860px){.say{padding-block:14px;gap:10px}.hero h1{font-size:clamp(80px,min(9.2vw,13.2svh),152px)}}
+
 /* our numbers */
-.own{display:grid;gap:28px 56px;align-items:center}
-.own>div{display:grid;gap:18px}
-.own figure{position:relative}
-.own img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 62%;border-radius:10px}
-figcaption{font-size:15px;color:var(--mute);padding-top:8px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:38px;margin-bottom:10px;font-size:14px;font-weight:600;color:var(--mute)}
+.own{display:grid;gap:18px}
+figcaption{font-size:16px;color:var(--mute);padding-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:38px;margin-bottom:10px;font-size:16px;font-weight:600;color:var(--mute)}
 .legend li{display:inline-flex;align-items:center;gap:8px}
 .legend i{width:13px;height:13px;border-radius:3px;display:inline-block;flex:none}
 .l-won{background:#ffb469;box-shadow:0 0 0 2px var(--hot),0 0 8px rgba(255,125,42,.65)}
@@ -116,20 +118,16 @@ figcaption{font-size:15px;color:var(--mute);padding-top:8px}
 .count button[aria-pressed=true]{background:#15505c;border-top-color:var(--hot);box-shadow:0 10px 24px rgba(0,0,0,.28)}
 .count b{font:900 clamp(58px,8vw,104px)/.9 var(--big)}
 .count span{font-size:17px;line-height:1.35}
-.count .hint{font-size:13px;font-weight:700;color:var(--glow);margin-top:6px;letter-spacing:.01em}
-.count button[aria-pressed=true] .hint{color:#fff}
 .cash-row{display:grid;gap:22px 44px;align-items:end;margin-top:44px}
 .cash{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;font:900 clamp(38px,6vw,82px)/1 var(--big)}
-.cash span{white-space:nowrap}.cash small{font:600 17px/1.3 Archivo,Arial,sans-serif;color:var(--mute);display:block;margin-bottom:6px}.cash em{font-style:normal}
+.cash span{white-space:nowrap}.cash small{white-space:normal}.cash small{font:600 17px/1.3 Archivo,Arial,sans-serif;color:var(--mute);display:block;margin-bottom:6px}.cash em{font-style:normal}
 .cash svg{width:.9em;height:.62em;flex:none;align-self:center;color:var(--hot)}
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:560px}
 .metrics div{background:var(--panel);border-left:3px solid var(--hot);border-radius:4px;padding:12px 14px;display:grid;gap:2px}
 .metrics b{font:900 clamp(30px,3.6vw,44px)/.95 var(--big);color:var(--glow)}
-.metrics span{font-size:14px;line-height:1.25;color:var(--mute);font-weight:600}
-@media(max-width:440px){.metrics{grid-template-columns:1fr}}
+.metrics span{font-size:16px;line-height:1.25;color:var(--mute);font-weight:600}
 .label{margin-top:26px;padding:18px 20px;border:2px solid var(--glow);border-radius:8px;max-width:62em;font-size:17px}
 @media(min-width:700px){#homes{grid-template-columns:repeat(27,1fr);gap:4px}.count{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}}
-@media(min-width:900px){.own{grid-template-columns:1.25fr 1fr}.own img{aspect-ratio:16/11}}
 @media(min-width:980px){.cash-row{grid-template-columns:auto 1fr}}
 
 /* one job, start to finish */
@@ -148,13 +146,13 @@ figcaption{font-size:15px;color:var(--mute);padding-top:8px}
 .ba::after{content:"";position:absolute;inset:0 auto 0 var(--v);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
 .ba u{position:absolute;left:var(--v);top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;pointer-events:none;z-index:2;display:grid;place-items:center;color:#11262b;text-decoration:none}
 .ba u svg{width:24px}
-.ba em{position:absolute;bottom:10px;font-style:normal;font-weight:700;font-size:15px;background:rgba(4,23,27,.86);padding:4px 10px;border-radius:5px;pointer-events:none}
+.ba em{position:absolute;bottom:10px;font-style:normal;font-weight:700;font-size:16px;background:rgba(4,23,27,.86);padding:4px 10px;border-radius:5px;pointer-events:none}
 .ba em:nth-of-type(1){left:10px}.ba em:nth-of-type(2){right:10px}
 .ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:3}
 .ba:has(:focus-visible){outline:3px solid var(--glow);outline-offset:3px}
 .wrong{display:grid;gap:8px;margin-top:8px}
 .wrong li{display:grid;gap:8px;background:var(--panel);padding:20px 22px;border-radius:4px;border-left:3px solid var(--hot)}
-.wrong .tag{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--glow)}
+.wrong .tag{font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--glow)}
 .wrong b{font:800 30px/1.05 var(--big)}
 .wrong .fix{color:var(--ink);font-size:16px;line-height:1.45;padding-top:6px;border-top:1px solid var(--line)}
 .wrong .fix strong{color:var(--glow)}
@@ -180,7 +178,7 @@ figcaption{font-size:15px;color:var(--mute);padding-top:8px}
 .rail-expand{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(4,23,27,.78);border:1px solid rgba(255,180,105,.45);color:var(--ink);display:grid;place-items:center;pointer-events:none;transition:background .15s,transform .2s}
 .rail-card:hover .rail-expand,.rail-card:focus-visible .rail-expand{background:var(--hot);border-color:var(--hot);color:#16110c;transform:scale(1.06)}
 .rail-expand svg{width:16px;height:16px}
-.rail-cap{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;font-size:15px;font-weight:650;line-height:1.3;color:var(--ink);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.rail-cap{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;font-size:16px;font-weight:650;line-height:1.3;color:var(--ink);text-shadow:0 1px 6px rgba(0,0,0,.6)}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px}
@@ -189,7 +187,7 @@ figcaption{font-size:15px;color:var(--mute);padding-top:8px}
 .lb-dialog{position:relative;z-index:1;width:min(100%,960px);max-height:calc(100svh - 32px);display:grid;grid-template-rows:auto 1fr;gap:12px;animation:lb-in .22s cubic-bezier(.16,1,.3,1) both}
 @keyframes lb-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.lb-count{font:700 15px/1 Archivo,Arial,sans-serif;color:var(--glow);padding:6px 12px;border-radius:999px;background:rgba(11,47,55,.9);border:1px solid var(--line)}
+.lb-count{font:700 16px/1 Archivo,Arial,sans-serif;color:var(--glow);padding:6px 12px;border-radius:999px;background:rgba(11,47,55,.9);border:1px solid var(--line)}
 .lb-btn{width:48px;height:48px;min-width:48px;min-height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(11,47,55,.92);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
 .lb-btn:hover{background:var(--hot);border-color:var(--hot);color:#16110c}
 .lb-btn svg{width:22px;height:22px}
@@ -210,19 +208,19 @@ figcaption{font-size:15px;color:var(--mute);padding-top:8px}
 .sheet{color-scheme:light;background:var(--paper);color:var(--pen);border-radius:4px;padding:clamp(18px,3.4vw,34px);display:grid;gap:20px}
 .sheet .top{display:flex;justify-content:space-between;align-items:end;gap:14px;border-bottom:3px double var(--pen);padding-bottom:12px}
 .sheet .top b{font:900 clamp(40px,6vw,56px)/.9 var(--big)}
-.sheet .top span{text-align:right;font-size:15px;line-height:1.35;color:var(--pen2)}
+.sheet .top span{text-align:right;font-size:16px;line-height:1.35;color:var(--pen2)}
 .pick{display:grid;grid-template-columns:1fr;gap:6px;border:0;margin:0;padding:0}
 .pick legend{padding:0 0 8px;font-weight:700}
-.pick label{position:relative;display:grid;place-items:center;align-content:center;text-align:center;min-height:54px;padding:8px 10px;border-radius:6px;box-shadow:inset 0 0 0 2px #c9bd9f;font-weight:700;font-size:15px;line-height:1.2;cursor:pointer;transition:background .15s,color .15s}
+.pick label{position:relative;display:grid;place-items:center;align-content:center;text-align:center;min-height:54px;padding:8px 10px;border-radius:6px;box-shadow:inset 0 0 0 2px #c9bd9f;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;transition:background .15s,color .15s}
 .pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .pick label:has(:checked){background:var(--pen);color:var(--paper);box-shadow:none}
 .pick label:has(:focus-visible){outline:3px solid #b54a07;outline-offset:2px}
-.spot-tag{display:block;font-size:12px;font-weight:700;color:#a8430a;margin-top:3px}
+.spot-tag{display:block;font-size:16px;font-weight:700;color:#a8430a;margin-top:3px}
 .pick label:has(:checked) .spot-tag{color:var(--glow)}
 @media(min-width:520px){.pick{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .jobsize{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:0;margin:0;padding:0}
-.jobsize legend{padding:0 0 8px;font-weight:700;font-size:15px;color:var(--pen)}
-.jobsize label{position:relative;display:grid;place-items:center;min-height:44px;padding:6px 8px;border-radius:6px;box-shadow:inset 0 0 0 2px #c9bd9f;font-weight:700;font-size:15px;cursor:pointer;transition:background .15s,color .15s}
+.jobsize legend{padding:0 0 8px;font-weight:700;font-size:16px;color:var(--pen)}
+.jobsize label{position:relative;display:grid;place-items:center;min-height:44px;padding:6px 8px;border-radius:6px;box-shadow:inset 0 0 0 2px #c9bd9f;font-weight:700;font-size:16px;cursor:pointer;transition:background .15s,color .15s}
 .jobsize input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .jobsize label:has(:checked){background:var(--pen);color:var(--paper);box-shadow:none}
 .jobsize label:has(:focus-visible){outline:3px solid #b54a07;outline-offset:2px}
@@ -232,7 +230,7 @@ figcaption{font-size:15px;color:var(--mute);padding-top:8px}
 .rows svg{width:20px;height:20px;flex:none;color:#b54a07;align-self:center}
 .rows b{white-space:nowrap;flex:none}
 .sum{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:10px;font-weight:700}
-.sum output,.sum strong{font:900 38px/1 var(--big);white-space:nowrap}
+.sum output,.sum strong{font:900 38px/1 var(--big);white-space:nowrap;flex:none}
 .sum s{color:#5e6c64;font-weight:700;font-size:28px}
 .slide{display:grid;gap:2px}
 .slide label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
@@ -242,11 +240,11 @@ figcaption{font-size:15px;color:var(--mute);padding-top:8px}
 .sheet input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--hot) var(--f,0%),#dccfae var(--f,0%))}
 .sheet input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-11px;border-radius:50%;background:var(--pen);border:4px solid var(--paper);box-shadow:0 0 0 2px var(--pen)}
 .sheet input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--pen);border:4px solid var(--paper);box-shadow:0 0 0 2px var(--pen)}
-.ends{display:flex;justify-content:space-between;font-size:15px;color:var(--pen2)}
+.ends{display:flex;justify-content:space-between;font-size:16px;color:var(--pen2)}
 .due{background:var(--pen);color:var(--paper);margin-inline:calc(clamp(18px,3.4vw,34px)*-1);padding:16px clamp(18px,3.4vw,34px)}
-.due .sum{padding:0}.due .sum output{font-size:clamp(38px,11vw,52px);color:var(--glow)}.due p{font-size:16px}.due .due-fb{font-size:14px;color:#b0c8ca;margin-top:4px}
-.sheet .fine{font-size:15px;line-height:1.5;color:var(--pen2)}
-.sheet .fine a,.rules a{display:inline-block;padding-block:10px}
+.due .sum{padding:0}.due .sum output{font-size:clamp(38px,11vw,52px);color:var(--glow)}.due p{font-size:16px}.due .due-fb{font-size:16px;color:#b0c8ca;margin-top:4px}
+.sheet .fine{font-size:16px;line-height:1.5;color:var(--pen2)}
+.sheet .fine a,.rules a{display:inline-block;padding-block:10px}.rules a{display:block;width:fit-content}
 .sheet .btn{width:100%}.sheet .fine a{color:#a8430a}
 @media(min-width:1000px){.offer{grid-template-columns:1fr 1.05fr}.lead{position:sticky;top:104px}}
 
@@ -275,27 +273,27 @@ figcaption{font-size:15px;color:var(--mute);padding-top:8px}
 .steps .step-copy{padding:12px 14px 12px 0;display:grid;gap:3px}
 .steps b{display:block;font:800 clamp(25px,3vw,32px)/1.05 var(--big)}
 .steps p{font-size:16px;line-height:1.4;color:var(--mute)}
-.steps .try-cue{font-size:13px;font-weight:700;color:var(--glow);margin-top:3px}
+.steps .try-cue{font-size:16px;font-weight:700;color:var(--glow);margin-top:3px}
 .steps li.on .try-cue{color:#fff}
 .try{display:grid;gap:14px;justify-items:center}
 .try h3{text-align:center}
-.demo-tag{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--glow);background:var(--panel);border:1px solid var(--line);padding:4px 12px;border-radius:999px}
+.demo-tag{font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--glow);background:var(--panel);border:1px solid var(--line);padding:4px 12px;border-radius:999px}
 .phone{width:min(100%,318px);border-radius:46px;padding:12px;background:linear-gradient(145deg,#38464a,#0a1012 42%,#1b2528);box-shadow:0 0 0 2px var(--glow),0 0 44px rgba(255,125,42,.5),0 44px 70px rgba(0,0,0,.6)}
-#screen{color-scheme:light;height:500px;overflow:auto;border-radius:34px;background:#fff;color:var(--pen);display:flex;flex-direction:column;gap:10px;padding:20px 16px;font-size:16px;line-height:1.4}
-#screen img{border-radius:8px;aspect-ratio:1/1;object-fit:cover;object-position:50% 70%}
+#screen{color-scheme:light;min-height:500px;overflow:auto;border-radius:34px;background:#fff;color:var(--pen);display:flex;flex-direction:column;gap:10px;padding:20px 16px;font-size:16px;line-height:1.4}
+#screen img{border-radius:8px;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%}
 #screen button{min-height:48px;border:2px solid #cfd8d8;background:#fff;border-radius:10px;padding:8px 14px;text-align:left;font-weight:650;cursor:pointer}
 #screen button:hover{border-color:var(--hot)}
 #screen .do{background:var(--hot);border-color:var(--hot);text-align:center;color:#16110c}
 #screen b.t{font:800 29px/1.05 var(--big)}
-#screen small{font-size:14px;color:#51666b}
-.badge{display:inline-flex;align-items:center;align-self:start;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:750;line-height:1.2}
+#screen small{font-size:16px;color:#51666b}
+.badge{display:inline-flex;align-items:center;align-self:start;padding:4px 10px;border-radius:999px;font-size:16px;font-weight:750;line-height:1.2}
 .badge.ok{background:#dff5e7;color:#0d5228;border:1px solid #9bd8b2}
 .badge.no{background:#fde8e6;color:#8b2016;border:1px solid #f2b4ae}
 .msg{background:#e9eeee;border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:88%}
 .msg.me{background:var(--hot);color:#16110c;border-radius:16px 16px 4px 16px;align-self:end;font-weight:700}
 .week{width:min(100%,420px)}
-.week table{width:100%;border-collapse:separate;border-spacing:3px;font-size:14px;table-layout:fixed}
-.week th{font-weight:650;color:var(--mute);padding:4px 0;text-align:center}
+.week table{width:100%;border-collapse:separate;border-spacing:3px;font-size:16px;table-layout:fixed}
+.week th{font-weight:650;color:var(--mute);padding:4px 0;text-align:center}.week th[scope=row]{white-space:nowrap;letter-spacing:-.02em}
 .week td{height:38px;background:var(--panel);border-radius:3px;text-align:center;color:var(--mute)}
 .week td.job{background:#174b56;color:var(--ink)}
 .week td.new{background:var(--hot);color:#16110c;font-weight:750}
@@ -306,12 +304,12 @@ figcaption{font-size:15px;color:var(--mute);padding-top:8px}
 .asks{display:grid;margin-top:34px;border-top:1px solid var(--line)}
 .asks>li{display:grid;gap:8px 48px;padding:26px 0;border-bottom:1px solid var(--line)}
 .asks h3{font:800 clamp(28px,3.3vw,40px)/1.04 var(--big);color:var(--glow);text-wrap:balance}
-.asks p{font-size:18px;max-width:38em}
+.asks p{font-size:18px;max-width:38em}.asks p+p{margin-top:10px}
 .asks .split{display:grid;grid-template-columns:1fr 1fr;margin:14px 0;max-width:560px}
 .split span{padding:12px 14px;background:var(--hot);color:#16110c;font-weight:700;line-height:1.3}
 .split span+span{background:var(--paper)}
 .back{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:end;margin-top:16px;max-width:560px}
-.back li{display:grid;gap:5px;font-size:15px;line-height:1.25;color:var(--mute)}
+.back li{display:grid;gap:5px;font-size:16px;line-height:1.25;color:var(--mute)}
 .back b{color:var(--ink);font:800 clamp(19px,4.6vw,26px)/1 var(--big)}
 .back i{display:block;height:calc(var(--h)*1.05px + 4px);background:var(--hot);border-radius:3px 3px 0 0}
 @media(min-width:860px){.asks>li{grid-template-columns:.8fr 1.2fr}}
@@ -331,13 +329,14 @@ figcaption{font-size:15px;color:var(--mute);padding-top:8px}
 .lawn-media{position:relative;width:100%;transform:translate3d(0,var(--sy,0px),0) scale(1.03);will-change:transform}
 .lawn-breath{position:relative;width:100%;transform-origin:center center;will-change:transform;animation:scene-breath 20s ease-in-out infinite alternate}
 .lawn img{width:100%}
+.lawn .eg{position:absolute;right:10px;bottom:8px;z-index:2;font-size:16px;line-height:1.3;background:rgba(4,23,27,.86);padding:4px 10px;border-radius:5px}
 .sign{position:absolute;top:36.2%;height:30.4%;display:grid;place-items:center;align-content:center;text-align:center;color:#0d2a31;font:900 4.3cqw/.94 var(--big)}
-.sign small{font:700 max(13px,1.4cqw)/1.2 Archivo,Arial,sans-serif;color:#a8430a;margin-bottom:.35cqw}
+.sign small{font:700 max(16px,1.4cqw)/1.2 Archivo,Arial,sans-serif;color:#a8430a;margin-bottom:.35cqw}
 .sign:nth-of-type(1){left:25.1%;width:23%}.sign:nth-of-type(2){left:52%;width:21.2%}
 .firstsay{display:grid;gap:18px;padding:36px var(--g) clamp(56px,7vw,92px)}
 .firstsay>div{display:grid;gap:20px;justify-items:start}
-@media(max-width:599px){.lawn img{width:146%;max-width:none;margin-left:-27%}.sign{font-size:6.3cqw}.sign small{font-size:max(13px,3cqw)}.sign:nth-of-type(1){left:9.6%;width:33.6%}.sign:nth-of-type(2){left:48.9%;width:31%}}
-@media(min-width:1000px){.firstsay{grid-template-columns:1fr 1fr;align-items:center;gap:20px 64px;padding-top:56px}}
+@media(max-width:599px){.lawn img{width:146%;max-width:none;margin-left:-27%}.sign{font-size:6.3cqw}.sign small{font-size:max(16px,3cqw)}.sign:nth-of-type(1){left:9.6%;width:33.6%}.sign:nth-of-type(2){left:48.9%;width:31%}}
+@media(min-width:1000px){.lawn{aspect-ratio:1800/580}.lawn-media{margin-top:-11.5%}.firstsay{grid-template-columns:1fr 1fr;align-items:center;gap:20px 64px;padding-top:56px}}
 
 /* more questions */
 details{border-bottom:1px solid var(--line)}
@@ -348,20 +347,17 @@ summary svg{width:22px;flex:none;color:var(--hot);transition:rotate .2s}details[
 details>*:not(summary){padding-bottom:20px;max-width:44em;color:#d6e2e2}
 details li{padding:3px 0 3px 18px;position:relative}details li::before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--hot)}
 
-/* operator trust block */
-.operator{padding-top:0}
-.op-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--hot);border-radius:10px;overflow:hidden;display:grid}
-.op-photo{margin:0;background:var(--deep)}
+/* who runs your ads, beside the numbers */
+.op-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--hot);border-radius:10px;overflow:hidden}
+.op-photo{margin:0;background:var(--deep)}.op-card{margin-top:clamp(24px,3.6vw,48px)}
 .op-photo img{width:100%;aspect-ratio:1400/649;object-fit:cover;object-position:50% 25%}
-.op-photo figcaption{padding:10px clamp(20px,4vw,40px);font-size:14px;font-weight:650;color:var(--mute);background:rgba(4,23,27,.72);border-bottom:1px solid var(--line)}
-.op-body{padding:clamp(24px,4vw,40px);display:grid;gap:20px 44px;align-items:center}
-.op-copy{display:grid;gap:14px}
-.op-kicker{font-size:14px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;color:var(--glow)}
-.op-card h2{font-size:clamp(34px,4.2vw,52px)}
-.op-card .sub{color:var(--ink);max-width:42em;font-size:18px}
-.op-meta{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line);font-size:16px;font-weight:650;color:var(--mute)}
+.op-photo figcaption{padding:10px 20px;font-weight:650;background:rgba(4,23,27,.72);border-bottom:1px solid var(--line)}
+.op-body{padding:clamp(20px,3vw,30px);display:grid;gap:12px}
+.op-kicker{color:var(--glow);font:800 30px/1.05 var(--big)}
+.op-card .sub{color:var(--ink);font-size:18px}
+.op-meta{display:flex;flex-wrap:wrap;gap:0 24px;border-top:1px solid var(--line);padding-top:6px}
 .op-meta a{display:inline-flex;align-items:center;min-height:44px;color:var(--glow);font-weight:750}
-@media(min-width:900px){.op-body{grid-template-columns:1.45fr .75fr}.op-meta{padding-top:0;padding-left:28px;border-top:0;border-left:1px solid var(--line)}}
+@media(min-width:900px){.op-card{display:grid;grid-template-columns:1.1fr 1fr;align-items:center}.op-photo{position:relative;align-self:stretch;min-height:320px}.op-photo img{position:absolute;inset:0;height:100%;aspect-ratio:auto}.op-photo figcaption{position:absolute;inset:auto 0 0;border-bottom:0}}
 
 /* book */
 .book{position:relative;background:var(--deep);overflow:hidden}
@@ -370,23 +366,8 @@ details li{padding:3px 0 3px 18px;position:relative}details li::before{content:"
 .book .pic img{position:relative;z-index:0;width:100%;height:100%;object-fit:cover;object-position:78% 60%}
 .book .pic .bg-vid{object-position:78% 60%}
 .book .pic::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--deep));z-index:3;pointer-events:none}
-.bookin{position:relative;z-index:1;display:grid;gap:20px;padding:0 var(--g) clamp(56px,8vw,96px);margin-top:-30px;max-width:820px}
-.check-form{display:grid;gap:14px;background:rgba(11,47,55,.92);border:1px solid var(--line);border-radius:10px;padding:20px}
-.check-grid{display:grid;gap:12px;align-items:end}
-@media(min-width:640px){.check-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.field{display:grid;gap:6px}
-.field label{font-size:14px;font-weight:700;color:var(--glow)}
-.field input,.field select{width:100%;height:48px;min-height:48px;padding:10px 12px;border-radius:6px;border:2px solid var(--line);background:var(--deep);color:var(--ink);font-size:16px;line-height:1.25}
-.field select{-webkit-appearance:none;appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb469' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:18px}
-.field input::placeholder{color:#8fb0b3}
-.field input:focus,.field select:focus{border-color:var(--glow);outline:none}
-.book-actions{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
-.book-actions .btn.primary{min-height:58px;padding-inline:26px;font-size:18px;box-shadow:0 0 28px rgba(255,125,42,.42)}
-.book-ready{background:var(--deep);border:1px solid var(--glow);border-radius:8px;padding:14px 16px;display:grid;gap:8px}
-.book-ready[hidden]{display:none}
-.book-ready strong{color:var(--glow);font-size:15px}
-.book-ready .preview{font-size:15px;color:var(--ink);background:var(--panel);padding:10px 12px;border-radius:6px;line-height:1.45}
-@media(min-width:1000px){.book{min-height:780px;display:grid;align-items:center}.book .pic{position:absolute;inset:0;height:auto}.book .pic img,.book .pic .bg-vid{object-position:100% 50%}.book .pic::after{inset:0;height:auto;background:linear-gradient(90deg,var(--deep) 36%,rgba(4,23,27,.82) 58%,transparent 82%)}.bookin{margin:0;padding-top:80px}}
+.bookin{position:relative;z-index:1;display:grid;gap:20px;padding:0 var(--g) clamp(56px,8vw,96px);margin-top:-30px;grid-template-columns:minmax(0,660px)}
+@media(min-width:1000px){.book{min-height:900px;display:grid;align-items:start}.book .pic{position:absolute;inset:0;height:auto}.book .pic img,.book .pic .bg-vid{object-position:100% 50%}.book .pic::after{inset:0;height:auto;background:linear-gradient(90deg,var(--deep) 36%,rgba(4,23,27,.82) 58%,transparent 82%)}.bookin{margin:0;padding-top:80px}}
 
 footer{border-top:1px solid #123b43;background:rgba(4,23,27,.82);padding:36px var(--g) 44px;font-size:16px;color:var(--mute)}
 footer .wrap{display:grid;gap:18px}
@@ -413,6 +394,86 @@ footer .fb{justify-self:start}
 .save-data .lawn-media,.save-data .lawn-breath,.save-data .book .pic,.save-data .book .pic-breath{animation:none!important;transform:none!important}
 .save-data #numbers::before,.save-data #numbers::after,.save-data #how::before,.save-data #how::after,.save-data #fit::before,.save-data #fit::after{animation:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-reveal]{opacity:1!important;transform:none!important}.lawn-media,.lawn-breath,.book .pic,.book .pic-breath{transform:none!important}html{scroll-behavior:auto}}
+
+/* everything they get */
+.get{background:linear-gradient(rgba(4,23,27,.9),rgba(6,32,38,.66))}
+.gethead{display:grid;gap:14px}
+.gethead h2{font-size:clamp(46px,6.4vw,92px)}
+.zero{color:var(--hot);text-shadow:0 0 34px rgba(255,125,42,.45)}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}
+.shelf li{display:grid;grid-template-rows:auto 1fr;border-radius:6px;overflow:hidden;background:var(--paper);color:var(--pen)}
+.shelf img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.shelf div{display:grid;grid-template-columns:1fr auto;align-content:start;align-items:start;gap:4px 8px;padding:12px 12px 14px}
+.shelf b{font:900 clamp(23px,2.5vw,33px)/1 var(--big);text-wrap:balance}
+.shelf em{color:#b54a07}.shelf em svg{display:block;width:26px;height:26px}
+.shelf p{grid-column:1/-1;font-size:16px;line-height:1.35;color:var(--pen2)}
+.whole{display:grid;gap:22px 56px;align-items:center;margin-top:34px;padding-top:30px;border-top:3px solid var(--line)}
+.whole dl{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:6px 22px}
+.whole dt{grid-column:1/-1;padding-bottom:clamp(0px,calc(28px - 2vw),20px);font:800 clamp(28px,3.2vw,40px)/1 var(--big)}
+.whole dd{font:900 clamp(54px,9vw,112px)/.8 var(--big);white-space:nowrap}
+.whole s{color:var(--mute);text-decoration-color:var(--hot);text-decoration-thickness:.09em}
+.whole dd.zero{font-size:clamp(96px,16vw,190px);margin-top:.2em}
+.whole .btn{margin-top:18px}.whole a:not(.btn){white-space:nowrap;padding-block:12px}
+.also{display:grid;gap:10px 28px;margin-top:44px;padding:18px 20px;background:var(--panel);border-radius:6px}
+.also ul{display:flex;flex-wrap:wrap;gap:8px 28px}
+.also li{display:flex;gap:10px;align-items:center;font-size:17px;font-weight:600}
+.also svg{width:22px;height:22px;flex:none;color:var(--hot)}
+@media(min-width:900px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.shelf div{padding:16px 16px 18px}.whole{grid-template-columns:auto 1fr}.also{grid-template-columns:auto 1fr;align-items:center;padding:18px 24px}}
+
+/* 6 questions before the call */
+.quiz{color-scheme:light;display:grid;gap:18px;width:100%;max-width:600px;padding:clamp(18px,3vw,30px);border-radius:10px;background:var(--paper);color:var(--pen);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.quiz form,.quiz section{display:grid;gap:16px}
+.quiz h3{font:800 clamp(28px,3.2vw,38px)/1.05 var(--big);text-wrap:balance;outline:0}
+.five{display:flex;flex-wrap:wrap;gap:6px}
+.five i{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;background:#e6dcc3;color:#16110c;font:900 20px/1 var(--big)}
+.five i.did{background:var(--hot)}.five i.now{box-shadow:0 0 0 3px var(--pen)}
+.five svg{width:20px;height:20px}
+.pickone{display:grid;gap:8px}
+.pickone.two{grid-template-columns:1fr 1fr}
+.quiz button:not(.btn,.undo){min-height:56px;padding:8px 14px;border:2px solid #c9bd9f;border-radius:8px;background:#fffdf7;text-align:left;font-weight:700;line-height:1.25;cursor:pointer}
+.quiz button:not(.btn,.undo):hover{border-color:#b54a07;background:#fff}
+.quiz input{width:100%;min-height:56px;padding:8px 14px;border:2px solid #7d7257;border-radius:8px;background:#fff;font-size:18px}
+.quiz .btn{width:100%;min-height:60px;text-align:center}
+.undo{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:#a8430a;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.quiz dl{display:grid;border-top:1px solid var(--rule)}
+.quiz dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.quiz dd{font-weight:700;text-align:right;overflow-wrap:anywhere}
+.quiz small{font-size:16px;line-height:1.45;color:var(--pen2)}.quiz small:empty{display:none}
+.quiz a:not(.btn){color:#a8430a;font-weight:650;padding-block:11px}
+.quiz :focus-visible{outline-color:#b54a07}
+
+footer{border-top:1px solid #123b43;background:var(--deep);padding:36px var(--g) 44px;font-size:16px;color:var(--mute)}
+footer .wrap{display:grid;gap:18px}
+footer nav{display:flex;flex-wrap:wrap;margin-left:-12px}
+footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:44px}
+.when{display:grid;gap:8px}.when div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.quiz .when button{min-height:50px;text-align:center;padding:6px 0}.quiz .when button[aria-pressed=true]{background:var(--pen);border-color:var(--pen);color:var(--paper)}
+.mebox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quiz .btn{text-wrap:balance}
+@media(max-width:599px){.book .pic{display:none}.bookin{margin-top:0;padding-top:32px}}
+@media(max-width:599px){.mebox{grid-template-columns:1fr}}@media(max-width:340px){.quiz .when button{font-size:15px}}
+.also2{display:flex;flex-wrap:wrap;gap:0 22px}.also2 button.undo{font-weight:650}
+@media(min-width:1000px){.quiz{min-height:392px;align-content:start}}
+.nil{color:#b54a07;font-size:52px}
+.why{margin-top:16px;max-width:44em;font-weight:500}
+@media(max-width:599px){.steps,.lead img{display:none}.band{padding-block:40px}.shelf img{aspect-ratio:16/10}.rail-card{flex-basis:44vw}.rail-head{margin-bottom:14px}.rail-track{gap:10px}.rail-expand{top:8px;right:8px}.rail-cap{left:10px;right:10px;bottom:8px}
+ #numbers .own{gap:10px}.op-body{padding:14px 16px;gap:8px}.op-kicker{font-size:26px}
+ .legend{margin:20px 0 8px;gap:2px 14px}#homes{grid-template-columns:repeat(14,1fr);gap:4px}#homes .won{box-shadow:0 0 0 2px var(--hot),0 0 10px 2px rgba(255,125,42,.6)}
+ .count{margin-top:10px}.count button{padding:8px 10px;grid-template-columns:auto 1fr;align-items:center;align-content:center;gap:8px}.count b{font-size:46px}.count span{font-size:16px;line-height:1.2}
+ .cash-row{margin-top:18px;gap:12px}.cash{gap:6px 14px}.metrics div{padding:8px 12px}.label{margin-top:14px;padding:12px 14px;font-size:16px}
+ .shelf{margin-top:16px;gap:8px}.shelf div{padding:8px 10px 10px;grid-template-columns:1fr}.shelf em{display:none}.shelf b{font-size:22px}.shelf p{line-height:1.25}.gethead{gap:8px}.get .sub{font-size:17px}.whole{display:none}.also{margin-top:12px;padding:12px 14px;gap:6px}.also ul{gap:2px 16px}
+ .story .wrap{gap:18px}.days{margin-top:14px}.days li{padding-bottom:12px}.days li:last-child b{font-size:44px}.pairs{grid-template-columns:1fr;gap:8px}.ba{aspect-ratio:1/1}.ba em{bottom:8px;padding:3px 7px}.ba em:nth-of-type(1){left:6px}.ba em:nth-of-type(2){right:6px}.wrong li{padding:14px 16px;gap:6px}.wrong b{font-size:25px}
+ .lead{gap:8px}.offer{gap:18px}.sheet{gap:12px;padding:16px}.due{margin-inline:-16px;padding:12px 16px}.pick label{min-height:46px;padding:5px 10px}.pick legend,.jobsize legend{padding-bottom:4px}.rows>*{padding:6px 0}
+ .punch{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:14px 0 28px}.punch span{font-size:18px}.rules{margin-top:18px}.rules div{padding:12px 0}.hotband .last{margin-top:14px}
+ .how{gap:0;margin-top:16px}.try{gap:10px}.demo-tag{display:none}#screen{min-height:430px}.week td{height:30px}
+ .band{padding-block:32px}h2,.gethead h2{font-size:39px}.scene{aspect-ratio:1100/940}.sheet .top span{display:none}summary{min-height:52px;padding:8px 0}.book .pic{height:180px}#screen img{aspect-ratio:4/3;flex:none}.asks{margin-top:16px}.asks>li{padding:14px 0;gap:4px}.asks h3{font-size:27px}.asks p{font-size:17px}.asks .split{margin:8px 0}.back{margin-top:8px}.back i{height:calc(var(--h)*.6px + 4px)}
+ .fit{margin-top:16px}.fit div{padding:16px 18px}.fit h3{margin-bottom:4px}.fit li{padding:5px 0;font-size:17px}
+ .lawn img{width:118%;margin-left:-9%}.sign{font-size:max(16px,5cqw)}.sign:nth-of-type(1){left:20.6%;width:27.1%}.sign:nth-of-type(2){left:52.4%;width:25%}.firstsay{padding-block:8px 40px}
+ details:first-of-type{margin-top:16px}footer{padding-block:24px}footer .wrap{gap:8px}}
+@media(min-width:1220px){.rail-ctrls{display:none}.rail-card{flex:1 1 0}}
+@media(min-width:2000px){.lawn{width:calc(100% - 2*var(--g));margin-inline:auto;border-radius:12px}}
+@media(min-width:2400px) and (min-height:1200px){header,main,footer{zoom:1.25}html{scroll-padding-top:100px}.hero{--hh:clamp(600px,calc(100svh / 1.25 - 65px),960px)}}
+/* three small job photos under the before and after */
+.more-say{padding-top:14px}.rail-track.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:8px 0 0;overflow:visible}.more .rail-card{width:100%;aspect-ratio:1/1;border-radius:10px}.more .rail-card::after,.more .rail-cap{display:none}.more .rail-expand{top:6px;right:6px;width:32px;height:32px}
+@media(max-width:599px){.rail-track.more{gap:8px}.say .fine{font-size:16px;line-height:1.42;margin-top:-4px}}
 </style>
 </head>
 <body id="top">
@@ -420,21 +481,22 @@ footer .fb{justify-self:start}
 
 <header><div class="wrap">
  <a class="mark" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#ff7d2a" d="M8 0a2 2 0 0 1 2 2v1h8V2a2 2 0 0 1 4 0v1h1a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h1V2a2 2 0 0 1 2-2z"/><path fill="#04171b" d="M5 10h5v5H5zM11.5 10h5v5h-5zM18 10h5v5h-5zM5 17h5v5H5zM11.5 17h5v5h-5zM18 17h5v5h-5z"/></svg>Packed Calendar Ads</a>
- <nav aria-label="Page sections"><a href="#numbers">Our numbers</a><a href="#price">The price</a><a href="#promise">The promise</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
- <a class="btn sm" href="#book">Book a call</a>
+ <nav aria-label="Page sections"><a href="#numbers">Our numbers</a><a href="#get">What you get</a><a href="#price">The price</a><a href="#promise">The promise</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
+ <a class="btn sm" href="#book">See if we fit</a>
 </div><div id="scroll-bar" aria-hidden="true"></div></header>
 
 <main>
 <section class="hero">
  <div class="say">
-  <p class="who">For remodelers and home pros with a crew and jobs of $20,000 or more</p>
-  <h1>10 booked visits in 90 days.</h1>
-  <p class="sub">We run your Facebook and Instagram ads until homeowners are on your calendar. Don't get 10? Our fee is $0 until you do. You still pay Facebook for the ads.</p>
-  <div class="go"><a class="btn" href="#book">Book a 15-minute call</a><a href="#numbers">See our own numbers</a></div>
+  <p class="who">For remodelers and home pros with a crew, $20,000 jobs and $500,000 a year in sales</p>
+  <h1>10 booked visits in 90 days. <span class="or">Or our fee is $0 until you get them.</span></h1>
+  <p class="sub">We run your Facebook and Instagram ads. Homeowners book an estimate with you.</p>
+  <p class="fine">From $3,000 a month: $1,500 to Facebook for your ads, $1,500 to us. Setup: $7,500, or $0 if you stay 12 months (6 for our first 2 clients). The 90 days start when your ads are live. <a href="#promise">See the rules</a></p>
+  <div class="go"><a class="btn" href="#book">See if we fit</a><a href="#numbers">See our own numbers</a></div>
   <ul class="trust proof-strip" aria-label="Key guarantees">
+   <li class="pf"><img src="img/real/crew-team.webp" width="1400" height="649" alt="Our family flooring crew">We're new. Our own flooring ads: $4,649 got 19&nbsp;visits booked, 12&nbsp;happened, 4&nbsp;hired, $29,891&nbsp;sold</li>
    <li>1 company per trade &amp; area</li>
    <li>You own your ad account &amp; leads</li>
-   <li>Proven on our own flooring crew</li>
   </ul>
  </div>
  <div class="scene">
@@ -448,35 +510,64 @@ footer .fb{justify-self:start}
 
 <section class="band" id="numbers"><div class="wrap">
  <div class="own" data-reveal>
-  <div>
-   <h2>We did it for our own company first.</h2>
-   <p class="sub">DuPage Floor Pros is our flooring company in Woodridge, Illinois. These are its real ad numbers, September to December 2026.</p>
-  </div>
-  <figure><img src="img/crew.webp" width="700" height="862" loading="lazy" alt="An installer taps a new floor plank into place with a mallet, next to a roll of old carpet"><figcaption>On the job with DuPage Floor Pros</figcaption></figure>
+  <h2>We ran ads for our own company first.</h2>
+  <p class="sub">Real ad numbers from DuPage Floor Pros, our own flooring company, September to December 2026.</p>
  </div>
  <ul class="legend" aria-hidden="true">
   <li><i class="l-won"></i>4 hired</li>
-  <li><i class="l-seen"></i>8 visited</li>
-  <li><i class="l-lost"></i>7 no-show</li>
-  <li><i class="l-ask"></i>62 asked</li>
+  <li><i class="l-seen"></i>8 visited, didn't hire</li>
+  <li><i class="l-lost"></i>7 booked, no visit</li>
+  <li><i class="l-ask"></i>62 never booked</li>
  </ul>
  <div id="homes" role="img" aria-label="81 homes. 4 hired us, 8 more had a visit, 7 booked but the visit never happened, and 62 asked but never booked."></div>
- <p class="note" style="padding-top:12px">Each house is one homeowner. Tap any number below to highlight them.</p>
+ <p class="note" style="padding-top:12px">Each house is one homeowner. Tap a number.</p>
  <div class="count" id="count" data-reveal>
-  <button type="button" data-show="ask" aria-pressed="false"><b data-countup="81">81</b><span>homeowners asked for a price</span><small class="hint">Tap to highlight</small></button>
-  <button type="button" data-show="booked" aria-pressed="false"><b data-countup="19">19</b><span>booked a visit</span><small class="hint">Tap to highlight</small></button>
-  <button type="button" data-show="seen" aria-pressed="false"><b data-countup="12">12</b><span>visits happened</span><small class="hint">Tap to highlight</small></button>
-  <button type="button" data-show="won" aria-pressed="false"><b data-countup="4">4</b><span>hired us</span><small class="hint">Tap to highlight</small></button>
+  <button type="button" data-show="ask" aria-pressed="false"><b data-countup="81">81</b><span>homeowners asked for a price</span></button>
+  <button type="button" data-show="booked" aria-pressed="false"><b data-countup="19">19</b><span>booked a visit</span></button>
+  <button type="button" data-show="seen" aria-pressed="false"><b data-countup="12">12</b><span>visits happened</span></button>
+  <button type="button" data-show="won" aria-pressed="false"><b data-countup="4">4</b><span>hired us</span></button>
  </div>
  <div class="cash-row" data-reveal>
-  <div class="cash"><span><small>We put into ads</small><em data-countup="$4,649">$4,649</em></span><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="7" role="img" aria-label="became"><path d="M0 16h42M28 3l14 13-14 13"/></svg><span><small>Jobs sold</small><em data-countup="$29,891">$29,891</em></span></div>
+  <div class="cash"><span><small>We put into ads</small><em data-countup="$4,649">$4,649</em></span><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="7" role="img" aria-label="became"><path d="M0 16h42M28 3l14 13-14 13"/></svg><span><small>Jobs sold ($10,472 of it not installed yet)</small><em data-countup="$29,891">$29,891</em></span></div>
   <div class="metrics" aria-label="Derived metrics from DuPage Floor Pros ad numbers">
-   <div><b data-countup="6.4×">6.4&times;</b><span>ad return</span></div>
    <div><b data-countup="$245">$245</b><span>per booked visit</span></div>
-   <div><b data-countup="33%">33%</b><span>visit close rate</span></div>
+   <div><b data-countup="$1,162">$1,162</b><span>in ads for each job</span></div>
   </div>
  </div>
- <p class="label"><b>This is our own company, not a client.</b> Our fee is not in these numbers. The ads used Facebook's own form, not the website we build you.</p>
+ <p class="label"><b>This is our own company.</b> Our 4 jobs averaged about $7,500, so visits for bigger jobs can cost more. Our fee is not in these numbers. The ads used Facebook's own form, not the website we build you.</p>
+  <div class="op-card" id="who" data-reveal>
+   <figure class="op-photo">
+    <img src="img/real/crew-team.webp" width="1400" height="649" loading="lazy" alt="The DuPage Floor Pros family crew in Woodridge, Illinois">
+    <figcaption>Our family crew. DuPage Floor Pros, Woodridge, Illinois.</figcaption>
+   </figure>
+   <div class="op-body">
+    <h3 class="op-kicker">Who runs your ads</h3>
+    <p class="sub">I'm Sebastian Flores, co-owner of DuPage Floor Pros in Woodridge, Illinois. We ran ads to keep our own family crew busy, paid for the early mistakes ourselves, and only take one company per trade in each area.</p>
+    <div class="op-meta">
+     <a href="tel:+18159052898">Call or text (815) 905-2898</a>
+     <a href="https://dupagefloorpros.com" target="_blank" rel="noopener">dupagefloorpros.com</a>
+     <a href="https://g.page/r/CYHZXCj6MSPhEBM" target="_blank" rel="noopener">Our flooring company: 5.0 on Google, 4 reviews</a>
+    </div>
+   </div>
+  </div>
+</div></section>
+
+<section class="band get" id="get"><div class="wrap">
+ <div class="gethead">
+  <h2>We build it all.<br>Setup is <span class="zero">$0</span> with&nbsp;a&nbsp;plan.</h2>
+  <p class="sub catch">No plan? All 8 cost $7,500. Leave a plan early and you owe part of that. <a href="#leaving" style="white-space:nowrap">See how much</a></p>
+ </div>
+ <ul class="shelf">
+  <li><img src="img/get-website.webp" width="800" height="600" alt="A laptop showing a remodeler's website with a finished kitchen"><div><b>Your website</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>Shows your best jobs. Easy on a phone.</p></div></li>
+  <li><img src="img/get-film.webp" width="800" height="600" alt="A video camera filming a finished kitchen"><div><b>1 sales video</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>You and your work, filmed at your job.</p></div></li>
+  <li><img src="img/get-ad.webp" width="800" height="600" alt="A phone playing a video of a new bathroom"><div><b>1 video ad</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>Filmed the same day.</p></div></li>
+  <li><img src="img/get-form.webp" width="800" height="600" alt="A clipboard with four questions checked off"><div><b>Lead form</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>Asks the job, the town, the budget and the start date.</p></div></li>
+  <li><img src="img/get-booking.webp" width="800" height="600" loading="lazy" alt="A hand picking a lit day on a calendar"><div><b>Online booking</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>Homeowners pick their own time.</p></div></li>
+  <li><img src="img/get-texts.webp" width="800" height="600" loading="lazy" alt="A phone with three glowing text messages"><div><b>Auto texts</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>They answer, confirm and remind.</p></div></li>
+  <li><img src="img/get-offer.webp" width="800" height="600" loading="lazy" alt="A magnet pulling in small houses"><div><b>A better offer</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>We help you build one homeowners want.</p></div></li>
+  <li><img src="img/get-account.webp" width="800" height="600" loading="lazy" alt="A key in front of a laptop with a chart"><div><b>Ad account</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>Set up for you. You own it.</p></div></li>
+ </ul>
+ <div class="also"><h3>Your monthly fee also covers</h3><ul id="also"><li>Website hosting</li><li>Booking and text tools</li><li>2 new ads every month</li></ul></div>
 </div></section>
 
 <section class="band story"><div class="wrap">
@@ -484,7 +575,7 @@ footer .fb{justify-self:start}
   <h2>One of those jobs, start to finish.</h2>
   <ol class="days">
    <li><b>October 1</b>A homeowner in Naperville saw our ad and asked for a price.</li>
-   <li><b>About a week later</b>We went to the house and measured.</li>
+   <li><b>October 9</b>We went to the house and measured.</li>
    <li><b>$11,419</b>They hired us on October 23.</li>
   </ol>
  </div>
@@ -493,71 +584,31 @@ footer .fb{justify-self:start}
    <figure class="ba"><img src="img/loft-after.webp" alt="After: the loft is empty with new wood-look floors" loading="lazy"><img class="was" src="img/loft-before.webp" alt="Before: the same loft with old carpet, full of boxes and furniture" loading="lazy"><em>Before</em><em>After</em><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></u><input type="range" id="slide-loft" min="4" max="96" value="50" aria-label="Slide to compare the loft before and after"></figure>
    <figure class="ba"><img src="img/stairs-after.webp" alt="After: the same stairs with new wood-look treads and white risers" loading="lazy"><img class="was" src="img/stairs-before.webp" alt="Before: stairs with worn tan carpet" loading="lazy"><em>Before</em><em>After</em><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></u><input type="range" id="slide-stairs" min="4" max="96" value="50" aria-label="Slide to compare the stairs before and after"></figure>
   </div>
-  <p class="note" style="padding-top:10px">Real photos of that job. Slide to compare.</p>
- </div>
- <div class="wide">
-  <h3 style="font-size:21px;margin-bottom:12px">Two expensive lessons we fixed for you</h3>
-  <ul class="wrong">
-   <li>
-    <span class="tag">What happened</span>
-    <b>7 of the 19 visits never happened.</b>
-    <p class="fix"><strong>Fixed in your setup:</strong> Every homeowner gets instant confirmation plus day-before and 2-hour text reminders.</p>
-   </li>
-   <li>
-    <span class="tag">What happened</span>
-    <b>Our jobs averaged $7,473.</b>
-    <p class="fix"><strong>Fixed in your setup:</strong> Too small to pay for ads and a fee — so your form filters for jobs of $20,000 and up before they hit your calendar.</p>
-   </li>
-  </ul>
- </div>
-</div></section>
-
-<section class="band rail-band" id="work-rail"><div class="wrap">
- <div class="rail-head" data-reveal>
-  <div>
-   <h2>Real job photos. Not stock.</h2>
-   <p class="sub">We turn real work like our own DuPage Floor Pros installs into the Facebook and Instagram ads that book your calendar. Click any photo to inspect.</p>
+  <p class="note" style="padding-top:10px">Same job. We used AI to take our tools and trim out of the loft after photo. Slide to compare.</p>
+   <p class="note more-say">More floors our crew put in. Tap one to see it big.</p>
+   <div class="rail-track more" id="rail-track" role="group" aria-label="More floors by DuPage Floor Pros">
+    <button type="button" class="rail-card" data-lightbox="0"><img src="img/real/living-after.webp" width="1080" height="1350" loading="lazy" alt="Living room, December 2026"><span class="rail-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="rail-cap">Living room, December 2026</span></button>
+    <button type="button" class="rail-card" data-lightbox="1"><img src="img/real/bay-window-after.webp" width="1800" height="2400" loading="lazy" alt="Bay window, December 2026"><span class="rail-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="rail-cap">Bay window, December 2026</span></button>
+    <button type="button" class="rail-card" data-lightbox="2"><img src="img/real/master-after.webp" width="900" height="1200" loading="lazy" alt="Bedroom"><span class="rail-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="rail-cap">Bedroom</span></button>
   </div>
-  <div class="rail-ctrls" aria-label="Photo rail controls">
-   <button type="button" class="rail-btn" data-rail-prev aria-label="Previous job photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-   <button type="button" class="rail-btn" data-rail-toggle aria-label="Pause photo rail" aria-pressed="false"><svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M7 5.5v13l11-6.5z"/></svg></button>
-   <button type="button" class="rail-btn" data-rail-next aria-label="Next job photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-  </div>
- </div>
- <div class="rail-track" id="rail-track" role="region" aria-label="Real DuPage Floor Pros job photos">
-  <button type="button" class="rail-card" data-lightbox="0"><img src="img/real/living-after.webp" width="1080" height="1350" loading="lazy" alt="Living room — wide-plank wood-look install"><span class="rail-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="rail-cap">Living room &mdash; wide-plank wood-look install</span></button>
-  <button type="button" class="rail-card" data-lightbox="1"><img src="img/real/kitchen-after.webp" width="1800" height="2400" loading="lazy" alt="Kitchen — waterproof LVP finish"><span class="rail-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="rail-cap">Kitchen &mdash; waterproof LVP finish</span></button>
-  <button type="button" class="rail-card" data-lightbox="2"><img src="img/real/master-after.webp" width="900" height="1200" loading="lazy" alt="Primary bedroom — full tear-out &amp; install"><span class="rail-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="rail-cap">Primary bedroom &mdash; full tear-out &amp; install</span></button>
-  <button type="button" class="rail-card" data-lightbox="3"><img src="img/real/bay-window-after.webp" width="1800" height="2400" loading="lazy" alt="Bay window room — flush trim &amp; transitions"><span class="rail-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="rail-cap">Bay window room &mdash; flush trim &amp; transitions</span></button>
-  <button type="button" class="rail-card" data-lightbox="4"><img src="img/real/hall-after.webp" width="960" height="1200" loading="lazy" alt="Hallway — continuous plank run"><span class="rail-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="rail-cap">Hallway &mdash; continuous plank run</span></button>
-  <button type="button" class="rail-card" data-lightbox="5"><img src="img/real/detail-plank.webp" width="1512" height="2016" loading="lazy" alt="Close-up — tight lock-joint seam"><span class="rail-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="rail-cap">Close-up &mdash; tight lock-joint seam</span></button>
-  <button type="button" class="rail-card" data-lightbox="6"><img src="img/real/detail-trim.webp" width="1512" height="2016" loading="lazy" alt="Detail — crisp baseboard &amp; shoe molding"><span class="rail-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="rail-cap">Detail &mdash; crisp baseboard &amp; shoe molding</span></button>
  </div>
 </div></section>
 
 <section class="band" id="price"><div class="wrap offer">
  <div class="lead" data-reveal>
   <h2>You send estimates all day. Here's ours.</h2>
-  <p class="sub">Pick a plan, move the slider, and see your real numbers.</p>
+  <p class="sub">Pick a plan, move the slider, and see what you'd pay.</p>
   <img src="img/toolbox.webp" width="1000" height="866" loading="lazy" alt="An open toolbox with a website, a form, a calendar, a text message and a video rising out of it">
  </div>
  <div class="pad"><form class="sheet" id="estimate">
   <div class="top"><b>Estimate</b><span>For your company<br>From Packed Calendar Ads</span></div>
   <fieldset class="pick"><legend>Pick a plan</legend>
-   <label><input type="radio" name="plan" id="plan-first" value="6" checked>First 2 clients (6 mo)<small class="spot-tag">2 spots left</small></label>
+   <label><input type="radio" name="plan" id="plan-first" value="6" checked>First 2 clients (6 mo)<small class="spot-tag">2 spots</small></label>
    <label><input type="radio" name="plan" id="plan-long" value="12">12-month plan</label>
-   <label><input type="radio" name="plan" id="plan-open" value="0">No long contract</label>
+   <label><input type="radio" name="plan" id="plan-open" value="0">No plan</label>
   </fieldset>
   <div>
-   <h3>Setup, once</h3>
-   <ul class="rows" id="setup-list">
-    <li>Website with a lead form and online booking</li>
-    <li>Texts that answer, confirm and remind homeowners</li>
-    <li>1 sales video and 1 video ad, filmed at your job</li>
-    <li>Help building an offer homeowners want</li>
-    <li>Ads set up in an account you own</li>
-   </ul>
-   <p class="sum"><span>Setup</span><output id="setup"><s>$7,500</s> Included</output></p>
+   <p class="sum"><span>Setup, once</span><output id="setup"><s>$7,500</s> <span class="nil">$0</span></output></p>
   </div>
   <div>
    <h3>Every month</h3>
@@ -567,10 +618,10 @@ footer .fb{justify-self:start}
     <p><span>To Facebook, for your ads</span><b data-fee>$1,500</b></p>
     <p><span>To us, with 2 new ads a month</span><b data-fee>$1,500</b></p>
    </div>
-   <p class="sum"><span>Total a month</span><output id="total">$3,000</output></p>
+   <p class="sum"><span>Total a month, <span style="white-space:nowrap">ads and our fee</span></span><output id="total">$3,000</output></p>
   </div>
   <div class="due">
-   <p class="sum"><span>Due on day one</span><output id="dayone">$3,000</output></p>
+   <p class="sum"><span>Due to us on day one</span><output id="dayone">$3,000</output></p>
    <p id="dayone-why">The first and last month of our fee.</p>
    <p class="due-fb">Plus your monthly ad budget, paid directly to Facebook.</p>
   </div>
@@ -579,9 +630,9 @@ footer .fb{justify-self:start}
    <label><input type="radio" name="jobsize" value="35000">$35,000</label>
    <label><input type="radio" name="jobsize" value="50000">$50,000</label>
   </fieldset>
-  <p id="cover">One $20,000 job pays for about 2 months, if you keep 30% of it. That's math, not a promise.</p>
-  <a class="btn" href="#book">Book a 15-minute call</a>
-  <p class="fine">Our fee matches your ad budget, up to $3,000 a month. <span id="leave">6-month founding plan: record one honest video at 90 days. Leave before 6 months and you pay back a prorated share of the $7,500 setup.</span></p>
+  <p><b>Ads and our fee:</b> <span id="cover">One $20,000 job pays for about 2 months, if 30% is left after labor and materials. That's math, not a promise.</span></p>
+  <a class="btn" href="#book">See if we fit</a>
+  <p class="fine">Our fee matches your ad budget, up to $3,000 a month. <span id="leave">First 2 clients: you record one honest video after 90 days. Leave before 6 months and you owe $1,250 for each month left, unless we miss the 10 Visit Promise.</span></p>
  </form></div>
 </div></section>
 
@@ -589,13 +640,14 @@ footer .fb{justify-self:start}
  <h2 data-reveal>The 10 Visit Promise</h2>
  <ol class="punch" aria-hidden="true"><li><span>1</span></li><li><span>2</span></li><li><span>3</span></li><li><span>4</span></li><li><span>5</span></li><li><span>6</span></li><li><span>7</span></li><li><span>8</span></li><li><span>9</span></li><li><span>10</span></li></ol>
  <p class="vow">You get at least 10 booked visits in the first 90 days your ads are live. If you don't, our fee is $0 until you do.</p>
+ <p class="why">Why 10? Our own $4,649 got 19 booked visits. 90 days at $1,500 a month is about the same money. But visits for bigger jobs can cost more. So we promise 10.</p>
  <div class="rules">
-  <div><h3>What counts</h3><p>A homeowner from your ads picks a time and confirms it. If they confirm and forget, it still counts.</p></div>
-  <div><h3>What doesn't count</h3><p>Visits they cancel. Fake contact info. Jobs outside your area. Work you don't do.</p></div>
-  <div><h3>If we miss it</h3><p>You only pay Facebook while we catch up. Or leave, owe nothing more, and get your prepaid last month back.</p></div>
-  <div><h3>Your part</h3><p>Call leads back the same day. Show up on time. Keep ads at $1,500 a month or more. <a href="#q-part">See the full list</a></p></div>
+  <div><h3>What counts</h3><p>A homeowner from your ads tells us the job, budget and town, then picks a time and confirms it. We text to remind them, but we can't make them open the door. So a confirmed visit counts, even if they forget. A visit you miss counts too. Each one is on your calendar, so you can count them.</p></div>
+  <div><h3>What doesn't count</h3><p>Visits they cancel. Fake contact info. Jobs outside your area. Work you don't do. You see each budget before you go.</p></div>
+  <div><h3>If we miss it</h3><p>You only pay Facebook while we catch up. Or leave and owe nothing more. If you paid your last month early, you get it back. <a href="sms:+18159052898">To leave, text (815) 905-2898</a></p></div>
+  <div><h3 id="your-part">Your part</h3><p>Call or text new leads back the same day. Show up on time. Keep ads at $1,500 a month or more. Miss one of these, or one on the full list, and we tell you in writing. You get 7 days to fix it. Still not fixed? The promise stops until it is. <a href="#q-part">See the full list</a></p></div>
  </div>
- <p class="last">We promise visits, not jobs or sales. Months already worked are not refunded.</p>
+ <p class="last">We promise booked visits, not jobs or sales. Months already worked are not refunded. With no plan, the $7,500 setup isn't refunded either.</p>
 </div></section>
 
 <section class="band" id="how"><div class="wrap">
@@ -603,129 +655,61 @@ footer .fb{justify-self:start}
  <div class="how">
   <ol class="steps" id="steps">
    <li><button type="button" class="step-btn" data-jump="0"><img src="img/step-ad.webp" width="900" height="676" loading="lazy" alt="A phone with a photo ad, next to a lit house"><div class="step-copy"><b>They see your ad</b><p>Made from your real job photos.</p><span class="try-cue">Try step &rarr;</span></div></button></li>
-   <li><button type="button" class="step-btn" data-jump="1"><img src="img/step-form.webp" width="900" height="676" loading="lazy" alt="A phone with a short form, three boxes checked"><div class="step-copy"><b>They answer 4 questions</b><p>So you know the job, the budget and the town.</p><span class="try-cue">Try step &rarr;</span></div></button></li>
+   <li><button type="button" class="step-btn" data-jump="1"><img src="img/step-form.webp" width="900" height="676" loading="lazy" alt="A phone with a short form, three boxes checked"><div class="step-copy"><b>They answer 4 questions</b><p>Job, town, budget and start date.</p><span class="try-cue">Try step &rarr;</span></div></button></li>
    <li><button type="button" class="step-btn" data-jump="2"><img src="img/step-book.webp" width="900" height="676" loading="lazy" alt="A calendar with one day lit up and a phone with a text"><div class="step-copy"><b>They pick a time</b><p>It lands on your calendar. Texts remind them.</p><span class="try-cue">Try step &rarr;</span></div></button></li>
-   <li><button type="button" class="step-btn" data-jump="3"><img src="img/step-visit.webp" width="900" height="676" loading="lazy" alt="A work truck parked at a lit house at night"><div class="step-copy"><b>You show up and close</b><p>Your price. You keep all of it.</p><span class="try-cue">Try step &rarr;</span></div></button></li>
+   <li><button type="button" class="step-btn" data-jump="3"><img src="img/step-visit.webp" width="900" height="676" loading="lazy" alt="A work truck parked at a lit house at night"><div class="step-copy"><b>You show up and give&nbsp;your&nbsp;price</b><p>Win the job and you keep all of it.</p><span class="try-cue">Try step &rarr;</span></div></button></li>
   </ol>
   <div class="try">
    <span class="demo-tag">Interactive demo</span>
    <h3>Try it. You're the homeowner.</h3>
    <div class="phone"><div id="screen" aria-live="polite"></div></div>
    <div class="week"><table><caption class="note" style="padding-bottom:4px">The contractor's calendar</caption><tbody id="week"></tbody></table></div>
-   <p class="note">Tap any step on the left or click inside the phone. Demo with a made-up company.</p>
+   <p class="note">Tap inside the phone. Demo with a made-up company.</p>
   </div>
  </div>
 </div></section>
 
 <section class="band story" id="questions"><div class="wrap" style="display:block">
- <h2 data-reveal>4 questions to ask any agency</h2>
+ <h2 data-reveal>2 questions to ask any agency</h2>
  <ol class="asks">
-  <li><h3>Who else gets my leads?</h3><p>Nobody. We work with one company per trade in your area.</p></li>
-  <li><h3>What do I pay in total?</h3><div><p>$3,000 to $6,000 a month, split in half.</p><p class="split"><span>$1,500 to $3,000<br>to Facebook</span><span>$1,500 to $3,000<br>to us</span></p><p>Hosting, booking and texts are included. Without a plan, setup is $7,500 once.</p></div></li>
-  <li><h3>Who owns everything?</h3><p>You do. The ad account, pages, web address and leads from day one. The website, videos and ads once what you owe is paid.</p></li>
-  <li id="leaving"><h3>Can I leave?</h3><div><p>Yes, with 30 days' notice. On the 6-month founding plan, setup hits $0 at 6 months — and $0 setup is ever owed if we miss the 10-Visit Promise. On the 12-month plan, leave after:</p>
+  <li><h3>Who owns my leads?</h3><p>You do. Nobody else gets them. The ad account, pages and web address are yours from day one too. The website, videos and ads are yours once what you owe is paid.</p></li>
+  <li id="leaving"><h3>Can I leave?</h3><div><p>Yes. With no plan, give 30 days' notice by text to <a href="sms:+18159052898" style="white-space:nowrap">(815) 905-2898</a>. The $7,500 is not refunded. On a plan, leaving early costs part of the $7,500, shown below. If we miss the 10 Visit Promise, you can leave and owe nothing more.</p><p><b>First 2 clients (6 months):</b> you owe $1,250 for each month left. Leave after 3 and you owe $3,750.</p><p><b>12-month plan:</b> you owe $7,500 minus $625 for each month you finish.<br>If you leave after:</p>
    <ol class="back"><li><b>$5,625</b><i style="--h:75"></i>3 months</li><li><b>$3,750</b><i style="--h:50"></i>6 months</li><li><b>$1,875</b><i style="--h:25"></i>9 months</li><li><b>$0</b><i style="--h:0"></i>12 months</li></ol></div></li>
  </ol>
 </div></section>
 
-<section class="band" id="fit"><div class="wrap">
- <h2 data-reveal>Is this for you?</h2>
- <div class="fit">
-  <div><h3>Yes, if</h3><ul id="yes"><li>You want to grow and have a crew ready for more work</li><li>Most of your jobs are $20,000 or more</li><li>You can put $1,500 a month into ads</li></ul></div>
-  <div><h3>No, if</h3><ul id="no"><li>You're just starting out</li><li>You mostly do small repairs</li><li>You're booked up and can't take more jobs</li></ul></div>
- </div>
-</div></section>
-
 <section class="first">
- <div class="lawn"><div class="lawn-media"><div class="lawn-breath"><img src="img/signs.webp" width="1800" height="1012" loading="lazy" alt="Two yard signs in front of a home being remodeled at night"><div class="sign"><small>Spot 1</small>Your company here</div><div class="sign"><small>Spot 2</small>Your company here</div></div></div></div>
+ <div class="lawn"><div class="lawn-media"><div class="lawn-breath"><img src="img/signs.webp" width="1800" height="1012" loading="lazy" alt="Two yard signs in front of a home being remodeled at night"><div class="sign"><small>Spot 1</small>Your company here</div><div class="sign"><small>Spot 2</small>Your company here</div></div></div><p class="eg">Example picture. 2 first-client spots.</p></div>
  <div class="firstsay">
-  <h2>We don't have client reviews yet.</h2>
-  <div><p class="sub">Our first 2 clients get the setup included with 6 months instead of 12. After 90 days they record one honest video, good or bad, and we can show their results.</p>
-  <a class="btn" href="#book">Ask about a spot</a></div>
+  <h2>We have no clients yet.</h2>
+  <div><p class="sub">So the first 2 get the $0 setup with 6 months instead of 12. In return, they record one honest video after 90 days, good or bad.</p>
+  <a class="btn" href="#book">See if we fit</a></div>
  </div>
 </section>
 
 <section class="band"><div class="wrap">
  <h2>More questions</h2>
  <details><summary>How fast do my ads go live?</summary><p>We aim for 21 days, once we have your logo, photos and logins. Your first month starts the day the ads go live, or 30 days in if we're still waiting on you.</p></details>
- <details id="q-part"><summary>What do I have to do?</summary><ul><li>Have a crew ready for more work</li><li>Call or text new leads back the same day</li><li>Show up on time to every visit. If you miss one, it still counts</li><li>Keep your ad budget at $1,500 a month or more</li><li>Pay us on time</li><li>Let us film for one day, and send real job photos every month</li><li>Get written permission from the homeowner and anyone we film. We give you the form</li><li>Answer our questions within 2 business days</li><li>Tell us which leads turned into jobs, and for how much</li><li>Keep your license and insurance current, and only give us true facts for the ads</li></ul><p>If something slips, we tell you in writing and you get 7 days to fix it.</p></details>
- <details><summary>What if Facebook stops my ads?</summary><p>The 90 days pause until the ads run again.</p></details>
+ <details id="q-part"><summary>What do I have to do?</summary><ul><li>Have a crew ready for more work</li><li>Call or text new leads back the same day</li><li>Show up on time to every visit. A visit you miss still counts toward your 10</li><li>Keep your ad budget at $1,500 a month or more</li><li>Pay us on time</li><li>Let us film for one day, and send real job photos every month</li><li>Get written permission from the homeowner and anyone we film. We give you the form</li><li>Answer our questions within 2 business days</li><li>Tell us which leads turned into jobs, and for how much</li><li>Keep your license and insurance current, and only give us true facts for the ads</li></ul><p>If something slips, we tell you in writing and you get 7 days to fix it. Still not fixed? The 10 Visit Promise stops until it is. The rest of your plan stays the same.</p></details>
  <details><summary>What if I want more videos?</summary><p>Filming again costs $500 for 1 video or $1,500 for 4 in one day. Only if you want it.</p></details>
  <details><summary>What happens after my plan ends?</summary><p>It goes month to month. You can stop with 30 days' notice.</p></details>
- <details><summary>How did you count your numbers?</summary><p>We counted people who answered a Facebook or Instagram ad for our flooring company from September to December 20, 2026. Of the 19 visits, 16 have a booking on record and 3 only have the visit. One more homeowner found our website and hired us for $1,100. That job is not in the total. The newest job, $10,472, was just sold and is not installed yet.</p></details>
-</div></section>
-
-<section class="band operator" id="who"><div class="wrap">
- <div class="op-card" data-reveal>
-  <figure class="op-photo">
-   <img src="img/real/crew-team.webp" width="1400" height="649" loading="lazy" alt="The DuPage Floor Pros family crew in Woodridge, Illinois">
-   <figcaption>Our family crew &mdash; DuPage Floor Pros, Woodridge, IL</figcaption>
-  </figure>
-  <div class="op-body">
-   <div class="op-copy">
-    <p class="op-kicker">Who runs your ads</p>
-    <h2>Built for our own crew first.</h2>
-    <p class="sub">I'm Sebastian Flores, co-owner of DuPage Floor Pros in Woodridge, Illinois. We built this ad and booking system to keep our own family crew busy, paid for the early mistakes ourselves, and only take one company per trade in each area so you never compete with our own clients.</p>
-   </div>
-   <div class="op-meta">
-    <span>Woodridge, Illinois</span>
-    <span>1 company per trade &amp; area</span>
-    <a href="tel:+18159052898">Call or text (815) 905-2898</a>
-   </div>
-  </div>
- </div>
+ <details><summary>How did you count your numbers?</summary><p>We counted people who answered a Facebook or Instagram ad for our flooring company from September to December 20, 2026. We count 19 booked. 16 have a booking on record. For the other 3, only the visit is on record. 12 of the 19 happened. One more homeowner found our website and hired us for $1,100. That job is not in the total. The newest job, $10,472, was just sold and is not installed yet.</p></details>
 </div></section>
 
 <section class="book" id="book">
  <div class="pic"><div class="pic-breath"><img src="img/truck.webp" width="2000" height="1126" loading="lazy" alt="A work truck in the driveway of a home with every light on"><video class="bg-vid bg-vid-a" data-src="img/book-truck-loop.mp4" data-min-w="600" muted playsinline preload="none" aria-hidden="true"></video><video class="bg-vid bg-vid-b" data-src="img/book-truck-loop.mp4" data-min-w="600" muted playsinline preload="none" aria-hidden="true"></video></div></div>
  <div class="bookin" data-reveal>
-  <h2>Book a 15-minute call</h2>
-  <p class="sub">Check if your trade and area are open. We look at your jobs and your numbers. If it's not a fit, we'll tell you.</p>
-  <form class="check-form" id="check-form">
-   <div class="check-grid">
-    <div class="field">
-     <label for="b-trade">Your trade</label>
-     <select id="b-trade">
-      <option value="Remodeling">Remodeling</option>
-      <option value="Kitchen & Bath">Kitchen &amp; Bath</option>
-      <option value="Roofing">Roofing</option>
-      <option value="Decks & Patios">Decks &amp; Patios</option>
-      <option value="Flooring">Flooring</option>
-      <option value="Siding & Windows">Siding &amp; Windows</option>
-      <option value="Other">Other</option>
-     </select>
-    </div>
-    <div class="field">
-     <label for="b-town">Town or ZIP</label>
-     <input type="text" id="b-town" placeholder="e.g. Naperville or 60540" autocomplete="postal-code">
-    </div>
-    <div class="field">
-     <label for="b-time">Best time to talk</label>
-     <select id="b-time">
-      <option value="Morning">Morning</option>
-      <option value="Afternoon">Afternoon</option>
-      <option value="Evening">Evening</option>
-     </select>
-    </div>
-   </div>
-   <div class="book-actions">
-    <a class="btn primary" id="btn-sms" data-lead="sms" href="sms:+18159052898">Text us to book (815) 905-2898</a>
-    <button type="button" class="btn line sm" id="btn-copy" data-lead="copy">Copy message</button>
-    <a class="btn line sm" id="btn-fb" data-lead="messenger" href="https://m.me/1535961199598297" target="_blank" rel="noopener">Message on Facebook</a>
-   </div>
-   <div class="book-ready" id="book-ready" aria-live="polite" hidden>
-    <strong id="book-status">Ready to send — if your text app didn't open, copy below or message us on Facebook:</strong>
-    <p class="preview" id="book-preview"></p>
-   </div>
-  </form>
-  <p class="note">Your trade, town, best time, and chosen Estimate plan are pre-filled automatically. We'll text back to lock in the 15-minute call.</p>
+  <h2>See if we fit</h2>
+  <p class="sub">6 quick questions, then a <span style="white-space:nowrap">15-minute</span> call with us. Nothing is sent until you press send. If it's not a fit, we'll tell you right here.</p>
+  <p class="note">Our own flooring ads: $4,649 got 19&nbsp;booked, 12&nbsp;happened, 4&nbsp;hired.</p>
+  <div class="quiz" id="quiz"><a class="btn" href="sms:+18159052898">Text us (815) 905-2898</a><a href="https://m.me/1535961199598297" target="_blank" rel="noopener">Message us on Facebook</a></div>
  </div>
 </section>
 </main>
 
 <footer><div class="wrap">
  <a class="mark" href="#top">Packed Calendar Ads</a>
- <nav aria-label="Footer"><a href="#numbers">Our numbers</a><a href="#price">The price</a><a href="#promise">The promise</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
+ <nav aria-label="Footer"><a href="#numbers">Our numbers</a><a href="#get">What you get</a><a href="#price">The price</a><a href="#promise">The promise</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
  <p>Packed Calendar Ads. We also own DuPage Floor Pros in Woodridge, Illinois. <a href="tel:+18159052898">(815) 905-2898</a></p>
  <a class="fb" href="https://www.facebook.com/profile.php?id=61598278135252" target="_blank" rel="noopener">Our Facebook page</a>
 </div></footer>
@@ -734,13 +718,13 @@ footer .fb{justify-self:start}
  <div class="lb-backdrop" data-lb-close></div>
  <div class="lb-dialog">
   <div class="lb-bar">
-   <span class="lb-count" id="lb-count" aria-live="polite">1 / 7</span>
+   <span class="lb-count" id="lb-count" aria-live="polite">1 / 4</span>
    <button type="button" class="lb-btn" id="lb-close" aria-label="Close photo viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="lb-stage">
    <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
    <figure class="lb-figure">
-    <img id="lb-img" src="img/real/living-after.webp" width="1080" height="1350" loading="lazy" alt="Living room — wide-plank wood-look install">
+    <img id="lb-img" src="img/real/living-after.webp" width="1080" height="1350" loading="lazy" alt="Living room, December 2026">
     <figcaption id="lb-cap"></figcaption>
    </figure>
    <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
@@ -1083,7 +1067,8 @@ mountCrossfadeLoop($('.book .pic'),0.55);
    if(s==='$29,891')return{target:29891,fmt:v=>'$'+Math.round(v).toLocaleString('en-US')};
    if(s==='6.4×')return{target:6.4,fmt:v=>v.toFixed(1)+'×'};
    if(s==='$245')return{target:245,fmt:v=>'$'+Math.round(v).toLocaleString('en-US')};
-   if(s==='33%')return{target:33,fmt:v=>Math.round(v)+'%'};
+   if(s==='$1,162')return{target:1162,fmt:v=>'$'+Math.round(v).toLocaleString('en-US')};
+  if(s==='33%')return{target:33,fmt:v=>Math.round(v)+'%'};
    const n=parseFloat(s.replace(/[^0-9.]/g,''));
    return{target:n,fmt:v=>String(Math.round(v))};
   };
@@ -1226,31 +1211,21 @@ $('#count').addEventListener('click',e=>{
  $$('#count button').forEach(x=>{
   const active=on&&x===b;
   x.setAttribute('aria-pressed',active);
-  const h=x.querySelector('.hint');
-  if(h)h.textContent=active?'Showing (tap to reset)':'Tap to highlight';
  });
  if(on)$('#homes').dataset.show=b.dataset.show;else delete $('#homes').dataset.show;
 });
 
 /* before and after */
-for(const r of $$('.ba input')){const set=()=>r.parentNode.style.setProperty('--v',r.value+'%');r.addEventListener('input',set);set()}
+for(const r of $$('.ba input')){const [was,now]=r.parentNode.querySelectorAll('em'),set=()=>{r.parentNode.style.setProperty('--v',r.value+'%');was.style.opacity=r.value<20?0:1;now.style.opacity=r.value>80?0:1};r.addEventListener('input',set);set()}
 
 /* the estimate */
 const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
 for(const li of $$('#setup-list li,#yes li'))li.innerHTML=li.closest('#yes')?tick+`<span>${li.innerHTML}</span>`:`<span>${li.innerHTML}</span>`+tick;
+for(const li of $$('#also li'))li.innerHTML=tick+`<span>${li.innerHTML}</span>`;
 for(const li of $$('#no li'))li.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'+`<span>${li.innerHTML}</span>`;
 for(const s of $$('summary'))s.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>');
 
-let currentPlanLabel='First 2 clients (6 mo)',currentFee=1500;
-const syncBooking=()=>{
- const trade=$('#b-trade').value,town=$('#b-town').value.trim()||'[my town]',time=$('#b-time').value;
- const msg=`Hi Sebastian, checking if ${town} is open for ${trade}. Best time for a 15-min call: ${time}. Looking at: ${currentPlanLabel} (${usd(currentFee)}/mo ads).`;
- $('#btn-sms').href='sms:+18159052898?&body='+encodeURIComponent(msg);
- $('#btn-fb').href='https://m.me/1535961199598297?text='+encodeURIComponent(msg);
- $('#book-preview').textContent=msg;
- return msg;
-};
-
+let currentPlanLabel='First 2 clients (6 mo)',currentFee=1500,priced=false;
 const price=()=>{
  const fee=+$('#budget').value;
  const planEl=$('#estimate input[name="plan"]:checked');
@@ -1260,38 +1235,38 @@ const price=()=>{
  const included=plan!=='0';
  const m=Math.round((job*0.30)/(fee*2)*10)/10;
  currentFee=fee;
- currentPlanLabel=plan==='6'?'First 2 clients (6 mo)':plan==='12'?'12-month plan':'No long contract';
+ currentPlanLabel=plan==='6'?'First 2 clients (6 mo)':plan==='12'?'12-month plan':'No plan';
  $('#budget').style.setProperty('--f',(fee-1500)/15+'%');
  $('#budget').setAttribute('aria-valuetext',usd(fee)+' a month');
  $('#budget-out').textContent=usd(fee);
  $$('[data-fee]').forEach(e=>e.textContent=usd(fee));
  $('#total').textContent=usd(fee*2);
- $('#setup').innerHTML=included?'<s>$7,500</s> Included':'$7,500';
+ $('#setup').innerHTML=included?'<s>$7,500</s> <span class="nil">$0</span>':'$7,500';
  $('#dayone').textContent=usd(included?fee*2:7500+fee);
  $('#dayone-why').textContent=included?'The first and last month of our fee.':'The setup and the first month of our fee.';
- $('#cover').textContent=`One ${usd(job)} job pays for about ${m} month${m===1?'':'s'}, if you keep 30% of it. That's math, not a promise.`;
+ $('#cover').textContent=`One ${usd(job)} job pays for about ${m} month${m===1?'':'s'}, if 30% is left after labor and materials.${included?'':' Setup of $7,500 is not in this.'} That's math, not a promise.`;
  $('#leave').innerHTML=plan==='6'
-  ?'6-month founding plan: record one honest video at 90 days. Leave before 6 months and you pay back a prorated share of the $7,500 setup.'
+  ?'First 2 clients: you record one honest video after 90 days. Leave before 6 months and you owe $1,250 for each month left, unless we miss the 10 Visit Promise.'
   :plan==='12'
-  ?'Leave before 12 months and you pay back part of the setup. <a href="#leaving">See how much</a>'
-  :"Stop any time with 30 days' notice.";
- syncBooking();
+  ?'Leave before 12 months and you owe part of the $7,500, unless we miss the 10 Visit Promise. <a href="#leaving">See how much</a>'
+  :"Stop any time with 30 days' notice. The $7,500 is not refunded, but everything we built is yours.";
 };
+for(const t of['input','change'])$('#estimate').addEventListener(t,()=>priced=true);
 $('#estimate').addEventListener('input',price);
 $('#estimate').addEventListener('change',price);
 $('#estimate').addEventListener('submit',e=>e.preventDefault());
 
 /* be the homeowner */
-const ask=[['What do you need done?',['Bathroom','Kitchen','Basement']],['Where is the home?',['Naperville','Downers Grove','Somewhere else']],['What is your budget?',['Under $10,000','$10,000 to $20,000','Over $20,000']],['When do you want to start?',['As soon as possible','In 1 to 3 months','Just looking']]];
+const ask=[['What do you need done?',['Bathroom','Kitchen','Basement']],['Where is the home?',['Naperville','Downers Grove','Somewhere else']],['What is your budget?',['Over $20,000','$10,000 to $20,000','Under $10,000']],['When do you want to start?',['As soon as possible','In 1 to 3 months','Just looking']]];
 const open=['Tue 1 PM','Thu 10 AM','Fri 4 PM'],days=['Mon','Tue','Wed','Thu','Fri'],hours=['10 AM','1 PM','4 PM'],busy={'Mon 10 AM':'Job','Mon 1 PM':'Job','Wed 10 AM':'Job','Wed 4 PM':'Visit','Fri 10 AM':'Job'};
 let at=0,said=[],slot='';
-const drop=()=>said[2]===ask[2][1][0]||said[3]===ask[3][1][2];
+const drop=()=>said[1]===ask[1][1][2]||said[3]===ask[3][1][2];
 const draw=()=>{const s=$('#screen');let h,step;
- if(at===0){step=0;h=`<small>Example Remodeling, sponsored</small><img src="img/loft-after.webp" alt="A finished room with new floors"><b class="t">Ready for a room you love?</b><span>Free in-home estimate.</span><button class="do" data-go="1">Get my estimate</button>`}
+ if(at===0){step=0;h=`<small>Example Remodeling, sponsored</small><img src="img/real/bay-window-after.webp" alt="A finished room with new floors"><b class="t">Ready for a room you love?</b><span>Free in-home estimate.</span><button class="do" data-go="1">Get my estimate</button>`}
  else if(at<5){step=1;const q=ask[at-1];h=`<small>Question ${at} of 4</small><b class="t">${q[0]}</b>`+q[1].map(o=>`<button data-say="${o}">${o}</button>`).join('')}
- else if(drop()){step=1;h=`<span class="badge no">Filtered out &mdash; saved a drive</span><b class="t">Thanks. We'll text you our price guide.</b><span>No visit was booked. The contractor didn't drive to a job that wasn't ready.</span><button class="do" data-go="0">Try other answers</button>`}
+ else if(drop()){step=1;h=`<span class="badge no">Filtered out. Saved a drive.</span><b class="t">Thanks. No visit this time.</b><span>No visit was booked. The contractor didn't drive to a job that wasn't a fit.</span><button class="do" data-go="0">Try other answers</button>`}
  else if(!slot){step=2;h=`<span class="badge ok">Qualified lead &#10003;</span><b class="t">Pick a time</b><span>Free ${said[0].toLowerCase()} estimate.</span>`+open.map(o=>`<button data-slot="${o}">${o}</button>`).join('')}
- else{step=3;const t=slot.slice(4);h=`<span class="badge ok">Qualified lead &#10003;</span><small>Right away</small><p class="msg">You're booked for ${slot}. Reply C to confirm or R to change it.</p><p class="msg me">C</p><small>The day before</small><p class="msg">Your ${said[0].toLowerCase()} estimate is tomorrow at ${t}.</p><small>2 hours before</small><p class="msg">See you today at ${t}.</p><button class="do" data-go="0">Start over</button>`}
+ else{step=3;const t=slot.slice(4);h=`<span class="badge ok">Qualified lead &#10003;</span><b>${slot} is now on the contractor's calendar.</b><small>Right away</small><p class="msg">You're booked for ${slot}. Reply C to confirm or R to change it.</p><p class="msg me">C</p><small>The day before</small><p class="msg">Your ${said[0].toLowerCase()} estimate is tomorrow at ${t}.</p><small>2 hours before</small><p class="msg">See you today at ${t}.</p><button class="do" data-go="0">Start over</button>`}
  s.innerHTML=h;s.scrollTop=0;
  $$('#steps li').forEach((l,i)=>{
   l.classList.toggle('on',i===step);
@@ -1299,8 +1274,10 @@ const draw=()=>{const s=$('#screen');let h,step;
   if(cue)cue.innerHTML=i===step?'Viewing now':'Try step &rarr;';
  });
  $('#week').innerHTML='<tr><td style="background:none"></td>'+days.map(d=>`<th scope="col">${d}</th>`).join('')+'</tr>'+hours.map(t=>`<tr><th scope="row">${t}</th>`+days.map(d=>{const k=d+' '+t;return k===slot?'<td class="new">New visit</td>':busy[k]?`<td class="job">${busy[k]}</td>`:'<td></td>'}).join('')+'</tr>').join('')};
+/* on a small phone the next question can end up under the top bar */
+const follow=()=>{const gap=$('.phone').getBoundingClientRect().top-$('header').getBoundingClientRect().bottom;if(gap<0)scrollBy(0,gap-12)};
 $('#screen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.go!==undefined){at=+d.go;said=[];slot=''}else if(d.say){said[at-1]=d.say;at++}else slot=d.slot;draw()});
+ if(d.go!==undefined){at=+d.go;said=[];slot=''}else if(d.say){said[at-1]=d.say;at++}else slot=d.slot;draw();follow()});
 $('#steps').addEventListener('click',e=>{
  const b=e.target.closest('button[data-jump]');if(!b)return;
  const j=+b.dataset.jump;
@@ -1312,35 +1289,78 @@ $('#steps').addEventListener('click',e=>{
 });
 draw();
 
-/* territory check + instant booking confirmation */
-const showReady=(status)=>{
- syncBooking();
- $('#book-status').textContent=status;
- $('#book-ready').hidden=false;
-};
-$('#check-form').addEventListener('input',syncBooking);
-$('#check-form').addEventListener('change',syncBooking);
-$('#check-form').addEventListener('submit',e=>e.preventDefault());
-$('#btn-sms').addEventListener('click',()=>{
- track('Lead',{content_name:$('#b-trade').value,content_category:currentPlanLabel});
- showReady("Message ready — if your text app didn't open on desktop, copy it below or message us on Facebook:");
-});
-$('#btn-fb').addEventListener('click',()=>{
- track('Lead',{content_name:$('#b-trade').value,content_category:currentPlanLabel});
- showReady('Opening Facebook Messenger with your details pre-filled:');
-});
-$('#btn-copy').addEventListener('click',()=>{
- const msg=syncBooking();
- track('Lead',{content_name:$('#b-trade').value,content_category:currentPlanLabel});
- const done=()=>showReady('Copied to clipboard — paste into a text to (815) 905-2898 or Facebook Messenger:');
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(done,()=>showReady('Select and copy your message below:'))}
- else showReady('Select and copy your message below:');
-});
+/* 6 questions before the call. The answers are typed into a text or a Facebook message. This page saves and sends nothing. */
+const chat='1535961199598297',cell='+18159052898',phone=/android|iphone|ipad|ipod/i.test(navigator.userAgent);
+const five=[
+ {k:'Work',q:'What kind of work do you do?',a:['Remodeling','Flooring','Roofing or siding','Windows or doors','Decks or outdoor','Something else']},
+ {k:'Usual job',q:'How big is your usual job?',a:['$20,000 or more','$10,000 to $20,000','Under $10,000']},
+ {k:'Crew',q:'Do you have a crew ready for more work?',a:['Yes, we can take more','No, we\'re booked up','Not yet, it\'s just me']},
+ {k:'Sales last year',q:'About how much did you sell last year?',a:['Under $500,000','$500,000 to $1 million','$1 to $3 million','Over $3 million','I\'d rather not say']},
+ {k:'$3,000 a month',q:'Ads plus our fee start at $3,000 a month. Does that work for you?',a:['Yes','Not right now']},
+ {k:'Town',q:'What town do you work in?'}];
+let got=[],best='',mine='',myName='',myFirm='';
+const numberOk=()=>mine.replace(/\D/g,'').length>=10;
+const ours=/^\s*(woodridge|naperville|lisle|downers grove|bolingbrook|wheaton|glen ellyn|lombard|westmont|darien)\s*,?\s*(il|ill|illinois)?\.?\s*(\d{5})?\s*$/i;
+const judge=()=>got[0]===five[0].a[1]&&ours.test(got[5]||'')?['We put floors in your town too.','We own a flooring company in Woodridge, Illinois. Running your ads in our own towns wouldn\'t be fair to you. So here\'s our free help instead.',1]
+ :got[1]===five[1].a[2]?['Not yet. Let\'s get you there first.','With ads and our fee on top, jobs under $10,000 leave you too little. So here\'s our free help instead.',1]
+ :got[2]===five[2].a[1]?['Good problem.','Ads take weeks to fill a calendar. Tell us the month your crew has room.',0,1]
+ :got[2]===five[2].a[2]?['Not yet. Let\'s get you there first.','10 visits in 90 days is a lot for one person. So here\'s our free help instead.',1]
+ :got[3]===five[3].a[0]?['Not yet. Let\'s get you there first.','Under $500,000 a year, our price would eat too much of what you make. So here\'s our free help instead.',1]
+ :got[4]===five[4].a[1]?['Not yet, and that\'s fine.','If $3,000 a month is tight, don\'t start ads yet. Here\'s our free help for now.',1]
+ :null;
+const link=text=>(phone?'https://m.me/'+chat:'https://www.facebook.com/messages/t/'+chat)+'?text='+encodeURIComponent(text);
+const ask5=(move)=>{const box=$('#quiz'),n=got.length,no=judge(),end=no||n===five.length;box.textContent='';
+ const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+ const undo=n?el('button',{type:'button',className:'undo',textContent:end?'Start over':'Back',onclick:()=>{end?(got=[],best=''):got.pop();ask5(1)}}):'';
+ let h;
+ if(!end){const step=five[n];
+  box.append(el('div',{className:'five',innerHTML:five.map((_,i)=>`<i class="${i<n?'did':i===n?'now':''}">${i<n?tick:i+1}</i>`).join('')}));
+  box.firstChild.setAttribute('role','img');box.firstChild.setAttribute('aria-label',`Question ${n+1} of ${five.length}`);
+  if(step.a){h=el('h3',{textContent:step.q,tabIndex:-1});
+   box.append(h,el('div',{className:'pickone'+(step.a.length>5?' two':'')},...step.a.map(t=>el('button',{type:'button',textContent:t,onclick:()=>{got.push(t);ask5(1)}}))),n===1&&got[0]===five[0].a[1]?el('small',{textContent:'We own a flooring company in Woodridge, Illinois. We can\'t take one that works the same towns.'}):'',undo)}
+  else{h=el('h3',{tabIndex:-1},el('label',{htmlFor:'town',textContent:step.q}));
+   const miss=el('small'),town=el('input',{id:'town',name:'town',type:'text',required:true,maxLength:60,autocomplete:'address-level2',oninput:()=>miss.textContent=''});miss.setAttribute('role','alert');miss.style.cssText='color:#a8430a;font-weight:650';
+   box.append(el('form',{onsubmit:e=>{e.preventDefault();const v=town.value.trim();if(!v){miss.textContent='Type your town.';return town.focus()}got.push(v);ask5(1)}},h,town,miss,el('button',{className:'btn',textContent:'See if we fit'})),undo)}}
+ else{const close=got[1]===five[1].a[1],near=got[0]===five[0].a[1],month=no&&no[3];h=el('h3',{tabIndex:-1,textContent:no?no[0]:near?'One thing first.':close?'This could work.':'You look like a fit.'});
+  const words=()=>(month?'Hi, we\'re booked up.':no?'Hi, I have a question.':'Hi Sebastian, I\'d like a 15-minute call.')+got.map((g,i)=>` ${five[i].k}: ${g}.`).join('')+(month?' Our crew has room in: ':no?'':(best?` Best time: ${best}.`:'')+(numberOk()?` My number: ${mine}.`:'')+(priced?` Looking at: ${currentPlanLabel}, ${usd(currentFee)} a month in ads.`:''));
+  /* a half typed number stops the send and says why */
+  const oops=el('small');oops.setAttribute('role','alert');oops.style.cssText='color:#a8430a;font-weight:650';let call;
+  const badNumber=()=>{if(no||phone||numberOk()||!(mine||best))return false;oops.textContent=mine?'Type a 10-digit number.':'Add your number so we can call you.';call.focus();return true};
+  const told=el('small'),save=(ok,bad,end='')=>navigator.clipboard?navigator.clipboard.writeText(words()+end).then(ok,bad):bad();
+  told.setAttribute('role','status');
+  const lead=()=>{if(!no)track('Lead',{content_name:got[0],content_category:currentPlanLabel})};
+  const kept=()=>told.textContent='We copied your answers too. If they don\'t show up in the message, paste them.';
+  /* the link is filled in at the tap, so it always has the newest answers */
+  const send=(cls,label,make,out,end=()=>'')=>el('a',Object.assign({className:cls,href:make(),textContent:label,onclick:e=>{if(badNumber())return e.preventDefault();e.currentTarget.href=make();lead();save(kept,()=>{},end())}},out?{target:'_blank',rel:'noopener'}:{}));
+  const me=()=>no?'':(myName?` My name: ${myName}.`:'')+(myFirm?` My company: ${myFirm}.`:''),num=()=>me()+(phone&&!no?' My number: ':''),sms=()=>'sms:'+cell+'?&body='+encodeURIComponent(words()+me()),fb=()=>link(words()+num());
+  if(month)box.append(h,el('p',{textContent:no[1]}),phone?send('btn','Text us the month',sms):send('btn','Message us the month',fb,1),told,undo);
+  else if(no)box.append(h,el('p',{textContent:no[1]}),no[2]?el('a',{className:'btn',href:'free/index.html',textContent:'Get 6 free texts to send'}):'',send('','Have a question? Message us',fb,1),told,undo);
+  else{
+   const times=el('div',{},...['Morning','Afternoon','Evening'].map(w=>{const b=el('button',{type:'button',textContent:w,onclick:()=>{best=w;[...times.children].forEach(x=>x.setAttribute('aria-pressed',x===b))}});b.setAttribute('aria-pressed',best===w);return b}));
+   const when=el('div',{className:'when'},el('b',{textContent:'Best time to call you?'}),times);when.setAttribute('role','group');when.setAttribute('aria-label','Best time to call you?');
+   call=el('input',{id:'callme',type:'tel',maxLength:24,autocomplete:'tel',value:mine,oninput:()=>{mine=call.value.trim();oops.textContent=''}});
+   const box2=(id,label,auto,val,set)=>el('label',{className:'when',htmlFor:id},el('b',{textContent:label}),el('input',{id,type:'text',maxLength:60,autocomplete:auto,value:val,oninput:e=>set(e.target.value.trim())}));
+   const whoBoxes=el('div',{className:'mebox'},box2('myname','Your name','name',myName,v=>myName=v),box2('myfirm','Your company','organization',myFirm,v=>myFirm=v));
+   const copy=el('button',{type:'button',className:'undo',textContent:'Copy my answers',onclick:()=>{lead();save(()=>told.textContent='Copied. Text them to (815) 905-2898.',()=>told.textContent=words()+me(),me())}});
+   box.append(h,near?el('p',{textContent:'We own a flooring company in Woodridge, Illinois. If you do floors in the same towns, we can\'t take you.'}):'',close?el('p',{textContent:'Our price is built for jobs of $20,000 or more, so we\'ll check your numbers together on the call.'}):'',el('p',{textContent:'15 minutes. We show you our real numbers and do the math on your jobs.'}),
+    );
+   /* a phone sends its own number. On a computer we ask for it */
+   const extra=[whoBoxes,when],go=[phone?send('btn','Text us for a 15-minute call',sms,0,me):send('btn','Message us on Facebook for a 15-minute call',fb,1,num),
+    el('small',{textContent:phone?'Your answers are in the text. Press send. We text back to set the call.':'Your answers are in the message. Press send. If it opens empty, paste. We copied them for you. We write back to set the call.'}),
+    el('div',{className:'also2'},phone?send('','Use Messenger instead',fb,1,num):el('a',{href:'tel:'+cell,textContent:'Or call or text (815) 905-2898',onclick:lead}),copy),told];
+   box.append(...(phone?[...extra,...go]:[...extra,el('label',{className:'when',htmlFor:'callme'},el('b',{textContent:'Your phone number'}),call,el('small',{textContent:'We only call or text you about this.'}),oops),...go]),
+    el('dl',{},...got.map((g,i)=>el('div',{},el('dt',{textContent:five[i].k}),el('dd',{textContent:g})))),undo)}}
+ if(move){h.focus({preventScroll:true});if(matchMedia('(max-width:599px)').matches)box.scrollIntoView({block:'start'})}};
+ask5();
 price();
 
 /* links that point into a closed question open it */
 const reveal=()=>{const d=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS')d.open=true};
 addEventListener('hashchange',reveal);$$('a[href="#q-part"]').forEach(a=>a.addEventListener('click',()=>$('#q-part').open=true));reveal();
+/* the page settles after the browser has jumped, so jump again unless the visitor already moved */
+let moved=false;for(const t of['wheel','touchstart','keydown','mousedown'])addEventListener(t,()=>moved=true,{once:true,passive:true});
+const land=()=>{const d=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(d&&!moved)d.scrollIntoView({behavior:'instant'})};
+addEventListener('load',()=>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(land,80)));
 }
 </script>
 </body>
