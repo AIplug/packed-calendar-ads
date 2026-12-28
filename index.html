@@ -420,7 +420,7 @@ footer .fb{justify-self:start}
 .also svg{width:22px;height:22px;flex:none;color:var(--hot)}
 @media(min-width:900px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.shelf div{padding:16px 16px 18px}.whole{grid-template-columns:auto 1fr}.also{grid-template-columns:auto 1fr;align-items:center;padding:18px 24px}}
 
-/* 6 questions before the call */
+/* 5 questions before the call */
 .quiz{color-scheme:light;display:grid;gap:18px;width:100%;max-width:600px;padding:clamp(18px,3vw,30px);border-radius:10px;background:var(--paper);color:var(--pen);box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .quiz form,.quiz section{display:grid;gap:16px}
 .quiz h3{font:800 clamp(28px,3.2vw,38px)/1.05 var(--big);text-wrap:balance;outline:0}
@@ -446,11 +446,16 @@ footer{border-top:1px solid #123b43;background:var(--deep);padding:36px var(--g)
 footer .wrap{display:grid;gap:18px}
 footer nav{display:flex;flex-wrap:wrap;margin-left:-12px}
 footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:44px}
-.when{display:grid;gap:8px}.when div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.quiz .when button{min-height:50px;text-align:center;padding:6px 0}.quiz .when button[aria-pressed=true]{background:var(--pen);border-color:var(--pen);color:var(--paper)}
-.mebox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quiz .btn{text-wrap:balance}
+.quiz .btn{text-wrap:balance}.quiz .btn:disabled{opacity:.7;cursor:default}
+.quiz .field{display:grid;gap:8px}.quiz .oops{color:#a8430a;font-weight:650;font-size:16px}.quiz .oops:empty{display:none}
+.quiz input[aria-invalid=true]{border-color:#a8430a;border-width:3px}
+.quiz .wait{font-size:16px;font-weight:650}.quiz .wait:empty{margin-top:-16px}.quiz button.undo.fix{display:inline;justify-self:auto;min-height:44px;font-size:inherit}
+.quiz .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.quiz .picks button{text-align:center;padding:8px 4px}
+.quiz .picks button[aria-pressed=true]{background:var(--pen);border-color:var(--pen);color:var(--paper)}.quiz .picks button:disabled,.quiz .picks button[aria-disabled]{opacity:.6;cursor:default}
+.quiz .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.quiz .preview{justify-self:start;padding:4px 10px;border:1px dashed #7d7257;border-radius:6px}
 @media(max-width:599px){.book .pic{display:none}.bookin{margin-top:0;padding-top:32px}}
-@media(max-width:599px){.mebox{grid-template-columns:1fr}}@media(max-width:340px){.quiz .when button{font-size:15px}}
-.also2{display:flex;flex-wrap:wrap;gap:0 22px}.also2 button.undo{font-weight:650}
+.also2{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px;border-top:1px solid #d8ccab}.also2 a{display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:1000px){.quiz{min-height:392px;align-content:start}}
 .nil{color:#b54a07;font-size:52px}
 .why{margin-top:16px;max-width:44em;font-weight:500}
@@ -700,7 +705,7 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
  <div class="pic"><div class="pic-breath"><img src="img/truck.webp" width="2000" height="1126" loading="lazy" alt="A work truck in the driveway of a home with every light on"><video class="bg-vid bg-vid-a" data-src="img/book-truck-loop.mp4" data-min-w="600" muted playsinline preload="none" aria-hidden="true"></video><video class="bg-vid bg-vid-b" data-src="img/book-truck-loop.mp4" data-min-w="600" muted playsinline preload="none" aria-hidden="true"></video></div></div>
  <div class="bookin" data-reveal>
   <h2>See if we fit</h2>
-  <p class="sub">6 quick questions, then a <span style="white-space:nowrap">15-minute</span> call with us. Nothing is sent until you press send. If it's not a fit, we'll tell you right here.</p>
+  <p class="sub">5 quick questions, then a <span style="white-space:nowrap">15-minute</span> call about your jobs, your towns and our price. If we're not sure we fit, we'll say so right here.</p>
   <p class="note">Our own flooring ads: $4,649 got 19&nbsp;booked, 12&nbsp;happened, 4&nbsp;hired.</p>
   <div class="quiz" id="quiz"><a class="btn" href="sms:+18159052898">Text us (815) 905-2898</a><a href="https://m.me/1535961199598297" target="_blank" rel="noopener">Message us on Facebook</a></div>
  </div>
@@ -733,6 +738,8 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
 </div>
 
 <script>
+/* booking form setting. LEAD_URL: the Google Apps Script web app address. If it is empty the form offers a text message instead. */
+const LEAD_URL='https://script.google.com/macros/s/AKfycbwLhi8NfgxaZcyortgbsihMDLQr0jlr-P9nAbm6IwifZS6dfMD1kt_XG5dRCuMkPrmaog/exec';
 window.PCA_PIXEL_ID = window.PCA_PIXEL_ID || "";
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],usd=n=>'$'+Math.round(n).toLocaleString('en-US');
@@ -1289,69 +1296,146 @@ $('#steps').addEventListener('click',e=>{
 });
 draw();
 
-/* 6 questions before the call. The answers are typed into a text or a Facebook message. This page saves and sends nothing. */
+/* 5 questions before the call. Saved to our sheet only when the reply says ok, else the visitor can text it to us. */
 const chat='1535961199598297',cell='+18159052898',phone=/android|iphone|ipad|ipod/i.test(navigator.userAgent);
-const five=[
- {k:'Work',q:'What kind of work do you do?',a:['Remodeling','Flooring','Roofing or siding','Windows or doors','Decks or outdoor','Something else']},
- {k:'Usual job',q:'How big is your usual job?',a:['$20,000 or more','$10,000 to $20,000','Under $10,000']},
- {k:'Crew',q:'Do you have a crew ready for more work?',a:['Yes, we can take more','No, we\'re booked up','Not yet, it\'s just me']},
- {k:'Sales last year',q:'About how much did you sell last year?',a:['Under $500,000','$500,000 to $1 million','$1 to $3 million','Over $3 million','I\'d rather not say']},
- {k:'$3,000 a month',q:'Ads plus our fee start at $3,000 a month. Does that work for you?',a:['Yes','Not right now']},
- {k:'Town',q:'What town do you work in?'}];
-let got=[],best='',mine='',myName='',myFirm='';
-const numberOk=()=>mine.replace(/\D/g,'').length>=10;
-const ours=/^\s*(woodridge|naperville|lisle|downers grove|bolingbrook|wheaton|glen ellyn|lombard|westmont|darien)\s*,?\s*(il|ill|illinois)?\.?\s*(\d{5})?\s*$/i;
-const judge=()=>got[0]===five[0].a[1]&&ours.test(got[5]||'')?['We put floors in your town too.','We own a flooring company in Woodridge, Illinois. Running your ads in our own towns wouldn\'t be fair to you. So here\'s our free help instead.',1]
- :got[1]===five[1].a[2]?['Not yet. Let\'s get you there first.','With ads and our fee on top, jobs under $10,000 leave you too little. So here\'s our free help instead.',1]
- :got[2]===five[2].a[1]?['Good problem.','Ads take weeks to fill a calendar. Tell us the month your crew has room.',0,1]
- :got[2]===five[2].a[2]?['Not yet. Let\'s get you there first.','10 visits in 90 days is a lot for one person. So here\'s our free help instead.',1]
- :got[3]===five[3].a[0]?['Not yet. Let\'s get you there first.','Under $500,000 a year, our price would eat too much of what you make. So here\'s our free help instead.',1]
- :got[4]===five[4].a[1]?['Not yet, and that\'s fine.','If $3,000 a month is tight, don\'t start ads yet. Here\'s our free help for now.',1]
- :null;
-const link=text=>(phone?'https://m.me/'+chat:'https://www.facebook.com/messages/t/'+chat)+'?text='+encodeURIComponent(text);
-const ask5=(move)=>{const box=$('#quiz'),n=got.length,no=judge(),end=no||n===five.length;box.textContent='';
- const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
- const undo=n?el('button',{type:'button',className:'undo',textContent:end?'Start over':'Back',onclick:()=>{end?(got=[],best=''):got.pop();ask5(1)}}):'';
- let h;
- if(!end){const step=five[n];
-  box.append(el('div',{className:'five',innerHTML:five.map((_,i)=>`<i class="${i<n?'did':i===n?'now':''}">${i<n?tick:i+1}</i>`).join('')}));
-  box.firstChild.setAttribute('role','img');box.firstChild.setAttribute('aria-label',`Question ${n+1} of ${five.length}`);
-  if(step.a){h=el('h3',{textContent:step.q,tabIndex:-1});
-   box.append(h,el('div',{className:'pickone'+(step.a.length>5?' two':'')},...step.a.map(t=>el('button',{type:'button',textContent:t,onclick:()=>{got.push(t);ask5(1)}}))),n===1&&got[0]===five[0].a[1]?el('small',{textContent:'We own a flooring company in Woodridge, Illinois. We can\'t take one that works the same towns.'}):'',undo)}
-  else{h=el('h3',{tabIndex:-1},el('label',{htmlFor:'town',textContent:step.q}));
-   const miss=el('small'),town=el('input',{id:'town',name:'town',type:'text',required:true,maxLength:60,autocomplete:'address-level2',oninput:()=>miss.textContent=''});miss.setAttribute('role','alert');miss.style.cssText='color:#a8430a;font-weight:650';
-   box.append(el('form',{onsubmit:e=>{e.preventDefault();const v=town.value.trim();if(!v){miss.textContent='Type your town.';return town.focus()}got.push(v);ask5(1)}},h,town,miss,el('button',{className:'btn',textContent:'See if we fit'})),undo)}}
- else{const close=got[1]===five[1].a[1],near=got[0]===five[0].a[1],month=no&&no[3];h=el('h3',{tabIndex:-1,textContent:no?no[0]:near?'One thing first.':close?'This could work.':'You look like a fit.'});
-  const words=()=>(month?'Hi, we\'re booked up.':no?'Hi, I have a question.':'Hi Sebastian, I\'d like a 15-minute call.')+got.map((g,i)=>` ${five[i].k}: ${g}.`).join('')+(month?' Our crew has room in: ':no?'':(best?` Best time: ${best}.`:'')+(numberOk()?` My number: ${mine}.`:'')+(priced?` Looking at: ${currentPlanLabel}, ${usd(currentFee)} a month in ads.`:''));
-  /* a half typed number stops the send and says why */
-  const oops=el('small');oops.setAttribute('role','alert');oops.style.cssText='color:#a8430a;font-weight:650';let call;
-  const badNumber=()=>{if(no||phone||numberOk()||!(mine||best))return false;oops.textContent=mine?'Type a 10-digit number.':'Add your number so we can call you.';call.focus();return true};
-  const told=el('small'),save=(ok,bad,end='')=>navigator.clipboard?navigator.clipboard.writeText(words()+end).then(ok,bad):bad();
-  told.setAttribute('role','status');
-  const lead=()=>{if(!no)track('Lead',{content_name:got[0],content_category:currentPlanLabel})};
-  const kept=()=>told.textContent='We copied your answers too. If they don\'t show up in the message, paste them.';
-  /* the link is filled in at the tap, so it always has the newest answers */
-  const send=(cls,label,make,out,end=()=>'')=>el('a',Object.assign({className:cls,href:make(),textContent:label,onclick:e=>{if(badNumber())return e.preventDefault();e.currentTarget.href=make();lead();save(kept,()=>{},end())}},out?{target:'_blank',rel:'noopener'}:{}));
-  const me=()=>no?'':(myName?` My name: ${myName}.`:'')+(myFirm?` My company: ${myFirm}.`:''),num=()=>me()+(phone&&!no?' My number: ':''),sms=()=>'sms:'+cell+'?&body='+encodeURIComponent(words()+me()),fb=()=>link(words()+num());
-  if(month)box.append(h,el('p',{textContent:no[1]}),phone?send('btn','Text us the month',sms):send('btn','Message us the month',fb,1),told,undo);
-  else if(no)box.append(h,el('p',{textContent:no[1]}),no[2]?el('a',{className:'btn',href:'free/index.html',textContent:'Get 6 free texts to send'}):'',send('','Have a question? Message us',fb,1),told,undo);
-  else{
-   const times=el('div',{},...['Morning','Afternoon','Evening'].map(w=>{const b=el('button',{type:'button',textContent:w,onclick:()=>{best=w;[...times.children].forEach(x=>x.setAttribute('aria-pressed',x===b))}});b.setAttribute('aria-pressed',best===w);return b}));
-   const when=el('div',{className:'when'},el('b',{textContent:'Best time to call you?'}),times);when.setAttribute('role','group');when.setAttribute('aria-label','Best time to call you?');
-   call=el('input',{id:'callme',type:'tel',maxLength:24,autocomplete:'tel',value:mine,oninput:()=>{mine=call.value.trim();oops.textContent=''}});
-   const box2=(id,label,auto,val,set)=>el('label',{className:'when',htmlFor:id},el('b',{textContent:label}),el('input',{id,type:'text',maxLength:60,autocomplete:auto,value:val,oninput:e=>set(e.target.value.trim())}));
-   const whoBoxes=el('div',{className:'mebox'},box2('myname','Your name','name',myName,v=>myName=v),box2('myfirm','Your company','organization',myFirm,v=>myFirm=v));
-   const copy=el('button',{type:'button',className:'undo',textContent:'Copy my answers',onclick:()=>{lead();save(()=>told.textContent='Copied. Text them to (815) 905-2898.',()=>told.textContent=words()+me(),me())}});
-   box.append(h,near?el('p',{textContent:'We own a flooring company in Woodridge, Illinois. If you do floors in the same towns, we can\'t take you.'}):'',close?el('p',{textContent:'Our price is built for jobs of $20,000 or more, so we\'ll check your numbers together on the call.'}):'',el('p',{textContent:'15 minutes. We show you our real numbers and do the math on your jobs.'}),
-    );
-   /* a phone sends its own number. On a computer we ask for it */
-   const extra=[whoBoxes,when],go=[phone?send('btn','Text us for a 15-minute call',sms,0,me):send('btn','Message us on Facebook for a 15-minute call',fb,1,num),
-    el('small',{textContent:phone?'Your answers are in the text. Press send. We text back to set the call.':'Your answers are in the message. Press send. If it opens empty, paste. We copied them for you. We write back to set the call.'}),
-    el('div',{className:'also2'},phone?send('','Use Messenger instead',fb,1,num):el('a',{href:'tel:'+cell,textContent:'Or call or text (815) 905-2898',onclick:lead}),copy),told];
-   box.append(...(phone?[...extra,...go]:[...extra,el('label',{className:'when',htmlFor:'callme'},el('b',{textContent:'Your phone number'}),call,el('small',{textContent:'We only call or text you about this.'}),oops),...go]),
-    el('dl',{},...got.map((g,i)=>el('div',{},el('dt',{textContent:five[i].k}),el('dd',{textContent:g})))),undo)}}
- if(move){h.focus({preventScroll:true});if(matchMedia('(max-width:599px)').matches)box.scrollIntoView({block:'start'})}};
-ask5();
+const trades=['Remodeling','Flooring','Roofing or siding','Windows or doors','Decks or outdoor','Something else'];
+const sizes=['$20,000 or more','A mix, some over $20,000','Under $20,000'];
+/* ?demo=ok|slow|fail|timefail is for review: a made-up answer, no network call. Off once LEAD_URL is filled in. */
+const demo=LEAD_URL?null:['ok','slow','fail','timefail'].find(d=>d===new URLSearchParams(location.search).get('demo'))||null;
+/* one random id per visit, so a fixed number updates the same lead */
+const id=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const who={id,trade:'',town:'',job:'',name:'',phone:'',hp:''};
+/* at is the screen showing: '0' to '3' or 'end'. last is what was sent and how it went */
+let shown='0',last=null,sending=false,slowSend=false;
+/* 10 digits, with or without the leading 1 */
+const digits=v=>{if(!/^[\d\s().+-]+$/.test(v))return'';const d=v.replace(/\D/g,'');return d.length===11&&d[0]==='1'?d.slice(1):d.length===10?d:''};
+/* a real US number can't have an area code or middle three starting 0 or 1, or be one digit ten times */
+const real=d=>/^[2-9]\d\d[2-9]\d{6}$/.test(d)&&!/^(\d)\1{9}$/.test(d);
+const fit=w=>w.job!==sizes[2]&&w.trade!=='Flooring';
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const save=sent=>{
+ if(demo)return new Promise((ok,no)=>{if(demo==='slow')setTimeout(no,10000);else setTimeout(demo==='fail'||demo==='timefail'&&sent.time?no:ok,700)});
+ if(!LEAD_URL)return Promise.reject();
+ const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),10000);
+ /* text/plain keeps the browser from asking permission first (CORS preflight), which Apps Script can't answer */
+ return fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(sent),signal:stop.signal})
+  .then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!j||j.ok!==true)throw 0}).finally(()=>clearTimeout(timer))};
+/* call times are Chicago times, whatever the phone's own time zone says */
+/* weekday evenings are left out: that is when the flooring visits are */
+const HOURS=[10,12,15,17,19],hoursOn=day=>[0,6].includes(new Date(day).getUTCDay())?HOURS:HOURS.filter(h=>h<17),zone='America/Chicago';
+const clock=new Intl.DateTimeFormat('en-US',{timeZone:zone,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});
+/* what a Chicago wall clock reads at that moment, written as if it were UTC */
+const wall=ms=>{const p={};for(const x of clock.formatToParts(ms))p[x.type]=+x.value;return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)};
+const moment=w=>w-(wall(w)-w);
+const dayName=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'});
+const hourName=h=>h%12||12;
+const slotName=(day,h)=>`${dayName.format(day)} at ${hourName(h)} ${h<12?'AM':'PM'}`;
+/* the next 3 days that still have a time at least 2 hours away */
+const openDays=()=>{const now=Date.now(),today=new Date(wall(now)).setUTCHours(0,0,0,0),days=[];
+ for(let i=0;days.length<3&&i<7;i++){const day=today+i*864e5,hours=hoursOn(day).filter(h=>moment(day+h*36e5)-now>=72e5);if(hours.length)days.push({day,hours})}
+ return days};
+/* no answer goes in the web address: the screen number lives in the history entry only */
+const goTo=(to,focus)=>{
+ if(history.state?.quiz===undefined)history.replaceState({quiz:shown},'');
+ history.pushState({quiz:to,from:shown},'');shown=to;draw5(1,focus)};
+/* after a reload the answers are gone, so never show a question past the first empty one */
+const allowed=to=>to==='end'?(last?'end':allowed('3')):String(Math.min(+to,!who.trade?0:!who.town?1:!who.job?2:3));
+addEventListener('popstate',e=>{if(e.state?.quiz===undefined)return;const to=allowed(e.state.quiz);if(to===shown)return;shown=to;draw5(1);
+ /* the browser puts the old scroll back, so bring the form into view after that */
+ setTimeout(()=>{const r=$('#quiz').getBoundingClientRect();if(r.top<0||r.top>innerHeight/2)$('#quiz').scrollIntoView({block:'start',behavior:'instant'})},60)});
+const send=()=>{const sent={...who},body=JSON.stringify(sent);
+ /* the same details already saved: show the result again without sending */
+ if(last?.how==='saved'&&last.body===body)return goTo('end');
+ sending=true;slowSend=false;showBusy();
+ const hint=setTimeout(()=>{slowSend=true;const w=$('#quiz .wait');if(w)w.textContent='Still sending, hang on.'},3000);
+ save(sent).then(()=>{if(!demo&&fit(sent))track('Lead',{content_name:sent.trade});return'saved'},()=>'failed').then(how=>{
+  clearTimeout(hint);sending=slowSend=false;last={how,sent,body,time:last?.time?.how==='saved'?last.time:null};
+  /* if they went back while it was sending, the answer still has to show */
+  if(shown==='end'){draw5(1)}else goTo('end')})};
+const sendTime=(code,label,button)=>{if(sending)return;const lead=last,sent={...lead.sent,time:code};
+ sending=true;slowSend=false;lead.time={code,label,how:'sending'};
+ /* change the buttons in place, so a keyboard user doesn't lose their spot */
+ button.textContent='Sending...';$$('#quiz button').forEach(b=>b.setAttribute('aria-disabled','true'));
+ const hint=setTimeout(()=>{slowSend=true;const w=$('#quiz .wait');if(w)w.textContent='Still sending, hang on.'},3000);
+ save(sent).then(()=>'saved',()=>'failed').then(how=>{clearTimeout(hint);sending=slowSend=false;lead.time.how=how;
+  if(shown==='end')draw5(1);else goTo('end')})};
+/* the day and time buttons */
+const picker=box=>{const days=openDays(),busy=last.time?.how==='sending',list=el('div',{className:'picks'}),wait=el('div',{className:'wait'});
+ wait.setAttribute('role','status');wait.setAttribute('aria-live','polite');if(busy&&slowSend)wait.textContent='Still sending, hang on.';
+ const show=day=>{list.textContent='';const d=days.find(x=>x.day===day);last.day=day;
+  [...top.children].forEach(x=>x.setAttribute('aria-pressed',+x.dataset.day===day));
+  list.append(...d.hours.map(h=>{const code=new Date(day+h*36e5).toISOString().slice(0,13),mine=last.time?.code===code;
+   return el('button',{type:'button',disabled:busy,textContent:busy&&mine?'Sending...':`${hourName(h)} ${h<12?'AM':'PM'}`,
+    onclick:e=>{if(sending)return;/* the page may have been open a while */
+     if(moment(day+h*36e5)-Date.now()<72e5){last.day=null;return draw5(1)}
+     sendTime(code,slotName(day,h),e.currentTarget)}})}))};
+ const top=el('div',{className:'picks'},...days.map(({day})=>{const b=el('button',{type:'button',disabled:busy,textContent:dayName.format(day),onclick:()=>{if(!sending)show(day)}});b.dataset.day=day;b.setAttribute('aria-pressed','false');return b}));
+ top.setAttribute('role','group');top.setAttribute('aria-label','Day');list.setAttribute('role','group');list.setAttribute('aria-label','Time, Central time');
+ box.append(el('small',{textContent:'Central time'}),top,list,wait);
+ if(days.some(d=>d.day===last.day))show(last.day)};
+const textIt=(sent,extra='')=>el('a',{className:'btn',textContent:'Text it to us',href:'sms:'+cell+'?&body='+encodeURIComponent(`Hi, this is ${sent.name}. Trade: ${sent.trade}. Town: ${sent.town}. Usual job: ${sent.job}. My cell: ${sent.phone}.${extra}`)});
+const showBusy=()=>{const go=$('#quiz form .btn');if(!go)return;go.disabled=true;go.textContent='Sending...';
+ $$('#quiz form input,#quiz .undo').forEach(x=>x.tagName==='INPUT'?x.readOnly=true:x.disabled=true);
+ if(slowSend)$('#quiz .wait').textContent='Still sending, hang on.'};
+/* keeps a phone number on one line */
+const whole=t=>el('span',{textContent:t,style:'white-space:nowrap'});
+const draw5=(move,focus)=>{const box=$('#quiz');box.textContent='';
+ const h=el('h3',{tabIndex:-1}),step=shown==='end'?4:+shown;
+ /* use the browser's own back when it leads to the same place, so the history doesn't pile up */
+ const back=to=>el('button',{type:'button',className:'undo',textContent:'Back',onclick:e=>{if(sending)return;e.currentTarget.disabled=true;
+  history.state?.from===to?history.back():goTo(to)}});
+ if(demo)box.append(el('small',{className:'preview',textContent:'Preview, nothing is sent'}));
+ if(shown==='end'){const{how,sent,time}=last;
+  const change=()=>el('button',{type:'button',className:'undo',textContent:'Change the time',onclick:()=>{last.time=null;last.day=null;draw5(1)}});
+  if(how==='saved'&&fit(sent)&&time?.how==='saved'){h.textContent=`You picked ${time.label}.`;
+   box.append(h,el('p',{},'We\'ll text you to confirm, then call ',whole(sent.phone),'. Our number is ',whole('(815) 905-2898'),'.'),el('small',{textContent:'Central time'}),change())}
+  else if(how==='saved'&&fit(sent)&&time?.how==='failed'){h.textContent='We have your number, but not sure your time came through.';
+   box.append(h,el('p',{textContent:'Press below, then hit send in your text app.'}),textIt(sent,` Time: ${time.label} Central.`),change())}
+  else if(how==='saved'&&fit(sent)){h.textContent=`Good so far, ${sent.name}. Pick your 15 minutes.`;
+   box.append(h,el('p',{},'We\'ll call ',whole(sent.phone),'. Wrong number? ',el('button',{type:'button',className:'undo fix',disabled:sending,textContent:'Fix it',onclick:()=>{if(!sending)goTo('3','#q-phone')}})));
+   picker(box)}
+  else if(how==='saved'){h.textContent=`Got it, ${sent.name}.`;
+   box.append(h,el('p',{textContent:sent.trade==='Flooring'?'We run our own flooring company, so we need to check your area first. We\'ll text you yes or no by tomorrow night.'
+    :'We\'re not sure we fit yet. Our plan is for jobs of $20,000 or more, one company per trade and area. We\'ll text you yes or no by tomorrow night.'}))}
+  else{h.textContent='We\'re not sure that sent.';
+   box.append(h,el('p',{textContent:'Press below, then hit send in your text app.'}),textIt(sent),back('3'))}}
+ else{
+  const now=i=>i===step||(step===3&&i===4);
+  const dots=el('div',{className:'five',innerHTML:[0,1,2,3,4].map(i=>`<i class="${i<step?'did':now(i)?'now':''}">${i<step?tick:i+1}</i>`).join('')});
+  dots.setAttribute('role','img');dots.setAttribute('aria-label',step===3?'Questions 4 and 5 of 5':`Question ${step+1} of 5`);
+  box.append(dots);
+  /* a text box with its own label and error line */
+  const field=(key,label,props)=>{const miss=el('small',{className:'oops',id:key+'-miss'}),input=el('input',{id:'q-'+key,value:who[key],...props,oninput:()=>{who[key]=input.value;miss.textContent='';input.removeAttribute('aria-invalid')}});
+   miss.setAttribute('role','alert');input.setAttribute('aria-describedby',miss.id);input.setAttribute('aria-required','true');
+   return{input,miss,label:el('label',{htmlFor:input.id,textContent:label}),bad:text=>{miss.textContent=text;input.setAttribute('aria-invalid','true')}}};
+  if(step===0||step===2){const key=step?'job':'trade',list=step?sizes:trades;h.textContent=step?'Your usual job':'Your trade';
+   box.append(h,el('div',{className:'pickone'+(list.length>5?' two':'')},...list.map(t=>el('button',{type:'button',textContent:t,onclick:()=>{who[key]=t;goTo(String(step+1))}}))),step?back('1'):'')}
+  else if(step===1){const town=field('town','Town or ZIP',{type:'text',maxLength:60,autocomplete:'postal-code'});h.append(town.label);
+   box.append(el('form',{noValidate:true,onsubmit:e=>{e.preventDefault();who.town=town.input.value.trim();if(!who.town){town.bad('Type your town or ZIP.');return town.input.focus()}goTo('2')}},h,town.input,town.miss,
+    who.trade==='Flooring'?el('small',{textContent:'We own a flooring company in Woodridge, Illinois. We can\'t take one that works the same towns.'}):'',el('button',{className:'btn',textContent:'Next'})),back('0'))}
+  else{h.textContent='Where can we reach you?';
+   const name=field('name','First name',{type:'text',maxLength:40,autocomplete:'given-name'}),num=field('phone','Cell phone',{type:'tel',maxLength:24,autocomplete:'tel'});
+   const trap=el('input',{type:'text',name:'hp_x7',tabIndex:-1,autocomplete:'off',oninput:()=>who.hp=trap.value});
+   const hidden=el('div',{className:'trap'},el('label',{},'Leave this empty',trap));hidden.setAttribute('aria-hidden','true');
+   const go=el('button',{className:'btn',textContent:'See if we\'re a fit'}),undo=back('2'),wait=el('div',{className:'wait'});
+   wait.setAttribute('role','status');wait.setAttribute('aria-live','polite');
+   const submit=e=>{e.preventDefault();if(sending)return;
+    who.name=name.input.value.trim();who.phone=num.input.value.trim();who.hp=trap.value;
+    const d=digits(who.phone);
+    if(!who.name)name.bad('Type your first name.');
+    if(!who.phone)num.bad('Type your cell phone number.');else if(!d)num.bad('Type a 10-digit phone number.');else if(!real(d))num.bad('Check that number.');
+    if(!who.name)return name.input.focus();
+    if(!d||!real(d))return num.input.focus();
+    who.phone=num.input.value=`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
+    send()};
+   box.append(h,fit(who)?el('p',{textContent:'Next, you pick the time.'}):'',el('form',{noValidate:true,onsubmit:submit},el('div',{className:'field'},name.label,name.input,name.miss),el('div',{className:'field'},num.label,num.input,num.miss),hidden,go,wait,
+    el('small',{textContent:'By sending, you agree Packed Calendar Ads may call or text this number about ads for your company. Message rates may apply. Reply STOP to stop.'})),undo)}}
+ const links=el('div',{className:'also2'},el('a',{href:'sms:'+cell,textContent:'Text (815) 905-2898'}),el('a',{href:'tel:'+cell,textContent:'Call'}),
+  el('a',{href:(phone?'https://m.me/':'https://www.facebook.com/messages/t/')+chat,target:'_blank',rel:'noopener',textContent:'Message us on Facebook'}));
+ box.append(links);
+ if(sending&&shown==='3')showBusy();
+ if(move){(focus?$(focus):h).focus({preventScroll:true});if(matchMedia('(max-width:599px)').matches)box.scrollIntoView({block:'start'})}};
+draw5();
 price();
 
 /* links that point into a closed question open it */
@@ -1360,7 +1444,9 @@ addEventListener('hashchange',reveal);$$('a[href="#q-part"]').forEach(a=>a.addEv
 /* the page settles after the browser has jumped, so jump again unless the visitor already moved */
 let moved=false;for(const t of['wheel','touchstart','keydown','mousedown'])addEventListener(t,()=>moved=true,{once:true,passive:true});
 const land=()=>{const d=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(d&&!moved)d.scrollIntoView({behavior:'instant'})};
-addEventListener('load',()=>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(land,80)));
+addEventListener('load',()=>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{land();
+ /* late pictures above can still push the page down, so keep it lined up for 6 seconds */
+ const grow=new ResizeObserver(land);grow.observe(document.body);setTimeout(()=>grow.disconnect(),6000)},80)));
 }
 </script>
 </body>
