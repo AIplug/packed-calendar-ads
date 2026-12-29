@@ -1295,7 +1295,7 @@ const mail=v=>/^[^\s@,]+@[^\s@,]+\.[^\s@,]{2,}$/.test(v);
 const fit=w=>w.job!==sizes[2]&&w.trade!=='Flooring';
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 const save=sent=>{
- if(demo)return new Promise((ok,no)=>{if(demo==='slow')setTimeout(no,10000);else setTimeout(demo==='fail'||demo==='timefail'&&sent.time||demo==='morefail'&&sent.more?.page?no:ok,700)});
+ if(demo)return new Promise((ok,no)=>{if(demo==='slow')setTimeout(no,10000);else setTimeout(demo==='fail'||demo==='timefail'&&sent.time||demo==='morefail'&&sent.more?.ads?no:ok,700)});
  if(!LEAD_URL)return Promise.reject();
  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),10000);
  /* text/plain keeps the browser from asking permission first (CORS preflight), which Apps Script can't answer */
@@ -1360,11 +1360,11 @@ const showBusy=()=>{const go=$('#quiz form .btn');if(!go)return;go.disabled=true
  if(slowSend)$('#quiz .wait').textContent='Still sending, hang on.'};
 /* 6 quick taps after the call is booked. The number and the call time are already saved, so quitting here loses nothing */
 const more=[
- ['page','Does your company have a Facebook page?',['Yes, we use it',"Yes, but we don't use it",'No']],
  ['ads','Who runs your ads now?',['I do','Another company','Nobody']],
  ['leads','Who calls new leads back?',['Me, the same day','Someone else, the same day','We get to it when we can']],
  ['room','When can you take on more jobs?',['Now','In 1 to 3 months','Later']],
  ['decide','Who needs to say yes to this?',['Just me','Me and someone else','Someone else']],
+ ['list','Do you have a list of past customers, with phones or emails?',['Yes, 200 or more','Yes, under 200','No, or not in one place'],'It can help Facebook find people like them. You\'d load it yourself, into your own ad account. We don\'t keep a copy.'],
  ['video','After 3 months, will you record one honest video, good or bad?',['Yes','I have a question first'],'About 2 minutes, on your phone. We send you 6 easy questions to answer. It\'s what we ask for in return.']];
 const budgets=['$3,000 or more','$2,000','$1,500','$1,000','Less than $1,000'];
 const mine=()=>last.more||(last.more={i:0,a:{},how:''});
