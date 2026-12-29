@@ -671,7 +671,7 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
  <h2 data-reveal>2 questions to ask any agency</h2>
  <ol class="asks">
   <li><h3>Who owns my leads?</h3><p>You do. Nobody else gets them. Your ad account and your Facebook page are yours too, from day one.</p></li>
-  <li id="leaving"><h3>Can I leave?</h3><div><p>Yes. In the 3 free months you can stop any time and owe us nothing. After that it's month to month. A month you already paid us isn't paid back. Say nothing after 3 months? We stop and never charge you. To stop, text <a href="sms:+18159052898" style="white-space:nowrap">(815) 905-2898</a>.</p></div></li>
+  <li id="leaving"><h3>Can I leave?</h3><div><p>Yes. In the 3 free months you can stop any time and owe us nothing. After that it's month to month. A month you already paid us isn't paid back. Say nothing after 3 months? We stop and never charge you. To stop, text <a href="sms:+18159052898" style="white-space:nowrap">(815) 905-2898</a> or email <a href="mailto:packedcalendarads@gmail.com" style="overflow-wrap:anywhere">packedcalendarads@gmail.com</a>.</p></div></li>
  </ol>
 </div></section>
 
@@ -708,6 +708,7 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
  <a class="mark" href="#top">Packed Calendar Ads</a>
  <nav aria-label="Footer"><a href="#numbers">Our numbers</a><a href="#get">What you get</a><a href="#price">The price</a><a href="#deal">The deal</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
  <p>Packed Calendar Ads. We also own DuPage Floor Pros in Woodridge, Illinois. <a href="tel:+18159052898">(815) 905-2898</a></p>
+ <a class="fb" href="mailto:packedcalendarads@gmail.com">packedcalendarads@gmail.com</a>
  <a class="fb" href="https://www.facebook.com/profile.php?id=61598278135252" target="_blank" rel="noopener">Our Facebook page</a>
 </div></footer>
 
@@ -1383,7 +1384,7 @@ const extras=(box,h,sent,time,change)=>{const m=mine();
    m.i?el('button',{type:'button',className:'undo',textContent:'Back',onclick:()=>{m.i--;draw5(1)}}):change(),
    el('button',{type:'button',className:'undo',textContent:"Skip the rest, I'll answer on the call",onclick:finish}));return}
  if(m.how==='sending'){h.textContent='Saving your answers...';box.append(h,when);return}
- h.textContent=`You're all set, ${sent.name}.`;box.append(h,when,el('p',{},'We\'ll text you to confirm, then call ',whole(sent.phone),'.'),el('p',{},'Save our number: ',whole('(815) 905-2898'),'. Can\'t make it? Text us and we\'ll move it.'));
+ h.textContent=`You're all set, ${sent.name}.`;box.append(h,when,el('p',{},'We\'ll text you to confirm, then call ',whole(sent.phone),'.'),el('p',{},'Save our number: ',whole('(815) 905-2898'),'. Can\'t make it? Text us, or email ',el('a',{href:'mailto:packedcalendarads@gmail.com',textContent:'packedcalendarads@gmail.com'}),', and we\'ll move it.'));
  if(!m.a.video)box.append(el('p',{textContent:'In return, we ask for one honest video after 3 months, good or bad. About 2 minutes on your phone.'}));
  if(m.a.decide&&m.a.decide!=='Just me')box.append(el('p',{textContent:'Someone else says yes too? Please have them on the call.'}));
  if(m.a.video==='I have a question first')box.append(el('p',{textContent:'We\'ll go over the video on the call.'}));
