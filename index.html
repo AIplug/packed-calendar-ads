@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <title>Packed Calendar Ads</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="10 booked visits in 90 days for remodelers and home pros with a crew. If you don't get them, our fee is $0 until you do.">
+<meta name="description" content="We make and run your Facebook and Instagram ads free for 3 months. First 5 contractors only. You pay Facebook, from $1,000 a month.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Packed Calendar Ads">
-<meta property="og:description" content="10 booked visits in 90 days for remodelers and home pros with a crew. If you don't get them, our fee is $0 until you do.">
+<meta property="og:description" content="We make and run your Facebook and Instagram ads free for 3 months. First 5 contractors only. You pay Facebook, from $1,000 a month.">
 <meta property="og:url" content="https://aiplug.github.io/packed-calendar-ads/">
-<meta property="og:image" content="https://aiplug.github.io/packed-calendar-ads/img/share.jpg">
+<meta property="og:image" content="https://aiplug.github.io/packed-calendar-ads/img/share-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="We run the ads. You get booked.">
+<meta property="og:image:alt" content="We run your ads free for 3 months. First 5 contractors only.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,6 +60,8 @@ header .wrap{display:flex;align-items:center;gap:28px;min-height:64px;padding-in
 @media(max-width:480px){.mark{font-size:clamp(18px,5.4vw,25px);gap:7px}.mark svg{width:22px;height:22px}header .wrap{gap:12px}}
 @media(max-width:350px){.mark{font-size:17px}header .btn.sm{padding-inline:11px}}
 header .btn,nav a{white-space:nowrap;flex:none}
+.phoneonly{display:none}@media(max-width:480px){.wideonly{display:none}.phoneonly{display:inline}header .btn.sm{padding-inline:12px}}
+@media(max-width:350px){header .btn.sm{padding-inline:9px;font-size:15px}}
 nav{display:none;gap:4px}
 nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:16px;padding:10px 12px}nav a:hover{color:var(--ink)}
 @media(min-width:1220px){nav{display:flex}}
@@ -253,6 +255,7 @@ figcaption{font-size:16px;color:var(--mute);padding-top:8px}
 .hotband a{color:#1a0d04}
 .punch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 8px;max-width:360px;margin:28px 0 46px}
 .punch li{display:grid;place-items:center;aspect-ratio:1;border-radius:50% 50% 0 50%;rotate:45deg;background:#1a0d04;color:var(--glow)}
+@media(min-width:1240px) and (max-height:1100px){.say{padding-block:14px;gap:10px}.hero h1{font-size:clamp(80px,min(9.2vw,13.2svh),152px)}}.shelf li:last-child{grid-column:1/-1}.shelf li:last-child img{aspect-ratio:16/8}@media(min-width:900px){#get .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}.shelf li:last-child{grid-column:auto}.shelf li:last-child img{aspect-ratio:4/3}}.punch.five-spots{grid-template-columns:repeat(5,minmax(0,1fr));max-width:620px}.then{padding:16px 0 2px}.later{grid-column:1/-1;margin-top:14px;font-size:17px;opacity:.85}
 .punch span{rotate:-45deg;font:900 clamp(28px,7.5vw,34px)/1 var(--big)}
 .vow{font:800 clamp(30px,3.9vw,50px)/1.06 var(--big);max-width:24em;text-wrap:balance}
 .rules{display:grid;gap:0;margin-top:34px;border-top:3px solid #1a0d04}
@@ -431,7 +434,7 @@ footer .fb{justify-self:start}
 .pickone{display:grid;gap:8px}
 .pickone.two{grid-template-columns:1fr 1fr}
 .quiz button:not(.btn,.undo){min-height:56px;padding:8px 14px;border:2px solid #c9bd9f;border-radius:8px;background:#fffdf7;text-align:left;font-weight:700;line-height:1.25;cursor:pointer}
-.quiz button:not(.btn,.undo):hover{border-color:#b54a07;background:#fff}
+.quiz button:not(.btn,.undo)[aria-pressed=true]{border-color:#b54a07;box-shadow:inset 0 0 0 1px #b54a07}.quiz .ready{margin:0;padding-left:24px;list-style:decimal;display:grid;gap:8px}.quiz button:not(.btn,.undo):hover{border-color:#b54a07;background:#fff}
 .quiz input{width:100%;min-height:56px;padding:8px 14px;border:2px solid #7d7257;border-radius:8px;background:#fff;font-size:18px}
 .quiz .btn{width:100%;min-height:60px;text-align:center}
 .undo{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:#a8430a;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -486,18 +489,18 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
 
 <header><div class="wrap">
  <a class="mark" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#ff7d2a" d="M8 0a2 2 0 0 1 2 2v1h8V2a2 2 0 0 1 4 0v1h1a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h1V2a2 2 0 0 1 2-2z"/><path fill="#04171b" d="M5 10h5v5H5zM11.5 10h5v5h-5zM18 10h5v5h-5zM5 17h5v5H5zM11.5 17h5v5h-5zM18 17h5v5h-5z"/></svg>Packed Calendar Ads</a>
- <nav aria-label="Page sections"><a href="#numbers">Our numbers</a><a href="#get">What you get</a><a href="#price">The price</a><a href="#promise">The promise</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
- <a class="btn sm" href="#book">See if we fit</a>
+ <nav aria-label="Page sections"><a href="#numbers">Our numbers</a><a href="#get">What you get</a><a href="#price">The price</a><a href="#deal">The deal</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
+ <a class="btn sm" href="#book"><span class="wideonly">Claim a free spot</span><span class="phoneonly">Claim a spot</span></a>
 </div><div id="scroll-bar" aria-hidden="true"></div></header>
 
 <main>
 <section class="hero">
  <div class="say">
   <p class="who">For remodelers and home pros with a crew, $20,000 jobs and $500,000 a year in sales</p>
-  <h1>10 booked visits in 90 days. <span class="or">Or our fee is $0 until you get them.</span></h1>
-  <p class="sub">We run your Facebook and Instagram ads. Homeowners book an estimate with you.</p>
-  <p class="fine">From $3,000 a month: $1,500 to Facebook for your ads, $1,500 to us. Setup: $7,500, or $0 if you stay 12 months (6 for our first 2 clients). The 90 days start when your ads are live. <a href="#promise">See the rules</a></p>
-  <div class="go"><a class="btn" href="#book">See if we fit</a><a href="#numbers">See our own numbers</a></div>
+  <h1>We'll run your ads free for 3 months. <span class="or">First 5 contractors only.</span></h1>
+  <p class="sub">We make your Facebook and Instagram ads and run them. You only pay Facebook, from $1,000 a month.</p>
+  <p class="fine">Why free? We're new and want one honest video and your numbers. After 3 months, pay us $1,500 a month or stop. <a href="#deal">See the whole deal</a></p>
+  <div class="go"><a class="btn" href="#book">Claim a free spot</a><a href="#numbers">See our own numbers</a></div>
   <ul class="trust proof-strip" aria-label="Key guarantees">
    <li class="pf"><img src="img/real/crew-team.webp" width="1400" height="649" alt="Our family flooring crew">We're new. Our own flooring ads: $4,649 got 19&nbsp;visits booked, 12&nbsp;happened, 4&nbsp;hired, $29,891&nbsp;sold</li>
    <li>1 company per trade &amp; area</li>
@@ -539,7 +542,7 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
    <div><b data-countup="$1,162">$1,162</b><span>in ads for each job</span></div>
   </div>
  </div>
- <p class="label"><b>This is our own company.</b> Our 4 jobs averaged about $7,500, so visits for bigger jobs can cost more. Our fee is not in these numbers. The ads used Facebook's own form, not the website we build you.</p>
+ <p class="label"><b>This is our own company.</b> Our 4 jobs averaged about $7,500, so visits for bigger jobs can cost more. Our fee is not in these numbers. The ads used Facebook's own form, the same kind we'd run for you.</p>
   <div class="op-card" id="who" data-reveal>
    <figure class="op-photo">
     <img src="img/real/crew-team.webp" width="1400" height="649" loading="lazy" alt="The DuPage Floor Pros family crew in Woodridge, Illinois">
@@ -559,20 +562,15 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
 
 <section class="band get" id="get"><div class="wrap">
  <div class="gethead">
-  <h2>We build it all.<br>Setup is <span class="zero">$0</span> with&nbsp;a&nbsp;plan.</h2>
-  <p class="sub catch">No plan? All 8 cost $7,500. Leave a plan early and you owe part of that. <a href="#leaving" style="white-space:nowrap">See how much</a></p>
+  <h2>What you get.<br><span class="zero">$0</span> for 3&nbsp;months.</h2>
+  <p class="sub catch">No setup fee. You pay Facebook directly, from $1,000 a month.</p>
  </div>
  <ul class="shelf">
-  <li><img src="img/get-website.webp" width="800" height="600" alt="A laptop showing a remodeler's website with a finished kitchen"><div><b>Your website</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>Shows your best jobs. Easy on a phone.</p></div></li>
-  <li><img src="img/get-film.webp" width="800" height="600" alt="A video camera filming a finished kitchen"><div><b>1 sales video</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>You and your work, filmed at your job.</p></div></li>
-  <li><img src="img/get-ad.webp" width="800" height="600" alt="A phone playing a video of a new bathroom"><div><b>1 video ad</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>Filmed the same day.</p></div></li>
-  <li><img src="img/get-form.webp" width="800" height="600" alt="A clipboard with four questions checked off"><div><b>Lead form</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>Asks the job, the town, the budget and the start date.</p></div></li>
-  <li><img src="img/get-booking.webp" width="800" height="600" loading="lazy" alt="A hand picking a lit day on a calendar"><div><b>Online booking</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>Homeowners pick their own time.</p></div></li>
-  <li><img src="img/get-texts.webp" width="800" height="600" loading="lazy" alt="A phone with three glowing text messages"><div><b>Auto texts and emails</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>They answer, confirm, remind, and check back with people who didn't book.</p></div></li>
-  <li><img src="img/get-offer.webp" width="800" height="600" loading="lazy" alt="A magnet pulling in small houses"><div><b>A better offer</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>We help you build one homeowners want.</p></div></li>
+  <li><img src="img/get-ad.webp" width="800" height="600" alt="A phone playing a video of a new bathroom"><div><b>2 new ads a month</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>Made from your job photos and videos.</p></div></li>
+  <li><img src="img/get-form.webp" width="800" height="600" alt="A clipboard with four questions checked off"><div><b>Lead form</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>On Facebook. Asks the job, the town, the budget and the start date.</p></div></li>
   <li><img src="img/get-account.webp" width="800" height="600" loading="lazy" alt="A key in front of a laptop with a chart"><div><b>Ad account</b><em role="img" aria-label="Included, $0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></em><p>Set up for you. You own it.</p></div></li>
  </ul>
- <div class="also"><h3>Your monthly fee also covers</h3><ul id="also"><li>Website hosting</li><li>Booking, text and email tools</li><li>2 new ads every month</li></ul></div>
+ <div class="also"><h3>Every month we also</h3><ul id="also"><li>Run your ads and check them</li><li>Turn off the ones that don't work</li><li>Send you your numbers</li></ul><p class="later">Not in the free deal: a website, filming, online booking or auto texts. You can add those later if you want them.</p></div>
 </div></section>
 
 <section class="band story"><div class="wrap">
@@ -602,57 +600,52 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
 <section class="band" id="price"><div class="wrap offer">
  <div class="lead" data-reveal>
   <h2>You send estimates all day. Here's ours.</h2>
-  <p class="sub">Pick a plan, move the slider, and see what you'd pay.</p>
-  <img src="img/toolbox.webp" width="1000" height="866" loading="lazy" alt="An open toolbox with a website, a form, a calendar, a text message and a video rising out of it">
+  <p class="sub">Move the slider and see what you'd pay.</p>
+  <img src="img/step-ad.webp" width="900" height="676" loading="lazy" alt="A phone with a photo ad, next to a lit house">
  </div>
  <div class="pad"><form class="sheet" id="estimate">
   <div class="top"><b>Estimate</b><span>For your company<br>From Packed Calendar Ads</span></div>
-  <fieldset class="pick"><legend>Pick a plan</legend>
-   <label><input type="radio" name="plan" id="plan-first" value="6" checked>First 2 clients (6 mo)<small class="spot-tag">2 spots</small></label>
-   <label><input type="radio" name="plan" id="plan-long" value="12">12-month plan</label>
-   <label><input type="radio" name="plan" id="plan-open" value="0">No plan</label>
-  </fieldset>
   <div>
-   <p class="sum"><span>Setup, once</span><output id="setup"><s>$7,500</s> <span class="nil">$0</span></output></p>
+   <p class="sum"><span>Setup, once</span><output><span class="nil">$0</span></output></p>
   </div>
   <div>
-   <h3>Every month</h3>
-   <div class="slide"><label for="budget">Your ad budget<output id="budget-out">$1,500</output></label>
-    <input type="range" id="budget" min="1500" max="3000" step="250" value="1500"><div class="ends"><span>$1,500</span><span>$3,000</span></div></div>
+   <h3>Each month, for 3 months</h3>
+   <div class="slide"><label for="budget">Your ad budget<output id="budget-out">$1,000</output></label>
+    <input type="range" id="budget" min="1000" max="3000" step="250" value="1000"><div class="ends"><span>$1,000</span><span>$3,000</span></div></div>
    <div class="rows">
-    <p><span>To Facebook, for your ads</span><b data-fee>$1,500</b></p>
-    <p><span>To us, with 2 new ads a month</span><b data-fee>$1,500</b></p>
+    <p><span>To Facebook, for your ads</span><b data-fee>$1,000</b></p>
+    <p><span>To us, with 2 new ads a month</span><b><s>$1,500</s> $0</b></p>
    </div>
-   <p class="sum"><span>Total a month, <span style="white-space:nowrap">ads and our fee</span></span><output id="total">$3,000</output></p>
+   <p class="sum"><span>Total a month</span><output id="total">$1,000</output></p>
   </div>
   <div class="due">
-   <p class="sum"><span>Due to us on day one</span><output id="dayone">$3,000</output></p>
-   <p id="dayone-why">The first and last month of our fee.</p>
-   <p class="due-fb">Plus your monthly ad budget, paid directly to Facebook.</p>
+   <p class="sum"><span>Due to us on day one</span><output>$0</output></p>
+   <p class="due-fb">You pay Facebook directly for your ads. $1,000 a month works. $1,500 or more usually brings more people asking.</p>
   </div>
+  <div class="then"><h3>After 3 months</h3><p>Pay us $1,500 a month and we keep going. With your Facebook budget, that's $2,500 a month or more. Or stop and owe nothing.</p></div>
   <fieldset class="jobsize"><legend>Average job size</legend>
    <label><input type="radio" name="jobsize" value="20000" checked>$20,000</label>
    <label><input type="radio" name="jobsize" value="35000">$35,000</label>
    <label><input type="radio" name="jobsize" value="50000">$50,000</label>
   </fieldset>
-  <p><b>Ads and our fee:</b> <span id="cover">One $20,000 job pays for about 2 months, if 30% is left after labor and materials. That's math, not a promise.</span></p>
-  <a class="btn" href="#book">See if we fit</a>
-  <p class="fine">Our fee matches your ad budget, up to $3,000 a month. <span id="leave">First 2 clients: you record one honest video after 90 days. Leave before 6 months and you owe $1,250 for each month left, unless we miss the 10 Visit Promise.</span></p>
+  <p><b>Facebook ads only:</b> <span id="cover">One $20,000 job pays for about 6 months of Facebook ads, if 30% is left after labor and materials. That's math, not a promise.</span></p>
+  <a class="btn" href="#book">Claim a free spot</a>
+  <p class="fine">In return, you record one honest video after 3 months, good or bad, and let us share your numbers.</p>
  </form></div>
 </div></section>
 
-<section class="band hotband" id="promise"><div class="wrap">
- <h2 data-reveal>The 10 Visit Promise</h2>
- <ol class="punch" aria-hidden="true"><li><span>1</span></li><li><span>2</span></li><li><span>3</span></li><li><span>4</span></li><li><span>5</span></li><li><span>6</span></li><li><span>7</span></li><li><span>8</span></li><li><span>9</span></li><li><span>10</span></li></ol>
- <p class="vow">You get at least 10 booked visits in the first 90 days your ads are live. If you don't, our fee is $0 until you do.</p>
- <p class="why">Why 10? Our own $4,649 got 19 booked visits. 90 days at $1,500 a month is about the same money. But visits for bigger jobs can cost more. So we promise 10.</p>
+<section class="band hotband" id="deal"><div class="wrap">
+ <h2 data-reveal>The whole deal</h2>
+ <ol class="punch five-spots" aria-hidden="true"><li><span>1</span></li><li><span>2</span></li><li><span>3</span></li><li><span>4</span></li><li><span>5</span></li></ol>
+ <p class="vow">We run your ads free for 3 months. You pay Facebook, from $1,000 a month. After that, pay us $1,500 a month too, or stop.</p>
+ <p class="why">Why 3 months? Homeowners need time. One of our own flooring jobs took 22 days from the ad to the yes. Bigger jobs can take longer.</p>
  <div class="rules">
-  <div><h3>What counts</h3><p>A homeowner from your ads tells us the job, budget and town, then picks a time and confirms it. We text to remind them, but we can't make them open the door. So a confirmed visit counts, even if they forget. A visit you miss counts too. Each one is on your calendar, so you can count them.</p></div>
-  <div><h3>What doesn't count</h3><p>Visits they cancel. Fake contact info. Jobs outside your area. Work you don't do. You see each budget before you go.</p></div>
-  <div><h3>If we miss it</h3><p>You only pay Facebook while we catch up. Or leave and owe nothing more. If you paid your last month early, you get it back. <a href="sms:+18159052898">To leave, text (815) 905-2898</a></p></div>
-  <div><h3 id="your-part">Your part</h3><p>Call or text new leads back the same day. Show up on time. Keep ads at $1,500 a month or more. Miss one of these, or one on the full list, and we tell you in writing. You get 7 days to fix it. Still not fixed? The promise stops until it is. <a href="#q-part">See the full list</a></p></div>
+  <div><h3>What we do</h3><p>Make 2 new ads a month from your job photos and videos. Run them on Facebook and Instagram. Send you every lead. The 3 months start the day your ads go live.</p></div>
+  <div><h3 id="your-part">Your part</h3><p>Pay Facebook $1,000 a month or more. Send us real job photos. Call or text new leads the same day. Tell us which ones turned into jobs. If something slips, we tell you in writing and you get 7 days to fix it. Still not fixed? The free months stop. <a href="#q-part">See the full list</a></p></div>
+  <div><h3>What we get</h3><p>One honest video from you after 3 months, good or bad, and your OK to share your numbers. About 2 minutes on your phone. We're new, so we need that more than the money.</p></div>
+  <div><h3>If you stop</h3><p>Stop any time and owe us nothing. We turn the ads off. You keep every lead, your Facebook page and your ad account. <a href="sms:+18159052898">To stop, text (815) 905-2898</a></p></div>
  </div>
- <p class="last">We promise booked visits, not jobs or sales. Months already worked are not refunded. With no plan, the $7,500 setup isn't refunded either.</p>
+ <p class="last">We can't promise a number of visits, jobs or sales.</p>
 </div></section>
 
 <section class="band" id="how"><div class="wrap">
@@ -660,8 +653,8 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
  <div class="how">
   <ol class="steps" id="steps">
    <li><button type="button" class="step-btn" data-jump="0"><img src="img/step-ad.webp" width="900" height="676" loading="lazy" alt="A phone with a photo ad, next to a lit house"><div class="step-copy"><b>They see your ad</b><p>Made from your real job photos.</p><span class="try-cue">Try step &rarr;</span></div></button></li>
-   <li><button type="button" class="step-btn" data-jump="1"><img src="img/step-form.webp" width="900" height="676" loading="lazy" alt="A phone with a short form, three boxes checked"><div class="step-copy"><b>They answer 4 questions</b><p>Job, town, budget and start date.</p><span class="try-cue">Try step &rarr;</span></div></button></li>
-   <li><button type="button" class="step-btn" data-jump="2"><img src="img/step-book.webp" width="900" height="676" loading="lazy" alt="A calendar with one day lit up and a phone with a text"><div class="step-copy"><b>They pick a time</b><p>It lands on your calendar. Texts remind them.</p><span class="try-cue">Try step &rarr;</span></div></button></li>
+   <li><button type="button" class="step-btn" data-jump="1"><img src="img/step-form.webp" width="900" height="676" loading="lazy" alt="A phone with a short form, three boxes checked"><div class="step-copy"><b>They answer 4 questions</b><p>Job, town, budget and start date. You get it right away.</p><span class="try-cue">Try step &rarr;</span></div></button></li>
+   <li><button type="button" class="step-btn" data-jump="2"><img src="img/step-book.webp" width="900" height="676" loading="lazy" alt="A calendar with one day lit up and a phone with a text"><div class="step-copy"><b>You call the same day</b><p>Pick a time together.</p><span class="try-cue">Try step &rarr;</span></div></button></li>
    <li><button type="button" class="step-btn" data-jump="3"><img src="img/step-visit.webp" width="900" height="676" loading="lazy" alt="A work truck parked at a lit house at night"><div class="step-copy"><b>You show up and give&nbsp;your&nbsp;price</b><p>Win the job and you keep all of it.</p><span class="try-cue">Try step &rarr;</span></div></button></li>
   </ol>
   <div class="try">
@@ -677,35 +670,34 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
 <section class="band story" id="questions"><div class="wrap" style="display:block">
  <h2 data-reveal>2 questions to ask any agency</h2>
  <ol class="asks">
-  <li><h3>Who owns my leads?</h3><p>You do. Nobody else gets them. The ad account, pages and web address are yours from day one too. The website, videos and ads are yours once what you owe is paid.</p></li>
-  <li id="leaving"><h3>Can I leave?</h3><div><p>Yes. With no plan, give 30 days' notice by text to <a href="sms:+18159052898" style="white-space:nowrap">(815) 905-2898</a>. The $7,500 is not refunded. On a plan, leaving early costs part of the $7,500, shown below. If we miss the 10 Visit Promise, you can leave and owe nothing more.</p><p><b>First 2 clients (6 months):</b> you owe $1,250 for each month left. Leave after 3 and you owe $3,750.</p><p><b>12-month plan:</b> you owe $7,500 minus $625 for each month you finish.<br>If you leave after:</p>
-   <ol class="back"><li><b>$5,625</b><i style="--h:75"></i>3 months</li><li><b>$3,750</b><i style="--h:50"></i>6 months</li><li><b>$1,875</b><i style="--h:25"></i>9 months</li><li><b>$0</b><i style="--h:0"></i>12 months</li></ol></div></li>
+  <li><h3>Who owns my leads?</h3><p>You do. Nobody else gets them. Your ad account and your Facebook page are yours too, from day one.</p></li>
+  <li id="leaving"><h3>Can I leave?</h3><div><p>Yes. In the 3 free months you can stop any time and owe us nothing. After that it's month to month. A month you already paid us isn't paid back. Say nothing after 3 months? We stop and never charge you. To stop, text <a href="sms:+18159052898" style="white-space:nowrap">(815) 905-2898</a>.</p></div></li>
  </ol>
 </div></section>
 
 <section class="first">
- <div class="lawn"><div class="lawn-media"><div class="lawn-breath"><img src="img/signs.webp" width="1800" height="1012" loading="lazy" alt="Two yard signs in front of a home being remodeled at night"><div class="sign"><small>Spot 1</small>Your company here</div><div class="sign"><small>Spot 2</small>Your company here</div></div></div><p class="eg">Example picture. 2 first-client spots.</p></div>
+ <div class="lawn"><div class="lawn-media"><div class="lawn-breath"><img src="img/signs.webp" width="1800" height="1012" loading="lazy" alt="Two yard signs in front of a home being remodeled at night"><div class="sign"><small>Spot 1</small>Your company here</div><div class="sign"><small>Spot 2</small>Your company here</div></div></div><p class="eg">Example picture. 2 of our 5 free spots.</p></div>
  <div class="firstsay">
   <h2>We have no clients yet.</h2>
-  <div><p class="sub">So the first 2 get the $0 setup with 6 months instead of 12. In return, they record one honest video after 90 days, good or bad.</p>
-  <a class="btn" href="#book">See if we fit</a></div>
+  <div><p class="sub">So the first 5 get 3 months free. In return, they record one honest video, good or bad, and let us share their numbers.</p>
+  <a class="btn" href="#book">Claim a free spot</a></div>
  </div>
 </section>
 
 <section class="band"><div class="wrap">
  <h2>More questions</h2>
- <details><summary>How fast do my ads go live?</summary><p>We aim for 21 days, once we have your logo, photos and logins. Your first month starts the day the ads go live, or 30 days in if we're still waiting on you.</p></details>
- <details id="q-part"><summary>What do I have to do?</summary><ul><li>Have a crew ready for more work</li><li>Call or text new leads back the same day</li><li>Show up on time to every visit. A visit you miss still counts toward your 10</li><li>Keep your ad budget at $1,500 a month or more</li><li>Pay us on time</li><li>Let us film for one day, and send real job photos every month</li><li>Get written permission from the homeowner and anyone we film. We give you the form</li><li>Answer our questions within 2 business days</li><li>Tell us which leads turned into jobs, and for how much</li><li>Keep your license and insurance current, and only give us true facts for the ads</li></ul><p>If something slips, we tell you in writing and you get 7 days to fix it. Still not fixed? The 10 Visit Promise stops until it is. The rest of your plan stays the same.</p></details>
- <details><summary>What if I want more videos?</summary><p>Filming again costs $500 for 1 video or $1,500 for 4 in one day. Only if you want it.</p></details>
- <details><summary>What happens after my plan ends?</summary><p>It goes month to month. You can stop with 30 days' notice.</p></details>
+ <details><summary>How fast do my ads go live?</summary><p>We aim for 21 days, once we have your logo, photos and logins. Your 3 months start the day the ads go live.</p></details>
+ <details id="q-part"><summary>What do I have to do?</summary><ul><li>Have a crew ready for more work</li><li>Call or text new leads back the same day</li><li>Show up on time to every visit</li><li>Keep your ad budget at $1,000 a month or more</li><li>Send us real job photos or videos every month</li><li>Get written permission from the homeowner and anyone in them. We give you the form</li><li>Answer our questions within 2 business days</li><li>Tell us which leads turned into jobs, and for how much</li><li>After 3 months, record one honest video, good or bad, and send it within 7 days. About 2 minutes on your phone. We send you 6 easy questions</li><li>Keep your license and insurance current, and only give us true facts for the ads</li></ul><p>If something slips, we tell you in writing and you get 7 days to fix it. Still not fixed? The free months stop.</p></details>
+ <details><summary>Can I get a website and booking too?</summary><p>Later, if you want them. They're not in the free deal, and you see the price before you decide.</p></details>
+ <details><summary>What happens after 3 months?</summary><p>You send us your honest video, good or bad. Then you pick. Pay us $1,500 a month and we keep going, month to month. Or stop and owe nothing.</p></details>
  <details><summary>How did you count your numbers?</summary><p>We counted people who answered a Facebook or Instagram ad for our flooring company from September to December 20, 2026. We count 19 booked. 16 have a booking on record. For the other 3, only the visit is on record. 12 of the 19 happened. One more homeowner found our website and hired us for $1,100. That job is not in the total. The newest job, $10,472, was just sold and is not installed yet.</p></details>
 </div></section>
 
 <section class="book" id="book">
  <div class="pic"><div class="pic-breath"><img src="img/truck.webp" width="2000" height="1126" loading="lazy" alt="A work truck in the driveway of a home with every light on"><video class="bg-vid bg-vid-a" data-src="img/book-truck-loop.mp4" data-min-w="600" muted playsinline preload="none" aria-hidden="true"></video><video class="bg-vid bg-vid-b" data-src="img/book-truck-loop.mp4" data-min-w="600" muted playsinline preload="none" aria-hidden="true"></video></div></div>
  <div class="bookin" data-reveal>
-  <h2>See if we fit</h2>
-  <p class="sub">6 quick questions, then a <span style="white-space:nowrap">15-minute</span> call about your jobs, your towns and our price. If we're not sure we fit, we'll say so right here.</p>
+  <h2>Claim a free spot</h2>
+  <p class="sub">A few quick questions, then you pick a <span style="white-space:nowrap">15-minute</span> call. We hold your spot until we talk. You sign nothing before the call. If we're not sure we fit, we'll say so right here.</p>
   <p class="note">Our own flooring ads: $4,649 got 19&nbsp;booked, 12&nbsp;happened, 4&nbsp;hired.</p>
   <div class="quiz" id="quiz"><a class="btn" href="sms:+18159052898">Text us (815) 905-2898</a><a href="https://m.me/1535961199598297" target="_blank" rel="noopener">Message us on Facebook</a></div>
  </div>
@@ -714,7 +706,7 @@ footer .fb{justify-self:start;display:inline-flex;align-items:center;min-height:
 
 <footer><div class="wrap">
  <a class="mark" href="#top">Packed Calendar Ads</a>
- <nav aria-label="Footer"><a href="#numbers">Our numbers</a><a href="#get">What you get</a><a href="#price">The price</a><a href="#promise">The promise</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
+ <nav aria-label="Footer"><a href="#numbers">Our numbers</a><a href="#get">What you get</a><a href="#price">The price</a><a href="#deal">The deal</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
  <p>Packed Calendar Ads. We also own DuPage Floor Pros in Woodridge, Illinois. <a href="tel:+18159052898">(815) 905-2898</a></p>
  <a class="fb" href="https://www.facebook.com/profile.php?id=61598278135252" target="_blank" rel="noopener">Our Facebook page</a>
 </div></footer>
@@ -1232,31 +1224,18 @@ for(const li of $$('#also li'))li.innerHTML=tick+`<span>${li.innerHTML}</span>`;
 for(const li of $$('#no li'))li.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'+`<span>${li.innerHTML}</span>`;
 for(const s of $$('summary'))s.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>');
 
-let currentPlanLabel='First 2 clients (6 mo)',currentFee=1500,priced=false;
+let priced=false;
 const price=()=>{
  const fee=+$('#budget').value;
- const planEl=$('#estimate input[name="plan"]:checked');
- const plan=planEl?planEl.value:'6';
  const jobEl=$('#estimate input[name="jobsize"]:checked');
  const job=jobEl?+jobEl.value:20000;
- const included=plan!=='0';
- const m=Math.round((job*0.30)/(fee*2)*10)/10;
- currentFee=fee;
- currentPlanLabel=plan==='6'?'First 2 clients (6 mo)':plan==='12'?'12-month plan':'No plan';
- $('#budget').style.setProperty('--f',(fee-1500)/15+'%');
+ const m=Math.round((job*0.30)/fee*10)/10;
+ $('#budget').style.setProperty('--f',(fee-1000)/20+'%');
  $('#budget').setAttribute('aria-valuetext',usd(fee)+' a month');
  $('#budget-out').textContent=usd(fee);
  $$('[data-fee]').forEach(e=>e.textContent=usd(fee));
- $('#total').textContent=usd(fee*2);
- $('#setup').innerHTML=included?'<s>$7,500</s> <span class="nil">$0</span>':'$7,500';
- $('#dayone').textContent=usd(included?fee*2:7500+fee);
- $('#dayone-why').textContent=included?'The first and last month of our fee.':'The setup and the first month of our fee.';
- $('#cover').textContent=`One ${usd(job)} job pays for about ${m} month${m===1?'':'s'}, if 30% is left after labor and materials.${included?'':' Setup of $7,500 is not in this.'} That's math, not a promise.`;
- $('#leave').innerHTML=plan==='6'
-  ?'First 2 clients: you record one honest video after 90 days. Leave before 6 months and you owe $1,250 for each month left, unless we miss the 10 Visit Promise.'
-  :plan==='12'
-  ?'Leave before 12 months and you owe part of the $7,500, unless we miss the 10 Visit Promise. <a href="#leaving">See how much</a>'
-  :"Stop any time with 30 days' notice. The $7,500 is not refunded, but everything we built is yours.";
+ $('#total').textContent=usd(fee);
+ $('#cover').textContent=`One ${usd(job)} job pays for about ${m} month${m===1?'':'s'} of Facebook ads, if 30% is left after labor and materials. That's math, not a promise.`;
 };
 for(const t of['input','change'])$('#estimate').addEventListener(t,()=>priced=true);
 $('#estimate').addEventListener('input',price);
@@ -1271,9 +1250,9 @@ const drop=()=>said[1]===ask[1][1][2]||said[3]===ask[3][1][2];
 const draw=()=>{const s=$('#screen');let h,step;
  if(at===0){step=0;h=`<small>Example Remodeling, sponsored</small><img src="img/real/bay-window-after.webp" alt="A finished room with new floors"><b class="t">Ready for a room you love?</b><span>Free in-home estimate.</span><button class="do" data-go="1">Get my estimate</button>`}
  else if(at<5){step=1;const q=ask[at-1];h=`<small>Question ${at} of 4</small><b class="t">${q[0]}</b>`+q[1].map(o=>`<button data-say="${o}">${o}</button>`).join('')}
- else if(drop()){step=1;h=`<span class="badge no">Filtered out. Saved a drive.</span><b class="t">Thanks. No visit this time.</b><span>No visit was booked. The contractor didn't drive to a job that wasn't a fit.</span><button class="do" data-go="0">Try other answers</button>`}
- else if(!slot){step=2;h=`<span class="badge ok">Qualified lead &#10003;</span><b class="t">Pick a time</b><span>Free ${said[0].toLowerCase()} estimate.</span>`+open.map(o=>`<button data-slot="${o}">${o}</button>`).join('')}
- else{step=3;const t=slot.slice(4);h=`<span class="badge ok">Qualified lead &#10003;</span><b>${slot} is now on the contractor's calendar.</b><small>Right away</small><p class="msg">You're booked for ${slot}. Reply C to confirm or R to change it.</p><p class="msg me">C</p><small>The day before</small><p class="msg">Your ${said[0].toLowerCase()} estimate is tomorrow at ${t}.</p><small>2 hours before</small><p class="msg">See you today at ${t}.</p><button class="do" data-go="0">Start over</button>`}
+ else if(drop()){step=1;h=`<span class="badge no">Not a fit. Saved a drive.</span><b class="t">Thanks. We got your answers.</b><span>The contractor sees these answers first, and can skip a job that isn't a fit.</span><button class="do" data-go="0">Try other answers</button>`}
+ else if(!slot){step=2;h=`<span class="badge ok">New lead sent &#10003;</span><b class="t">The contractor calls you the same day.</b><span>On that call, you pick a time together. Tap one.</span>`+open.map(o=>`<button data-slot="${o}">${o}</button>`).join('')}
+ else{step=3;h=`<span class="badge ok">Visit set &#10003;</span><b>${slot} goes on the contractor's calendar.</b><small>The contractor sends this one</small><p class="msg">Thanks for the call. I'll be there ${slot} to look at your ${said[0].toLowerCase()}.</p><p class="msg me">Great, see you then.</p><button class="do" data-go="0">Start over</button>`}
  s.innerHTML=h;s.scrollTop=0;
  $$('#steps li').forEach((l,i)=>{
   l.classList.toggle('on',i===step);
@@ -1296,15 +1275,15 @@ $('#steps').addEventListener('click',e=>{
 });
 draw();
 
-/* 5 questions before the call. Saved to our sheet only when the reply says ok, else the visitor can text it to us. */
+/* The questions before the call. Saved to our sheet only when the reply says ok, else the visitor can text it to us. */
 const chat='1535961199598297',cell='+18159052898',phone=/android|iphone|ipad|ipod/i.test(navigator.userAgent);
 const trades=['Remodeling','Flooring','Roofing or siding','Windows or doors','Decks or outdoor','Something else'];
 const sizes=['$20,000 or more','A mix, some over $20,000','Under $20,000'];
 /* ?demo=ok|slow|fail|timefail is for review: a made-up answer, no network call. Off once LEAD_URL is filled in. */
-const demo=LEAD_URL?null:['ok','slow','fail','timefail'].find(d=>d===new URLSearchParams(location.search).get('demo'))||null;
+const demo=LEAD_URL?null:['ok','slow','fail','timefail','morefail'].find(d=>d===new URLSearchParams(location.search).get('demo'))||null;
 /* one random id per visit, so a fixed number updates the same lead */
 const id=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
-const who={id,trade:'',town:'',job:'',name:'',phone:'',email:'',hp:''};
+const who={id,trade:'',town:'',job:'',name:'',company:'',phone:'',email:'',hp:''};
 /* at is the screen showing: '0' to '3' or 'end'. last is what was sent and how it went */
 let shown='0',last=null,sending=false,slowSend=false;
 /* 10 digits, with or without the leading 1 */
@@ -1315,7 +1294,7 @@ const mail=v=>/^[^\s@,]+@[^\s@,]+\.[^\s@,]{2,}$/.test(v);
 const fit=w=>w.job!==sizes[2]&&w.trade!=='Flooring';
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 const save=sent=>{
- if(demo)return new Promise((ok,no)=>{if(demo==='slow')setTimeout(no,10000);else setTimeout(demo==='fail'||demo==='timefail'&&sent.time?no:ok,700)});
+ if(demo)return new Promise((ok,no)=>{if(demo==='slow')setTimeout(no,10000);else setTimeout(demo==='fail'||demo==='timefail'&&sent.time||demo==='morefail'&&sent.more?.page?no:ok,700)});
  if(!LEAD_URL)return Promise.reject();
  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),10000);
  /* text/plain keeps the browser from asking permission first (CORS preflight), which Apps Script can't answer */
@@ -1333,7 +1312,7 @@ const hourName=h=>h%12||12;
 const slotName=(day,h)=>`${dayName.format(day)} at ${hourName(h)} ${h<12?'AM':'PM'}`;
 /* the next 3 days that still have a time at least 2 hours away */
 const openDays=()=>{const now=Date.now(),today=new Date(wall(now)).setUTCHours(0,0,0,0),days=[];
- for(let i=0;days.length<3&&i<7;i++){const day=today+i*864e5,hours=hoursOn(day).filter(h=>moment(day+h*36e5)-now>=72e5);if(hours.length)days.push({day,hours})}
+ for(let i=0;days.length<3&&i<7;i++){const day=today+i*864e5,hours=(/^(Jan 1|Dec 25)$/.test(dayName.format(day).slice(5))?[]:hoursOn(day)).filter(h=>!/^Jan 2$/.test(dayName.format(day).slice(5))||h>=17).filter(h=>moment(day+h*36e5)-now>=72e5);if(hours.length)days.push({day,hours})}
  return days};
 /* no answer goes in the web address: the screen number lives in the history entry only */
 const goTo=(to,focus)=>{
@@ -1350,10 +1329,10 @@ const send=()=>{const sent={...who},body=JSON.stringify(sent);
  sending=true;slowSend=false;showBusy();
  const hint=setTimeout(()=>{slowSend=true;const w=$('#quiz .wait');if(w)w.textContent='Still sending, hang on.'},3000);
  save(sent).then(()=>{if(!demo&&fit(sent))track('Lead',{content_name:sent.trade});return'saved'},()=>'failed').then(how=>{
-  clearTimeout(hint);sending=slowSend=false;last={how,sent,body,time:last?.time?.how==='saved'?last.time:null};
+  clearTimeout(hint);sending=slowSend=false;last={how,sent,body,time:last?.time?.how==='saved'?last.time:null,more:last?.more};
   /* if they went back while it was sending, the answer still has to show */
   if(shown==='end'){draw5(1)}else goTo('end')})};
-const sendTime=(code,label,button)=>{if(sending)return;const lead=last,sent={...lead.sent,time:code};
+const sendTime=(code,label,button)=>{if(sending)return;const lead=last,sent={...lead.sent,time:code,...(lead.more?{more:lead.more.a}:{})};
  sending=true;slowSend=false;lead.time={code,label,how:'sending'};
  /* change the buttons in place, so a keyboard user doesn't lose their spot */
  button.textContent='Sending...';$$('#quiz button').forEach(b=>b.setAttribute('aria-disabled','true'));
@@ -1374,10 +1353,45 @@ const picker=box=>{const days=openDays(),busy=last.time?.how==='sending',list=el
  top.setAttribute('role','group');top.setAttribute('aria-label','Day');list.setAttribute('role','group');list.setAttribute('aria-label','Time, Central time');
  box.append(el('small',{textContent:'Central time'}),top,list,wait);
  if(days.some(d=>d.day===last.day))show(last.day)};
-const textIt=(sent,extra='')=>el('a',{className:'btn',textContent:'Text it to us',href:'sms:'+cell+'?&body='+encodeURIComponent(`Hi, this is ${sent.name}. Trade: ${sent.trade}. Town: ${sent.town}. Usual job: ${sent.job}. My cell: ${sent.phone}. My email: ${sent.email}.${extra}`)});
+const textIt=(sent,extra='')=>el('a',{className:'btn',textContent:'Text it to us',href:'sms:'+cell+'?&body='+encodeURIComponent(`Hi, this is ${sent.name} from ${sent.company}. Trade: ${sent.trade}. Town: ${sent.town}. Usual job: ${sent.job}. My cell: ${sent.phone}. My email: ${sent.email}.${extra}`)});
 const showBusy=()=>{const go=$('#quiz form .btn');if(!go)return;go.disabled=true;go.textContent='Sending...';
  $$('#quiz form input,#quiz .undo').forEach(x=>x.tagName==='INPUT'?x.readOnly=true:x.disabled=true);
  if(slowSend)$('#quiz .wait').textContent='Still sending, hang on.'};
+/* 6 quick taps after the call is booked. The number and the call time are already saved, so quitting here loses nothing */
+const more=[
+ ['page','Does your company have a Facebook page?',['Yes, we use it',"Yes, but we don't use it",'No']],
+ ['ads','Who runs your ads now?',['I do','Another company','Nobody']],
+ ['leads','Who calls new leads back?',['Me, the same day','Someone else, the same day','We get to it when we can']],
+ ['room','When can you take on more jobs?',['Now','In 1 to 3 months','Later']],
+ ['decide','Who needs to say yes to this?',['Just me','Me and someone else','Someone else']],
+ ['video','After 3 months, will you record one honest video, good or bad?',['Yes','I have a question first'],'About 2 minutes, on your phone. We send you 6 easy questions to answer. It\'s what we ask for in return.']];
+const budgets=['$3,000 or more','$2,000','$1,500','$1,000','Less than $1,000'];
+const mine=()=>last.more||(last.more={i:0,a:{},how:''});
+/* the money question comes before the calendar, so nobody books a call for a deal they can't use */
+const money=(box,h,sent)=>{const m=mine();h.textContent=`Good so far, ${sent.name}. What can you put into Facebook ads each month?`;
+ box.append(h,el('p',{textContent:'This goes to Facebook, not to us.'}),el('div',{className:'pickone'},...budgets.map(t=>el('button',{type:'button',textContent:t,onclick:()=>{m.a.spend=t;if(t===budgets[4])save({...sent,more:m.a}).catch(()=>{});draw5(1)}}))))};
+const tooLow=(box,h,sent)=>{h.textContent=`Not a fit yet, ${sent.name}.`;
+ box.append(h,el('p',{},'The free deal needs at least $1,000 a month for Facebook. ',el('a',{href:'free/',textContent:'These free texts'}),' are yours. Text us when you\'re ready.'),el('button',{type:'button',className:'undo',textContent:'Change my answer',onclick:()=>{delete mine().a.spend;draw5(1)}}))};
+const extras=(box,h,sent,time,change)=>{const m=mine();
+ const when=el('p',{},el('b',{textContent:`Your call is ${time.label}, Central time.`}));
+ const finish=()=>{if(!more.some(([k])=>m.a[k])){m.how='skipped';return draw5(1)}
+  m.how='sending';draw5(1);save({...sent,more:m.a}).then(()=>'saved',()=>'failed').then(how=>{m.how=how;if(shown==='end')draw5(1)})};
+ if(!m.how){const[key,q,opts,tip]=more[m.i],pick=t=>{m.a[key]=t;if(++m.i<more.length)draw5(1);else finish()};
+  if(m.i)h.textContent=q;else h.textContent=`Thank you, ${sent.name}. We're holding a spot for you.`;
+  box.append(...(m.i?[el('small',{textContent:`Quick tap ${m.i+1} of ${more.length}`}),h]:[h,when,el('p',{textContent:'We take 5 contractors, one per trade in each area. If we already have your trade in your area, we\'ll text you before the call.'}),el('p',{textContent:`${more.length} quick taps so we're ready:`}),el('p',{},el('b',{textContent:q}))]),tip?el('p',{textContent:tip}):'',
+   el('div',{className:'pickone'},...opts.map(t=>{const b=el('button',{type:'button',textContent:t,onclick:()=>pick(t)});if(m.a[key]===t)b.setAttribute('aria-pressed','true');return b})),
+   m.i?el('button',{type:'button',className:'undo',textContent:'Back',onclick:()=>{m.i--;draw5(1)}}):change(),
+   el('button',{type:'button',className:'undo',textContent:"Skip the rest, I'll answer on the call",onclick:finish}));return}
+ if(m.how==='sending'){h.textContent='Saving your answers...';box.append(h,when);return}
+ h.textContent=`You're all set, ${sent.name}.`;box.append(h,when,el('p',{},'We\'ll text you to confirm, then call ',whole(sent.phone),'.'),el('p',{},'Save our number: ',whole('(815) 905-2898'),'. Can\'t make it? Text us and we\'ll move it.'));
+ if(!m.a.video)box.append(el('p',{textContent:'In return, we ask for one honest video after 3 months, good or bad. About 2 minutes on your phone.'}));
+ if(m.a.decide&&m.a.decide!=='Just me')box.append(el('p',{textContent:'Someone else says yes too? Please have them on the call.'}));
+ if(m.a.video==='I have a question first')box.append(el('p',{textContent:'We\'ll go over the video on the call.'}));
+ if(m.how==='failed')box.append(el('p',{textContent:'Your call is saved, but your answers didn\'t go through. We\'ll ask you on the call.'}));
+ box.append(el('p',{},el('b',{textContent:'Before the call:'})),el('ol',{className:'ready'},...['Text us 3 job photos and we\'ll show you a sample ad','Know your normal month: leads, visits and jobs','Have your Facebook login and a card close by. The card is for Facebook, not us, and only if you say yes'].map(t=>el('li',{textContent:t}))));
+ box.append(change())};
+/* closing the page halfway still sends the taps they made */
+addEventListener('pagehide',()=>{const m=last?.more;if(LEAD_URL&&m&&!m.how&&Object.keys(m.a).length)navigator.sendBeacon(LEAD_URL,new Blob([JSON.stringify({...last.sent,more:m.a})],{type:'text/plain;charset=utf-8'}))});
 /* keeps a phone number on one line */
 const whole=t=>el('span',{textContent:t,style:'white-space:nowrap'});
 const draw5=(move,focus)=>{const box=$('#quiz');box.textContent='';
@@ -1388,22 +1402,23 @@ const draw5=(move,focus)=>{const box=$('#quiz');box.textContent='';
  if(demo)box.append(el('small',{className:'preview',textContent:'Preview, nothing is sent'}));
  if(shown==='end'){const{how,sent,time}=last;
   const change=()=>el('button',{type:'button',className:'undo',textContent:'Change the time',onclick:()=>{last.time=null;last.day=null;draw5(1)}});
-  if(how==='saved'&&fit(sent)&&time?.how==='saved'){h.textContent=`Thank you, ${sent.name}.`;
-   box.append(h,el('p',{},el('b',{textContent:`Your call is ${time.label}, Central time.`})),el('p',{},'We\'ll text you to confirm, then call ',whole(sent.phone),'. Our number is ',whole('(815) 905-2898'),'.'),change())}
+  if(how==='saved'&&fit(sent)&&time?.how==='saved'){extras(box,h,sent,time,change)}
   else if(how==='saved'&&fit(sent)&&time?.how==='failed'){h.textContent='We have your number, but not sure your time came through.';
    box.append(h,el('p',{textContent:'Press below, then hit send in your text app.'}),textIt(sent,` Time: ${time.label} Central.`),change())}
-  else if(how==='saved'&&fit(sent)){h.textContent=`Good so far, ${sent.name}. Pick your 15 minutes.`;
+  else if(how==='saved'&&fit(sent)&&!last.more?.a.spend)money(box,h,sent);
+  else if(how==='saved'&&fit(sent)&&last.more.a.spend===budgets[4])tooLow(box,h,sent);
+  else if(how==='saved'&&fit(sent)){h.textContent=`Good, ${sent.name}. Pick your 15 minutes.`;
    box.append(h,el('p',{},'We\'ll call ',whole(sent.phone),'. Wrong number? ',el('button',{type:'button',className:'undo fix',disabled:sending,textContent:'Fix it',onclick:()=>{if(!sending)goTo('3','#q-phone')}})));
    picker(box)}
   else if(how==='saved'){h.textContent=`Thank you, ${sent.name}.`;
    box.append(h,el('p',{textContent:sent.trade==='Flooring'?'We run our own flooring company, so we need to check your area first. We\'ll text you yes or no by tomorrow night.'
-    :'We\'re not sure we fit yet. Our plan is for jobs of $20,000 or more, one company per trade and area. We\'ll text you yes or no by tomorrow night.'}))}
+    :'We\'re not sure we fit yet. The free deal is for jobs of $20,000 or more, one company per trade and area. We\'ll text you yes or no by tomorrow night.'}),el('p',{},'Until then, ',el('a',{href:'free/',textContent:'these free texts'}),' are yours.'))}
   else{h.textContent='We\'re not sure that sent.';
    box.append(h,el('p',{textContent:'Press below, then hit send in your text app.'}),textIt(sent),back('3'))}}
  else{
   const now=i=>i===step||(step===3&&i>3);
-  const dots=el('div',{className:'five',innerHTML:[0,1,2,3,4,5].map(i=>`<i class="${i<step?'did':now(i)?'now':''}">${i<step?tick:i+1}</i>`).join('')});
-  dots.setAttribute('role','img');dots.setAttribute('aria-label',step===3?'Questions 4, 5 and 6 of 6':`Question ${step+1} of 6`);
+  const dots=el('div',{className:'five',innerHTML:[0,1,2,3,4,5,6].map(i=>`<i class="${i<step?'did':now(i)?'now':''}">${i<step?tick:i+1}</i>`).join('')});
+  dots.setAttribute('role','img');dots.setAttribute('aria-label',step===3?'Questions 4 to 7 of 7':`Question ${step+1} of 7`);
   box.append(dots);
   /* a text box with its own label and error line */
   const field=(key,label,props)=>{const miss=el('small',{className:'oops',id:key+'-miss'}),input=el('input',{id:'q-'+key,value:who[key],...props,oninput:()=>{who[key]=input.value;miss.textContent='';input.removeAttribute('aria-invalid')}});
@@ -1415,29 +1430,31 @@ const draw5=(move,focus)=>{const box=$('#quiz');box.textContent='';
    box.append(el('form',{noValidate:true,onsubmit:e=>{e.preventDefault();who.town=town.input.value.trim();if(!who.town){town.bad('Type your town or ZIP.');return town.input.focus()}goTo('2')}},h,town.input,town.miss,
     who.trade==='Flooring'?el('small',{textContent:'We own a flooring company in Woodridge, Illinois. We can\'t take one that works the same towns.'}):'',el('button',{className:'btn',textContent:'Next'})),back('0'))}
   else{h.textContent='Where can we reach you?';
-   const name=field('name','First name',{type:'text',maxLength:40,autocomplete:'given-name'}),num=field('phone','Cell phone',{type:'tel',maxLength:24,autocomplete:'tel'}),post=field('email','Email',{type:'email',maxLength:100,autocomplete:'email'});
+   const name=field('name','First name',{type:'text',maxLength:40,autocomplete:'given-name'}),firm=field('company','Company name',{type:'text',maxLength:60,autocomplete:'organization'}),num=field('phone','Cell phone',{type:'tel',maxLength:24,autocomplete:'tel'}),post=field('email','Email',{type:'email',maxLength:100,autocomplete:'email'});
    const trap=el('input',{type:'text',name:'hp_x7',tabIndex:-1,autocomplete:'off',oninput:()=>who.hp=trap.value});
    const hidden=el('div',{className:'trap'},el('label',{},'Leave this empty',trap));hidden.setAttribute('aria-hidden','true');
-   const go=el('button',{className:'btn',textContent:'See if we\'re a fit'}),undo=back('2'),wait=el('div',{className:'wait'});
+   const go=el('button',{className:'btn',textContent:fit(who)?'Claim my spot':'Send my answers'}),undo=back('2'),wait=el('div',{className:'wait'});
    wait.setAttribute('role','status');wait.setAttribute('aria-live','polite');
    const submit=e=>{e.preventDefault();if(sending)return;
-    who.name=name.input.value.trim();who.phone=num.input.value.trim();who.email=post.input.value.trim();who.hp=trap.value;
+    who.name=name.input.value.trim();who.company=firm.input.value.trim();who.phone=num.input.value.trim();who.email=post.input.value.trim();who.hp=trap.value;
     const d=digits(who.phone);
     if(!who.name)name.bad('Type your first name.');
+    if(!who.company)firm.bad('Type your company name.');
     if(!who.phone)num.bad('Type your cell phone number.');else if(!d)num.bad('Type a 10-digit phone number.');else if(!real(d))num.bad('Check that number.');
     if(!who.email)post.bad('Type your email.');else if(!mail(who.email))post.bad('Check that email.');
     if(!who.name)return name.input.focus();
+    if(!who.company)return firm.input.focus();
     if(!d||!real(d))return num.input.focus();
     if(!mail(who.email))return post.input.focus();
     who.phone=num.input.value=`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
     send()};
-   box.append(h,fit(who)?el('p',{textContent:'Next, you pick the time.'}):'',el('form',{noValidate:true,onsubmit:submit},el('div',{className:'field'},name.label,name.input,name.miss),el('div',{className:'field'},num.label,num.input,num.miss),el('div',{className:'field'},post.label,post.input,post.miss),hidden,go,wait,
+   box.append(h,fit(who)?el('p',{textContent:'Next: your ad budget, then your call time.'}):'',el('form',{noValidate:true,onsubmit:submit},el('div',{className:'field'},name.label,name.input,name.miss),el('div',{className:'field'},firm.label,firm.input,firm.miss),el('div',{className:'field'},num.label,num.input,num.miss),el('div',{className:'field'},post.label,post.input,post.miss),hidden,go,wait,
     el('small',{textContent:'By sending, you agree Packed Calendar Ads may call or text this number, or email you, about ads for your company. Message rates may apply. Reply STOP to stop.'})),undo)}}
  const links=el('div',{className:'also2'},el('a',{href:'sms:'+cell,textContent:'Text (815) 905-2898'}),el('a',{href:'tel:'+cell,textContent:'Call'}),
   el('a',{href:(phone?'https://m.me/':'https://www.facebook.com/messages/t/')+chat,target:'_blank',rel:'noopener',textContent:'Message us on Facebook'}));
  box.append(links);
  if(sending&&shown==='3')showBusy();
- if(move){(focus?$(focus):h).focus({preventScroll:true});if(matchMedia('(max-width:599px)').matches)box.scrollIntoView({block:'start'})}};
+ if(move){(focus?$(focus):h).focus({preventScroll:true});const y=h.getBoundingClientRect();if(matchMedia('(max-width:599px)').matches||y.top<$('header').getBoundingClientRect().bottom+8||y.bottom>innerHeight-120)box.scrollIntoView({block:'start',behavior:'instant'})}};
 draw5();
 price();
 
